@@ -1,0 +1,253 @@
+{
+ "schemaVersion": 2,
+ "fetchedAt": "2026-11-17",
+ "generatedBy": "scripts/collector/build_multiclass.py",
+ "count": 9594,
+ "files": {
+  "head": "head.json",
+  "neck": "neck.json",
+  "shoulder": "shoulder.json",
+  "back": "back.json",
+  "chest": "chest.json",
+  "wrist": "wrist.json",
+  "hands": "hands.json",
+  "waist": "waist.json",
+  "legs": "legs.json",
+  "feet": "feet.json",
+  "finger": "finger.json",
+  "trinket": "trinket.json",
+  "one-hand": "one-hand.json",
+  "main-hand": "main-hand.json",
+  "off-hand": "off-hand.json",
+  "two-hand": "two-hand.json",
+  "shield": "shield.json",
+  "held": "held.json",
+  "ranged": "ranged.json",
+  "wand": "wand.json",
+  "thrown": "thrown.json",
+  "relic": "relic.json"
+ },
+ "counts": {
+  "head": 592,
+  "neck": 224,
+  "shoulder": 615,
+  "back": 425,
+  "chest": 868,
+  "wrist": 661,
+  "hands": 848,
+  "waist": 765,
+  "legs": 786,
+  "feet": 869,
+  "finger": 348,
+  "trinket": 142,
+  "one-hand": 489,
+  "main-hand": 329,
+  "off-hand": 13,
+  "two-hand": 678,
+  "shield": 290,
+  "held": 191,
+  "ranged": 216,
+  "wand": 126,
+  "thrown": 49,
+  "relic": 70
+ },
+ "bytes": {
+  "head": 609624,
+  "neck": 221981,
+  "shoulder": 602013,
+  "back": 428717,
+  "chest": 851966,
+  "wrist": 642908,
+  "hands": 846174,
+  "waist": 742906,
+  "legs": 801277,
+  "feet": 849006,
+  "finger": 330746,
+  "trinket": 148274,
+  "one-hand": 440806,
+  "main-hand": 304633,
+  "off-hand": 10862,
+  "two-hand": 615959,
+  "shield": 265202,
+  "held": 187190,
+  "ranged": 182327,
+  "wand": 110301,
+  "thrown": 40266,
+  "relic": 55151
+ },
+ "slotOrder": [
+  "head",
+  "neck",
+  "shoulder",
+  "back",
+  "chest",
+  "wrist",
+  "hands",
+  "waist",
+  "legs",
+  "feet",
+  "finger",
+  "trinket",
+  "one-hand",
+  "main-hand",
+  "off-hand",
+  "two-hand",
+  "shield",
+  "held",
+  "ranged",
+  "wand",
+  "thrown",
+  "relic"
+ ],
+ "equipSlotsBySlot": {
+  "head": [
+   "head"
+  ],
+  "neck": [
+   "neck"
+  ],
+  "shoulder": [
+   "shoulder"
+  ],
+  "back": [
+   "back"
+  ],
+  "chest": [
+   "chest"
+  ],
+  "wrist": [
+   "wrist"
+  ],
+  "hands": [
+   "hands"
+  ],
+  "waist": [
+   "waist"
+  ],
+  "legs": [
+   "legs"
+  ],
+  "feet": [
+   "feet"
+  ],
+  "finger": [
+   "finger1",
+   "finger2"
+  ],
+  "trinket": [
+   "trinket1",
+   "trinket2"
+  ],
+  "one-hand": [
+   "mainHand",
+   "offHand"
+  ],
+  "main-hand": [
+   "mainHand"
+  ],
+  "off-hand": [
+   "offHand"
+  ],
+  "two-hand": [
+   "mainHand"
+  ],
+  "shield": [
+   "offHand"
+  ],
+  "held": [
+   "offHand"
+  ],
+  "ranged": [
+   "ranged"
+  ],
+  "wand": [
+   "ranged"
+  ],
+  "thrown": [
+   "ranged"
+  ],
+  "relic": [
+   "ranged"
+  ]
+ },
+ "refs": {
+  "gearquest": "https://www.curseforge.com/wow/addons/gearquest-forever",
+  "wfbis": "https://wowforeverbislist.com/preraid/",
+  "search": "https://www.wowhead.com/forever",
+  "discover": "https://www.wowhead.com/forever",
+  "tooltip": "https://www.wowhead.com/forever",
+  "timesaver": "https://timesaver.gg/tools/wow-forever/leveling-gear/rogue/subtlety",
+  "wowgg": "https://wow.gg/guides/wow-forever-subtlety-rogue",
+  "mythicsim": "https://mythicsim.com/wow-forever/bis/subtlety-rogue",
+  "wowtbc": "https://wowtbc.gg/warcraftforever/bis-list/subtlety-rogue/",
+  "wfbis-rogue": "https://wowforeverbislist.com/preraid/rogue/",
+  "wowgg-forever": "https://wow.gg/guides/"
+ },
+ "wowheadItemUrl": "https://www.wowhead.com/forever/item={id}",
+ "bisPages": {
+  "wfbis:druid:balance": "https://wowforeverbislist.com/preraid/druid/balance/",
+  "wfbis:druid:feral-cat": "https://wowforeverbislist.com/preraid/druid/feral-dps/",
+  "wfbis:druid:feral-bear": "https://wowforeverbislist.com/preraid/druid/feral-tank/",
+  "wfbis:druid:restoration": "https://wowforeverbislist.com/preraid/druid/restoration/",
+  "wfbis:hunter:beast-mastery": "https://wowforeverbislist.com/preraid/hunter/beast-mastery/",
+  "wfbis:hunter:marksmanship": "https://wowforeverbislist.com/preraid/hunter/marksmanship/",
+  "wfbis:hunter:survival-melee": "https://wowforeverbislist.com/preraid/hunter/survival-melee/",
+  "wfbis:hunter:survival": "https://wowforeverbislist.com/preraid/hunter/survival/",
+  "wfbis:hunter:survival-weave": "https://wowforeverbislist.com/preraid/hunter/sv-weave/",
+  "wfbis:mage:arcane-fire": "https://wowforeverbislist.com/preraid/mage/arcane-fire/",
+  "wfbis:mage:arcane": "https://wowforeverbislist.com/preraid/mage/arcane/",
+  "wfbis:mage:fire": "https://wowforeverbislist.com/preraid/mage/fire/",
+  "wfbis:mage:frost": "https://wowforeverbislist.com/preraid/mage/frost/",
+  "wfbis:mage:frostfire": "https://wowforeverbislist.com/preraid/mage/frostfire/",
+  "wfbis:paladin:retribution-holy-shock": "https://wowforeverbislist.com/preraid/paladin/holy-shock/",
+  "wfbis:paladin:holy": "https://wowforeverbislist.com/preraid/paladin/holy/",
+  "wfbis:paladin:protection": "https://wowforeverbislist.com/preraid/paladin/protection/",
+  "wfbis:paladin:retribution": "https://wowforeverbislist.com/preraid/paladin/retribution/",
+  "wfbis:priest:discipline": "https://wowforeverbislist.com/preraid/priest/discipline/",
+  "wfbis:priest:holy": "https://wowforeverbislist.com/preraid/priest/holy/",
+  "wfbis:priest:shadow": "https://wowforeverbislist.com/preraid/priest/shadow/",
+  "wfbis:priest:smite": "https://wowforeverbislist.com/preraid/priest/smite/",
+  "wfbis:rogue:assassination": "https://wowforeverbislist.com/preraid/rogue/assassination/",
+  "wfbis:rogue:combat-daggers": "https://wowforeverbislist.com/preraid/rogue/combat-daggers/",
+  "wfbis:rogue:combat": "https://wowforeverbislist.com/preraid/rogue/combat/",
+  "wfbis:rogue:subtlety": "https://wowforeverbislist.com/preraid/rogue/subtlety/",
+  "wfbis:shaman:elemental": "https://wowforeverbislist.com/preraid/shaman/elemental/",
+  "wfbis:shaman:enhancement": "https://wowforeverbislist.com/preraid/shaman/enhancement/",
+  "wfbis:shaman:restoration": "https://wowforeverbislist.com/preraid/shaman/restoration/",
+  "wfbis:warlock:affliction": "https://wowforeverbislist.com/preraid/warlock/affliction/",
+  "wfbis:warlock:demonology-shadow": "https://wowforeverbislist.com/preraid/warlock/demonology-shadow/",
+  "wfbis:warlock:demonology": "https://wowforeverbislist.com/preraid/warlock/demonology/",
+  "wfbis:warlock:destruction": "https://wowforeverbislist.com/preraid/warlock/destruction/",
+  "wfbis:warlock:sm-ruin": "https://wowforeverbislist.com/preraid/warlock/sm-ruin/",
+  "wfbis:warrior:arms": "https://wowforeverbislist.com/preraid/warrior/arms/",
+  "wfbis:warrior:fury": "https://wowforeverbislist.com/preraid/warrior/fury/",
+  "wfbis:warrior:protection": "https://wowforeverbislist.com/preraid/warrior/protection/",
+  "wowgg:warlock:affliction": "https://wow.gg/guides/wow-forever-affliction-warlock",
+  "wowgg:mage:arcane": "https://wow.gg/guides/wow-forever-arcane-mage",
+  "wowgg:warrior:arms": "https://wow.gg/guides/wow-forever-arms-warrior",
+  "wowgg:rogue:assassination": "https://wow.gg/guides/wow-forever-assassination-rogue",
+  "wowgg:druid:balance": "https://wow.gg/guides/wow-forever-balance-druid",
+  "wowgg:hunter:beast-mastery": "https://wow.gg/guides/wow-forever-beast-mastery-hunter",
+  "wowgg:rogue:combat": "https://wow.gg/guides/wow-forever-combat-rogue",
+  "wowgg:warlock:demonology": "https://wow.gg/guides/wow-forever-demonology-warlock",
+  "wowgg:warlock:destruction": "https://wow.gg/guides/wow-forever-destruction-warlock",
+  "wowgg:priest:discipline": "https://wow.gg/guides/wow-forever-discipline-priest",
+  "wowgg:shaman:elemental": "https://wow.gg/guides/wow-forever-elemental-shaman",
+  "wowgg:shaman:enhancement": "https://wow.gg/guides/wow-forever-enhancement-shaman",
+  "wowgg:druid:feral-cat": "https://wow.gg/guides/wow-forever-feral-druid",
+  "wowgg:mage:fire": "https://wow.gg/guides/wow-forever-fire-mage",
+  "wowgg:mage:frost": "https://wow.gg/guides/wow-forever-frost-mage",
+  "wowgg:warrior:fury": "https://wow.gg/guides/wow-forever-fury-warrior",
+  "wowgg:paladin:holy": "https://wow.gg/guides/wow-forever-holy-paladin",
+  "wowgg:priest:holy": "https://wow.gg/guides/wow-forever-holy-priest",
+  "wowgg:hunter:marksmanship": "https://wow.gg/guides/wow-forever-marksmanship-hunter",
+  "wowgg:paladin:protection": "https://wow.gg/guides/wow-forever-protection-paladin",
+  "wowgg:warrior:protection": "https://wow.gg/guides/wow-forever-protection-warrior",
+  "wowgg:druid:restoration": "https://wow.gg/guides/wow-forever-restoration-druid",
+  "wowgg:shaman:restoration": "https://wow.gg/guides/wow-forever-restoration-shaman",
+  "wowgg:paladin:retribution": "https://wow.gg/guides/wow-forever-retribution-paladin",
+  "wowgg:priest:shadow": "https://wow.gg/guides/wow-forever-shadow-priest",
+  "wowgg:rogue:subtlety": "https://wow.gg/guides/wow-forever-subtlety-rogue",
+  "wowgg:hunter:survival": "https://wow.gg/guides/wow-forever-survival-hunter"
+ }
+}

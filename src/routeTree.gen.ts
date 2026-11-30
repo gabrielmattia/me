@@ -9,6 +9,7 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as WowRogueBisRouteImport } from './routes/wow-rogue-bis'
 import { Route as PuntaCanaRouteImport } from './routes/punta-cana'
 import { Route as PdfEditorRouteImport } from './routes/pdf-editor'
 import { Route as MegaSenaRouteImport } from './routes/mega-sena'
@@ -16,6 +17,11 @@ import { Route as EmberwakeRouteImport } from './routes/emberwake'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as PoePobbinTradePrivacyRouteImport } from './routes/poe-pobbin-trade.privacy'
 
+const WowRogueBisRoute = WowRogueBisRouteImport.update({
+  id: '/wow-rogue-bis',
+  path: '/wow-rogue-bis',
+  getParentRoute: () => rootRouteImport,
+} as any).lazy(() => import('./routes/wow-rogue-bis.lazy').then((d) => d.Route))
 const PuntaCanaRoute = PuntaCanaRouteImport.update({
   id: '/punta-cana',
   path: '/punta-cana',
@@ -53,6 +59,7 @@ export interface FileRoutesByFullPath {
   '/mega-sena': typeof MegaSenaRoute
   '/pdf-editor': typeof PdfEditorRoute
   '/punta-cana': typeof PuntaCanaRoute
+  '/wow-rogue-bis': typeof WowRogueBisRoute
   '/poe-pobbin-trade/privacy': typeof PoePobbinTradePrivacyRoute
 }
 export interface FileRoutesByTo {
@@ -61,6 +68,7 @@ export interface FileRoutesByTo {
   '/mega-sena': typeof MegaSenaRoute
   '/pdf-editor': typeof PdfEditorRoute
   '/punta-cana': typeof PuntaCanaRoute
+  '/wow-rogue-bis': typeof WowRogueBisRoute
   '/poe-pobbin-trade/privacy': typeof PoePobbinTradePrivacyRoute
 }
 export interface FileRoutesById {
@@ -70,6 +78,7 @@ export interface FileRoutesById {
   '/mega-sena': typeof MegaSenaRoute
   '/pdf-editor': typeof PdfEditorRoute
   '/punta-cana': typeof PuntaCanaRoute
+  '/wow-rogue-bis': typeof WowRogueBisRoute
   '/poe-pobbin-trade/privacy': typeof PoePobbinTradePrivacyRoute
 }
 export interface FileRouteTypes {
@@ -80,6 +89,7 @@ export interface FileRouteTypes {
     | '/mega-sena'
     | '/pdf-editor'
     | '/punta-cana'
+    | '/wow-rogue-bis'
     | '/poe-pobbin-trade/privacy'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -88,6 +98,7 @@ export interface FileRouteTypes {
     | '/mega-sena'
     | '/pdf-editor'
     | '/punta-cana'
+    | '/wow-rogue-bis'
     | '/poe-pobbin-trade/privacy'
   id:
     | '__root__'
@@ -96,6 +107,7 @@ export interface FileRouteTypes {
     | '/mega-sena'
     | '/pdf-editor'
     | '/punta-cana'
+    | '/wow-rogue-bis'
     | '/poe-pobbin-trade/privacy'
   fileRoutesById: FileRoutesById
 }
@@ -105,11 +117,19 @@ export interface RootRouteChildren {
   MegaSenaRoute: typeof MegaSenaRoute
   PdfEditorRoute: typeof PdfEditorRoute
   PuntaCanaRoute: typeof PuntaCanaRoute
+  WowRogueBisRoute: typeof WowRogueBisRoute
   PoePobbinTradePrivacyRoute: typeof PoePobbinTradePrivacyRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/wow-rogue-bis': {
+      id: '/wow-rogue-bis'
+      path: '/wow-rogue-bis'
+      fullPath: '/wow-rogue-bis'
+      preLoaderRoute: typeof WowRogueBisRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/punta-cana': {
       id: '/punta-cana'
       path: '/punta-cana'
@@ -161,6 +181,7 @@ const rootRouteChildren: RootRouteChildren = {
   MegaSenaRoute: MegaSenaRoute,
   PdfEditorRoute: PdfEditorRoute,
   PuntaCanaRoute: PuntaCanaRoute,
+  WowRogueBisRoute: WowRogueBisRoute,
   PoePobbinTradePrivacyRoute: PoePobbinTradePrivacyRoute,
 }
 export const routeTree = rootRouteImport

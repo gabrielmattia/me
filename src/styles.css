@@ -2,6 +2,9 @@
 
 @import 'tw-animate-css';
 
+/* catálogo JSON do wow-rogue-bis (~9MB) não tem classes Tailwind */
+@source not "./components/wow-rogue-bis/data";
+
 @custom-variant dark (&:is(.dark *));
 
 body {
@@ -126,6 +129,10 @@ code {
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
+  /* wow-rogue-bis: vars definidas só no escopo .wrb-theme (components/wow-rogue-bis/wrb.css) */
+  --color-gold: var(--gold);
+  --color-gold-dim: var(--gold-dim);
+  --font-display: var(--wrb-font-display);
 }
 
 @layer base {

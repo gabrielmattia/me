@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "presets": [
+    {
+      "id": "wowsims-forever-rogue-p1",
+      "classId": "rogue",
+      "specIds": ["subtlety"],
+      "minLevel": 60,
+      "label": "BiS WoWSims",
+      "source": {
+        "name": "WoWSims Forever",
+        "url": "https://www.wowsims.com/forever/rogue/dps/",
+        "phase": "Phase 1",
+        "note": "Transcrito de screenshot do usuário em 2026-11-18, aba Gear, Phase 1."
+      },
+      "slots": {
+        "head": 226829,
+        "neck": 22150,
+        "shoulder": 15058,
+        "back": 272414,
+        "chest": 226825,
+        "wrist": 226830,
+        "hands": 21278,
+        "waist": 272395,
+        "legs": 15057,
+        "feet": 226831,
+        "finger1": 19325,
+        "finger2": 272408,
+        "trinket1": null,
+        "trinket2": null,
+        "mainHand": 12590,
+        "offHand": 18392,
+        "ranged": 18323
+      },
+      "names": {
+        "head": "Darkmantle Cap",
+        "neck": "Beads of Ogre Might",
+        "shoulder": "Stormshroud Shoulders",
+        "back": "Howler's Furs",
+        "chest": "Darkmantle Tunic",
+        "wrist": "Darkmantle Bracers",
+        "hands": "Stormshroud Gloves",
+        "waist": "Assassin's Waistguard",
+        "legs": "Stormshroud Pants",
+        "feet": "Darkmantle Footpads",
+        "finger1": "Don Julio's Band",
+        "finger2": "Cutthroat's Signet",
+        "trinket1": "Darkmoon Card: Maelstrom",
+        "mainHand": "Felstriker",
+        "offHand": "Distracting Dagger",
+        "ranged": "Satyr's Bow"
+      },
+      "missing": {
+        "trinket1": { "name": "Darkmoon Card: Maelstrom", "ilvl": 65 }
+      },
+      "notes": {
+        "head": "Ícone de aviso no WoWSims (item possivelmente não implementado no sim ou fora da fase). Versão Forever do set Darkmantle (226829), não a clássica 22005.",
+        "chest": "Ícone de aviso no WoWSims (item possivelmente não implementado no sim ou fora da fase). Versão Forever 226825, não a clássica 22009.",
+        "wrist": "Ícone de aviso no WoWSims (item possivelmente não implementado no sim ou fora da fase). Versão Forever 226830, não a clássica 22004.",
+        "feet": "Ícone de aviso no WoWSims (item possivelmente não implementado no sim ou fora da fase). Só existe a versão Forever (226831).",
+        "trinket1": "Ícone de aviso no WoWSims. Darkmoon Card: Maelstrom não está no catálogo: o slot usa o melhor calculado.",
+        "trinket2": "Vazio no screenshot do WoWSims: o slot usa o melhor calculado.",
+        "mainHand": "Ícone de aviso no WoWSims (item possivelmente não implementado no sim ou fora da fase)."
+      },
+      "warnings": ["head", "chest", "wrist", "feet", "trinket1", "mainHand"]
+    }
+  ]
+}

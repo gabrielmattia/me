@@ -1,0 +1,3371 @@
+{
+  "generatedAt": "2026-11-17",
+  "game": "World of Warcraft: Forever (client 1.60.1), nível máximo 60",
+  "scale": "Pesos em EP: 1 AP = 1 (físicos) ou 1 SP/Healing = 1 (casters/healers) ou 1 Stamina = 1 (tanks). Chaves com % (hit, crit, haste, exppct, dodge, parry, block, spellHit, spellCrit) valem por 1%. Demais por ponto. mhDps/ohDps/rangedDps = por 1 ponto de DPS da arma.",
+  "statKeys": {
+    "ap": "Attack Power",
+    "rap": "Ranged Attack Power",
+    "feralAp": "Attack Power em formas (Druid)",
+    "agi": "Agility",
+    "str": "Strength",
+    "sta": "Stamina",
+    "int": "Intellect",
+    "spi": "Spirit",
+    "hit": "Hit % (no Forever o hit é unificado para ataques e magias; cap 8% melee/ranged, 17% spell vs boss +3)",
+    "crit": "Crit % (unificado)",
+    "haste": "Haste %",
+    "exppct": "Expertise % (cap 6.5% vs boss)",
+    "arpen": "Armor Penetration (por ponto)",
+    "skill": "Weapon Skill (por ponto; itens foram nerfados no Forever)",
+    "spellPower": "Spell Power (dano + cura)",
+    "healing": "Healing Power",
+    "spellPen": "Spell Penetration",
+    "spFire": "Fire spell damage",
+    "spFrost": "Frost spell damage",
+    "spShadow": "Shadow spell damage",
+    "spArcane": "Arcane spell damage",
+    "spNature": "Nature spell damage",
+    "spHoly": "Holy spell damage",
+    "mp5": "Mana per 5 sec",
+    "spellHit": "Alias de hit para itens que listam \"spell hit\" separado (não somar com hit)",
+    "spellCrit": "Alias de crit para itens com \"spell crit\" separado (não somar com crit)",
+    "defense": "Defense (por ponto; cap 440 vs boss)",
+    "block": "Block chance %",
+    "blockValue": "Block value (por ponto)",
+    "dodge": "Dodge %",
+    "parry": "Parry %",
+    "armor": "Armor (por ponto)",
+    "mhDps": "DPS da arma main-hand",
+    "ohDps": "DPS da arma off-hand",
+    "rangedDps": "DPS da arma ranged"
+  },
+  "newKeysVsWeightsTs": [
+    "rap",
+    "feralAp",
+    "int",
+    "spi",
+    "spellPower",
+    "healing",
+    "spellPen",
+    "spFire",
+    "spFrost",
+    "spShadow",
+    "spArcane",
+    "spNature",
+    "spHoly",
+    "mp5",
+    "spellHit",
+    "spellCrit",
+    "arpen",
+    "defense",
+    "block",
+    "blockValue",
+    "dodge",
+    "parry"
+  ],
+  "gearquestLevelingMultipliers": {
+    "note": "GQ.ScoringLeveling do addon: abaixo do 60 multiplica estes pesos (sobrevivência/mana valem mais no leveling).",
+    "untilLevel": 60,
+    "sta": 3,
+    "health": 3,
+    "hp5": 3,
+    "armor": 2,
+    "int": 2,
+    "spi": 2,
+    "mp5": 2,
+    "mana": 2
+  },
+  "globalCaps": {
+    "meleeHitVsBoss": 8,
+    "dualWieldWhiteHitVsBoss": 27,
+    "spellHitVsBoss": 17,
+    "expertiseVsBoss": 6.5,
+    "defenseUncrittable": 440
+  },
+  "classes": [
+    {
+      "id": "warrior",
+      "name": "Warrior",
+      "color": "#C69B6D",
+      "armor": {
+        "base": "mail",
+        "upgradeAt": 40,
+        "upgradeTo": "plate"
+      },
+      "weapons": [
+        "1h-axe",
+        "2h-axe",
+        "dagger",
+        "fist",
+        "1h-mace",
+        "2h-mace",
+        "polearm(20)",
+        "staff",
+        "1h-sword",
+        "2h-sword",
+        "bow",
+        "crossbow",
+        "gun",
+        "thrown"
+      ],
+      "dualWield": 20,
+      "shield": true,
+      "rangedSlot": "ranged-weapon (bow/crossbow/gun/thrown)",
+      "specs": [
+        {
+          "id": "arms",
+          "name": "Arms",
+          "role": "melee",
+          "weights": {
+            "hit": 47.0,
+            "crit": 31.22,
+            "str": 2.2,
+            "agi": 1.71,
+            "exppct": 14.6,
+            "haste": 11.9,
+            "ap": 1.0,
+            "arpen": 0.45,
+            "mhDps": 20,
+            "sta": 0.1,
+            "rangedDps": 0.3,
+            "skill": 14.1
+          },
+          "priority": [
+            "hit",
+            "crit",
+            "str",
+            "agi",
+            "exppct",
+            "haste",
+            "ap",
+            "arpen"
+          ],
+          "caps": {
+            "hit": {
+              "cap": 8.0,
+              "afterCap": 0.0
+            },
+            "exppct": {
+              "cap": 6.5,
+              "afterCap": 0.0
+            }
+          },
+          "weightsConfidence": "published",
+          "estimatedKeys": [
+            "mhDps",
+            "sta",
+            "rangedDps",
+            "skill"
+          ],
+          "talentBuild": "32/17/2",
+          "simPreset": "Pre-BiS - Arms",
+          "gearquestWeights": {
+            "label": "Arms",
+            "weights": {
+              "hp5": 0.05,
+              "health": 0.05,
+              "resist": 0.03,
+              "rap": 0.02,
+              "str": 1,
+              "ap": 0.5,
+              "crit": 0.6,
+              "hit": 1.35,
+              "agi": 0.35,
+              "haste": 0.4,
+              "sta": 0.25,
+              "armor": 0.02,
+              "defense": 0.05,
+              "dodge": 0.06,
+              "parry": 0.06,
+              "block": 0.02,
+              "blockValue": 0.02
+            },
+            "note": "Escala relativa do addon (stat principal = 1). Hit/crit/haste por ponto exibido no item.",
+            "dpsWeight": 7
+          },
+          "sources": [
+            {
+              "url": "https://wowforeverbislist.com/preraid/warrior/arms/",
+              "title": "wowforeverbislist.com — warrior/arms",
+              "note": "EP numérico (base AP=1 ou SP/HP=1). Preset: Pre-BiS - Arms. Atualizado 2026-11-17."
+            },
+            {
+              "url": "https://www.curseforge.com/wow/addons/gearquest-forever",
+              "title": "GearQuest Forever v1.1.9 — _generated/ScoringWeights.generated.lua",
+              "note": "Tabela de pesos interna do addon (gearquestWeights)."
+            },
+            {
+              "url": "https://www.icy-veins.com/wow-forever/arms-warrior-melee-dps-pve-stat-priority",
+              "title": "Icy Veins Forever Arms",
+              "note": "Weapon DPS > Hit > Expertise > Crit > Str"
+            }
+          ]
+        },
+        {
+          "id": "fury",
+          "name": "Fury",
+          "role": "melee",
+          "weights": {
+            "exppct": 23.5,
+            "crit": 31.64,
+            "str": 2.2,
+            "haste": 17.6,
+            "agi": 1.7,
+            "hit": 16.9,
+            "ap": 1.0,
+            "arpen": 0.39,
+            "mhDps": 16,
+            "ohDps": 8,
+            "sta": 0.1,
+            "rangedDps": 0.3,
+            "skill": 5.1
+          },
+          "priority": [
+            "exppct",
+            "crit",
+            "str",
+            "haste",
+            "agi",
+            "hit",
+            "ap",
+            "arpen"
+          ],
+          "caps": {
+            "exppct": {
+              "cap": 6.5,
+              "afterCap": 0.0
+            },
+            "hit": {
+              "cap": 8.0,
+              "afterCap": 4.21,
+              "secondCap": 27.0,
+              "afterSecondCap": 0.0
+            }
+          },
+          "weightsConfidence": "published",
+          "estimatedKeys": [
+            "mhDps",
+            "ohDps",
+            "sta",
+            "rangedDps",
+            "skill"
+          ],
+          "talentBuild": "17/33/1",
+          "simPreset": "Pre-BiS - Fury",
+          "gearquestWeights": {
+            "label": "Fury",
+            "weights": {
+              "hp5": 0.05,
+              "health": 0.05,
+              "resist": 0.03,
+              "rap": 0.02,
+              "str": 1,
+              "ap": 0.55,
+              "crit": 0.65,
+              "hit": 1.45,
+              "agi": 0.4,
+              "haste": 0.45,
+              "sta": 0.25,
+              "armor": 0.02,
+              "defense": 0.05,
+              "dodge": 0.06,
+              "parry": 0.06,
+              "block": 0.02,
+              "blockValue": 0.02
+            },
+            "note": "Escala relativa do addon (stat principal = 1). Hit/crit/haste por ponto exibido no item.",
+            "dpsWeight": 3.41
+          },
+          "sources": [
+            {
+              "url": "https://wowforeverbislist.com/preraid/warrior/fury/",
+              "title": "wowforeverbislist.com — warrior/fury",
+              "note": "EP numérico (base AP=1 ou SP/HP=1). Preset: Pre-BiS - Fury. Atualizado 2026-11-17."
+            },
+            {
+              "url": "https://www.curseforge.com/wow/addons/gearquest-forever",
+              "title": "GearQuest Forever v1.1.9 — _generated/ScoringWeights.generated.lua",
+              "note": "Tabela de pesos interna do addon (gearquestWeights)."
+            },
+            {
+              "url": "https://www.icy-veins.com/wow-forever/fury-warrior-melee-dps-pve-stat-priority",
+              "title": "Icy Veins Forever Fury",
+              "note": "Weapon DPS > Hit > Expertise > Crit > Str"
+            },
+            {
+              "url": "https://wow.gg/guides/wow-forever-fury-warrior",
+              "title": "wow.gg Forever Fury",
+              "note": "Weapon damage > Hit > Expertise > Crit > Str"
+            }
+          ]
+        },
+        {
+          "id": "protection",
+          "name": "Protection",
+          "role": "tank",
+          "weights": {
+            "defense": 15.0,
+            "exppct": 19.3,
+            "sta": 1.0,
+            "str": 0.54,
+            "blockValue": 0.53,
+            "agi": 0.44,
+            "crit": 5.24,
+            "ap": 0.23,
+            "hit": 0.35,
+            "armor": 0.08,
+            "dodge": 10.0,
+            "parry": 10.0,
+            "block": 5.0,
+            "mhDps": 3,
+            "rangedDps": 0.1
+          },
+          "priority": [
+            "defense",
+            "exppct",
+            "sta",
+            "str",
+            "blockValue",
+            "agi",
+            "crit",
+            "ap"
+          ],
+          "caps": {
+            "defense": {
+              "cap": 440.0,
+              "afterCap": 0.17
+            },
+            "exppct": {
+              "cap": 6.5,
+              "afterCap": 0.0
+            },
+            "hit": {
+              "cap": 8.0,
+              "afterCap": 0.0
+            }
+          },
+          "weightsConfidence": "published",
+          "estimatedKeys": [
+            "armor",
+            "dodge",
+            "parry",
+            "block",
+            "mhDps",
+            "rangedDps"
+          ],
+          "talentBuild": "5/15/31",
+          "simPreset": "Pre-BiS (Defense Cap)",
+          "gearquestWeights": {
+            "label": "Protection",
+            "weights": {
+              "hp5": 0.05,
+              "health": 0.05,
+              "resist": 0.03,
+              "rap": 0.02,
+              "sta": 1,
+              "armor": 0.06,
+              "defense": 0.85,
+              "blockValue": 0.7,
+              "block": 0.6,
+              "dodge": 0.65,
+              "parry": 0.6,
+              "hit": 0.52,
+              "str": 0.25,
+              "ap": 0.12,
+              "crit": 0.27,
+              "agi": 0.3,
+              "haste": 0.16999999999999998
+            },
+            "note": "Escala relativa do addon (stat principal = 1). Hit/crit/haste por ponto exibido no item.",
+            "dpsWeight": 1.75
+          },
+          "sources": [
+            {
+              "url": "https://wowforeverbislist.com/preraid/warrior/protection/",
+              "title": "wowforeverbislist.com — warrior/protection",
+              "note": "EP numérico (base AP=1 ou SP/HP=1). Preset: Pre-BiS (Defense Cap). Atualizado 2026-11-17."
+            },
+            {
+              "url": "https://www.curseforge.com/wow/addons/gearquest-forever",
+              "title": "GearQuest Forever v1.1.9 — _generated/ScoringWeights.generated.lua",
+              "note": "Tabela de pesos interna do addon (gearquestWeights)."
+            },
+            {
+              "url": "https://www.icy-veins.com/wow-forever/protection-warrior-tank-pve-stat-priority",
+              "title": "Icy Veins Forever Prot Warrior",
+              "note": "Ofensivo: Expertise, Hit, Agi, Str, Sta. Defensivo: Sta, Armor, Agi, Avoidance, Defense. Dodge cap 6.5%"
+            },
+            {
+              "url": "https://wow.gg/guides/wow-forever-protection-warrior",
+              "title": "wow.gg Forever Prot Warrior",
+              "note": "Sta > Armor > Agi > Dodge/Parry > Defense"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "paladin",
+      "name": "Paladin",
+      "color": "#F48CBA",
+      "armor": {
+        "base": "mail",
+        "upgradeAt": 40,
+        "upgradeTo": "plate"
+      },
+      "weapons": [
+        "1h-axe",
+        "2h-axe",
+        "1h-mace",
+        "2h-mace",
+        "polearm(20)",
+        "1h-sword",
+        "2h-sword"
+      ],
+      "dualWield": null,
+      "shield": true,
+      "rangedSlot": "relic:libram",
+      "specs": [
+        {
+          "id": "holy",
+          "name": "Holy",
+          "role": "healer",
+          "weights": {
+            "healing": 1.0,
+            "mp5": 0.7,
+            "crit": 7.0,
+            "haste": 5.0,
+            "int": 0.45,
+            "spi": 0.15,
+            "sta": 0.1
+          },
+          "priority": [
+            "healing",
+            "mp5",
+            "crit",
+            "haste",
+            "int",
+            "spi",
+            "sta"
+          ],
+          "caps": {},
+          "weightsConfidence": "derived",
+          "estimatedKeys": [],
+          "talentBuild": null,
+          "simPreset": "wowforeverbislist own estimates",
+          "gearquestWeights": {
+            "label": "Holy - healing",
+            "weights": {
+              "spellPower": 1.35,
+              "healing": 1.3,
+              "int": 0.85,
+              "mp5": 1.1,
+              "spi": 0.3,
+              "sta": 0.3,
+              "agi": 0.02,
+              "armor": 0.004,
+              "crit": 0.8,
+              "hit": 0.05,
+              "haste": 0.5,
+              "defense": 0.02,
+              "dodge": 0.03,
+              "parry": 0.02,
+              "block": 0.01,
+              "blockValue": 0.01,
+              "resist": 0.02,
+              "mana": 0.04,
+              "health": 0.02,
+              "hp5": 0.05,
+              "spHoly": 1.8
+            },
+            "note": "Escala relativa do addon (stat principal = 1). Hit/crit/haste por ponto exibido no item.",
+            "dpsWeight": 0.086
+          },
+          "sources": [
+            {
+              "url": "https://wowforeverbislist.com/preraid/paladin/holy/",
+              "title": "wowforeverbislist.com — paladin/holy",
+              "note": "EP numérico (base AP=1 ou SP/HP=1). Preset: wowforeverbislist own estimates. Atualizado 2026-11-17."
+            },
+            {
+              "url": "https://www.curseforge.com/wow/addons/gearquest-forever",
+              "title": "GearQuest Forever v1.1.9 — _generated/ScoringWeights.generated.lua",
+              "note": "Tabela de pesos interna do addon (gearquestWeights)."
+            },
+            {
+              "url": "https://wow.gg/guides/wow-forever-holy-paladin",
+              "title": "wow.gg Forever Holy Paladin",
+              "note": "Healing > Int > Spi > MP5 > Crit"
+            }
+          ]
+        },
+        {
+          "id": "protection",
+          "name": "Protection",
+          "role": "tank",
+          "weights": {
+            "defense": 15.0,
+            "block": 5.2,
+            "sta": 1.0,
+            "dodge": 10.28,
+            "agi": 0.69,
+            "parry": 10.3,
+            "blockValue": 0.53,
+            "exppct": 3.41,
+            "hit": 0.3,
+            "armor": 0.08,
+            "spellPower": 0.3,
+            "int": 0.1,
+            "mhDps": 2
+          },
+          "priority": [
+            "defense",
+            "block",
+            "sta",
+            "dodge",
+            "agi",
+            "parry",
+            "blockValue",
+            "exppct"
+          ],
+          "caps": {
+            "defense": {
+              "cap": 440.0,
+              "afterCap": 1.47
+            },
+            "exppct": {
+              "cap": 6.5,
+              "afterCap": 0.0
+            },
+            "hit": {
+              "cap": 8.0,
+              "afterCap": 0.0
+            }
+          },
+          "weightsConfidence": "published",
+          "estimatedKeys": [
+            "armor",
+            "spellPower",
+            "int",
+            "mhDps"
+          ],
+          "talentBuild": "12/32/7",
+          "simPreset": "WoWSims Default",
+          "gearquestWeights": {
+            "label": "Protection - one-hand + shield tanking",
+            "weights": {
+              "sta": 1,
+              "str": 0.3,
+              "agi": 0.4,
+              "int": 0.2,
+              "spi": 0.05,
+              "ap": 0.15,
+              "armor": 0.2,
+              "spellPower": 0.9,
+              "healing": 0.02,
+              "mp5": 0.2,
+              "crit": 0.35,
+              "hit": 0.65,
+              "haste": 0.25,
+              "defense": 0.85,
+              "dodge": 0.65,
+              "parry": 0.6,
+              "block": 0.8,
+              "blockValue": 0.45,
+              "resist": 0.05,
+              "mana": 0.02,
+              "health": 0.06,
+              "hp5": 0.1,
+              "spHoly": 0.05
+            },
+            "note": "Escala relativa do addon (stat principal = 1). Hit/crit/haste por ponto exibido no item.",
+            "dpsWeight": 0.5
+          },
+          "sources": [
+            {
+              "url": "https://wowforeverbislist.com/preraid/paladin/protection/",
+              "title": "wowforeverbislist.com — paladin/protection",
+              "note": "EP numérico (base AP=1 ou SP/HP=1). Preset: WoWSims Default. Atualizado 2026-11-17."
+            },
+            {
+              "url": "https://www.curseforge.com/wow/addons/gearquest-forever",
+              "title": "GearQuest Forever v1.1.9 — _generated/ScoringWeights.generated.lua",
+              "note": "Tabela de pesos interna do addon (gearquestWeights)."
+            },
+            {
+              "url": "https://wow.gg/guides/wow-forever-protection-paladin",
+              "title": "wow.gg Forever Prot Paladin",
+              "note": "Sta > Defense > Spell Power > Int > Str (Seal of Fury: taunt + absorb)"
+            }
+          ]
+        },
+        {
+          "id": "retribution",
+          "name": "Retribution",
+          "role": "melee",
+          "weights": {
+            "hit": 68.3,
+            "exppct": 51.0,
+            "crit": 43.12,
+            "str": 2.4,
+            "spellPower": 2.36,
+            "spHoly": 2.36,
+            "agi": 2.23,
+            "int": 2.06,
+            "mhDps": 18,
+            "ap": 1.0,
+            "sta": 0.1,
+            "skill": 20.5
+          },
+          "priority": [
+            "hit",
+            "exppct",
+            "crit",
+            "str",
+            "spellPower",
+            "spHoly",
+            "agi",
+            "int"
+          ],
+          "caps": {
+            "hit": {
+              "cap": 8.0,
+              "afterCap": 0.0,
+              "fromTalents": 1.0
+            },
+            "exppct": {
+              "cap": 6.5,
+              "afterCap": 0.0
+            }
+          },
+          "weightsConfidence": "published",
+          "estimatedKeys": [
+            "mhDps",
+            "ap",
+            "sta",
+            "skill"
+          ],
+          "talentBuild": "14/6/31",
+          "simPreset": "Unsealed Wrath",
+          "gearquestWeights": {
+            "label": "Retribution - two-hand melee damage",
+            "weights": {
+              "str": 1,
+              "agi": 0.35,
+              "sta": 0.25,
+              "int": 0.35,
+              "spi": 0.05,
+              "ap": 0.5,
+              "armor": 0.015,
+              "spellPower": 0.25,
+              "healing": 0.02,
+              "mp5": 0.35,
+              "crit": 0.5700000000000001,
+              "hit": 1.37,
+              "haste": 0.47000000000000003,
+              "defense": 0.03,
+              "dodge": 0.04,
+              "parry": 0.04,
+              "block": 0.01,
+              "blockValue": 0.01,
+              "resist": 0.02,
+              "mana": 0.02,
+              "health": 0.02,
+              "hp5": 0.04,
+              "spHoly": 0.02
+            },
+            "note": "Escala relativa do addon (stat principal = 1). Hit/crit/haste por ponto exibido no item.",
+            "dpsWeight": 4.31
+          },
+          "sources": [
+            {
+              "url": "https://wowforeverbislist.com/preraid/paladin/retribution/",
+              "title": "wowforeverbislist.com — paladin/retribution",
+              "note": "EP numérico (base AP=1 ou SP/HP=1). Preset: Unsealed Wrath. Atualizado 2026-11-17."
+            },
+            {
+              "url": "https://www.curseforge.com/wow/addons/gearquest-forever",
+              "title": "GearQuest Forever v1.1.9 — _generated/ScoringWeights.generated.lua",
+              "note": "Tabela de pesos interna do addon (gearquestWeights)."
+            },
+            {
+              "url": "https://www.icy-veins.com/wow-forever/retribution-paladin-melee-dps-pve-stat-priority",
+              "title": "Icy Veins Forever Ret",
+              "note": "Unsealed Wrath: Weapon DPS > Hit > Expertise > Str > SP"
+            }
+          ]
+        },
+        {
+          "id": "retribution-holy-shock",
+          "name": "Retribution (Holy Shock / Shockadin)",
+          "role": "melee",
+          "weights": {
+            "hit": 102.5,
+            "exppct": 62.0,
+            "spellPower": 5.78,
+            "crit": 65.24,
+            "int": 4.53,
+            "haste": 40.6,
+            "agi": 3.11,
+            "str": 2.5,
+            "mhDps": 10,
+            "ap": 1.0,
+            "sta": 0.1,
+            "skill": 30.8
+          },
+          "priority": [
+            "hit",
+            "exppct",
+            "spellPower",
+            "crit",
+            "int",
+            "haste",
+            "agi",
+            "str"
+          ],
+          "caps": {
+            "hit": {
+              "cap": 8.0,
+              "afterCap": 0.0
+            },
+            "exppct": {
+              "cap": 6.5,
+              "afterCap": 0.0
+            }
+          },
+          "weightsConfidence": "published",
+          "estimatedKeys": [
+            "mhDps",
+            "ap",
+            "sta",
+            "skill"
+          ],
+          "talentBuild": "23/0/28",
+          "simPreset": "Holy Shock",
+          "gearquestWeights": {
+            "label": "Shockadin - spell damage in melee",
+            "weights": {
+              "spellPower": 1,
+              "spHoly": 0.85,
+              "int": 0.4,
+              "crit": 0.55,
+              "sta": 0.15,
+              "str": 0.2,
+              "agi": 0.05,
+              "spi": 0.1,
+              "ap": 0.1,
+              "armor": 0.004,
+              "mp5": 0.2,
+              "hit": 0.4,
+              "haste": 0.3,
+              "defense": 0.03,
+              "dodge": 0.04,
+              "parry": 0.04,
+              "block": 0.02,
+              "blockValue": 0.02,
+              "resist": 0.03,
+              "mana": 0.03,
+              "health": 0.02,
+              "hp5": 0.04
+            },
+            "note": "Escala relativa do addon (stat principal = 1). Hit/crit/haste por ponto exibido no item.",
+            "dpsWeight": 0.4
+          },
+          "sources": [
+            {
+              "url": "https://wowforeverbislist.com/preraid/paladin/holy-shock/",
+              "title": "wowforeverbislist.com — paladin/holy-shock",
+              "note": "EP numérico (base AP=1 ou SP/HP=1). Preset: Holy Shock. Atualizado 2026-11-17."
+            },
+            {
+              "url": "https://www.curseforge.com/wow/addons/gearquest-forever",
+              "title": "GearQuest Forever v1.1.9 — _generated/ScoringWeights.generated.lua",
+              "note": "Tabela de pesos interna do addon (gearquestWeights)."
+            },
+            {
+              "url": "https://www.icy-veins.com/wow-forever/retribution-paladin-melee-dps-pve-stat-priority",
+              "title": "Icy Veins Forever Ret",
+              "note": "Holy Shock build: Weapon DPS > Hit > SP > Crit > Expertise"
+            }
+          ],
+          "variantOf": "retribution"
+        }
+      ]
+    },
+    {
+      "id": "hunter",
+      "name": "Hunter",
+      "color": "#AAD372",
+      "armor": {
+        "base": "leather",
+        "upgradeAt": 40,
+        "upgradeTo": "mail"
+      },
+      "weapons": [
+        "1h-axe",
+        "2h-axe",
+        "dagger",
+        "fist",
+        "polearm(20)",
+        "staff",
+        "1h-sword",
+        "2h-sword",
+        "bow",
+        "crossbow",
+        "gun",
+        "thrown"
+      ],
+      "dualWield": 20,
+      "shield": false,
+      "rangedSlot": "ranged-weapon (bow/crossbow/gun; thrown listado)",
+      "specs": [
+        {
+          "id": "beast-mastery",
+          "name": "Beast Mastery",
+          "role": "ranged",
+          "weights": {
+            "crit": 34.63,
+            "hit": 20.53,
+            "agi": 2.95,
+            "haste": 18.95,
+            "int": 1.21,
+            "rap": 1.0,
+            "rangedDps": 18,
+            "sta": 0.1,
+            "mhDps": 0.5
+          },
+          "priority": [
+            "crit",
+            "hit",
+            "agi",
+            "haste",
+            "int",
+            "rap"
+          ],
+          "caps": {
+            "hit": {
+              "cap": 8.0,
+              "afterCap": 0.0
+            }
+          },
+          "weightsConfidence": "published",
+          "estimatedKeys": [
+            "rangedDps",
+            "sta",
+            "mhDps"
+          ],
+          "talentBuild": "31/20/0",
+          "simPreset": "WoWSims BM",
+          "gearquestWeights": {
+            "label": "Beast Mastery",
+            "weights": {
+              "int": 0.15,
+              "spi": 0.02,
+              "mana": 0.01,
+              "mp5": 0.05,
+              "hp5": 0.02,
+              "health": 0.01,
+              "resist": 0.02,
+              "sta": 0.1,
+              "armor": 0.005,
+              "defense": 0.02,
+              "dodge": 0.05,
+              "ap": 0.1,
+              "agi": 1,
+              "rap": 0.5,
+              "crit": 0.78,
+              "hit": 2.2,
+              "haste": 0.65
+            },
+            "note": "Escala relativa do addon (stat principal = 1). Hit/crit/haste por ponto exibido no item.",
+            "dpsWeight": 0.05,
+            "dpsWeightRanged": 14
+          },
+          "sources": [
+            {
+              "url": "https://wowforeverbislist.com/preraid/hunter/beast-mastery/",
+              "title": "wowforeverbislist.com — hunter/beast-mastery",
+              "note": "EP numérico (base AP=1 ou SP/HP=1). Preset: WoWSims BM. Atualizado 2026-11-17."
+            },
+            {
+              "url": "https://www.curseforge.com/wow/addons/gearquest-forever",
+              "title": "GearQuest Forever v1.1.9 — _generated/ScoringWeights.generated.lua",
+              "note": "Tabela de pesos interna do addon (gearquestWeights)."
+            }
+          ]
+        },
+        {
+          "id": "marksmanship",
+          "name": "Marksmanship",
+          "role": "ranged",
+          "weights": {
+            "crit": 34.53,
+            "hit": 19.0,
+            "agi": 2.93,
+            "haste": 24.67,
+            "int": 1.23,
+            "rap": 1.0,
+            "rangedDps": 22,
+            "sta": 0.1,
+            "mhDps": 0.5
+          },
+          "priority": [
+            "crit",
+            "hit",
+            "agi",
+            "haste",
+            "int",
+            "rap"
+          ],
+          "caps": {
+            "hit": {
+              "cap": 8.0,
+              "afterCap": 0.0
+            }
+          },
+          "weightsConfidence": "published",
+          "estimatedKeys": [
+            "rangedDps",
+            "sta",
+            "mhDps"
+          ],
+          "talentBuild": "5/41/5",
+          "simPreset": "WoWSims MM",
+          "gearquestWeights": {
+            "label": "Marksmanship",
+            "weights": {
+              "int": 0.4,
+              "spi": 0.02,
+              "mana": 0.01,
+              "mp5": 0.05,
+              "hp5": 0.02,
+              "health": 0.01,
+              "resist": 0.02,
+              "sta": 0.1,
+              "armor": 0.005,
+              "defense": 0.02,
+              "dodge": 0.05,
+              "ap": 0.1,
+              "agi": 1,
+              "rap": 0.45,
+              "crit": 0.85,
+              "hit": 2.35,
+              "haste": 0.65
+            },
+            "note": "Escala relativa do addon (stat principal = 1). Hit/crit/haste por ponto exibido no item.",
+            "dpsWeight": 0.05,
+            "dpsWeightRanged": 14
+          },
+          "sources": [
+            {
+              "url": "https://wowforeverbislist.com/preraid/hunter/marksmanship/",
+              "title": "wowforeverbislist.com — hunter/marksmanship",
+              "note": "EP numérico (base AP=1 ou SP/HP=1). Preset: WoWSims MM. Atualizado 2026-11-17."
+            },
+            {
+              "url": "https://www.curseforge.com/wow/addons/gearquest-forever",
+              "title": "GearQuest Forever v1.1.9 — _generated/ScoringWeights.generated.lua",
+              "note": "Tabela de pesos interna do addon (gearquestWeights)."
+            },
+            {
+              "url": "https://wow.gg/guides/wow-forever-marksmanship-hunter",
+              "title": "wow.gg Forever MM",
+              "note": "Ranged weapon damage > Hit > Crit > Agi > AP"
+            }
+          ]
+        },
+        {
+          "id": "survival",
+          "name": "Survival",
+          "role": "ranged",
+          "weights": {
+            "crit": 35.0,
+            "hit": 19.17,
+            "agi": 3.38,
+            "haste": 20.83,
+            "int": 1.71,
+            "rap": 1.0,
+            "rangedDps": 18,
+            "sta": 0.1,
+            "mhDps": 1
+          },
+          "priority": [
+            "crit",
+            "hit",
+            "agi",
+            "haste",
+            "int",
+            "rap"
+          ],
+          "caps": {
+            "hit": {
+              "cap": 8.0,
+              "afterCap": 0.0,
+              "fromTalents": 3.0
+            }
+          },
+          "weightsConfidence": "published",
+          "estimatedKeys": [
+            "rangedDps",
+            "sta",
+            "mhDps"
+          ],
+          "talentBuild": "3/19/29",
+          "simPreset": "WoWSims SV",
+          "gearquestWeights": {
+            "label": "Survival",
+            "weights": {
+              "int": 0.15,
+              "spi": 0.02,
+              "mana": 0.01,
+              "mp5": 0.05,
+              "hp5": 0.02,
+              "health": 0.01,
+              "resist": 0.02,
+              "sta": 0.1,
+              "armor": 0.005,
+              "defense": 0.02,
+              "dodge": 0.05,
+              "str": 0.7,
+              "ap": 0.45,
+              "agi": 1,
+              "rap": 0.42,
+              "crit": 0.8,
+              "hit": 2.2,
+              "haste": 0.65
+            },
+            "note": "Escala relativa do addon (stat principal = 1). Hit/crit/haste por ponto exibido no item.",
+            "dpsWeight": 10,
+            "dpsWeightRanged": 6
+          },
+          "sources": [
+            {
+              "url": "https://wowforeverbislist.com/preraid/hunter/survival/",
+              "title": "wowforeverbislist.com — hunter/survival",
+              "note": "EP numérico (base AP=1 ou SP/HP=1). Preset: WoWSims SV. Atualizado 2026-11-17."
+            },
+            {
+              "url": "https://www.curseforge.com/wow/addons/gearquest-forever",
+              "title": "GearQuest Forever v1.1.9 — _generated/ScoringWeights.generated.lua",
+              "note": "Tabela de pesos interna do addon (gearquestWeights)."
+            },
+            {
+              "url": "https://www.icy-veins.com/wow-forever/survival-hunter-melee-dps-pve-stat-priority",
+              "title": "Icy Veins Forever Survival",
+              "note": "Weapon Damage > Hit > Crit > Agi > AP; hit cap 8%"
+            }
+          ]
+        },
+        {
+          "id": "survival-melee",
+          "name": "Survival (Melee)",
+          "role": "melee",
+          "weights": {
+            "crit": 7.0,
+            "exppct": 44.5,
+            "agi": 2.85,
+            "hit": 23.5,
+            "mp5": 1.95,
+            "haste": 17.0,
+            "ap": 1.35,
+            "mhDps": 16,
+            "rangedDps": 4,
+            "sta": 0.1,
+            "skill": 7.0
+          },
+          "priority": [
+            "crit",
+            "exppct",
+            "agi",
+            "hit",
+            "mp5",
+            "haste",
+            "ap"
+          ],
+          "caps": {
+            "exppct": {
+              "cap": 6.5,
+              "afterCap": 0.0
+            },
+            "hit": {
+              "cap": 8.0,
+              "afterCap": 5.85,
+              "secondCap": 27.0,
+              "afterSecondCap": 0.0,
+              "fromTalents": 3.0
+            }
+          },
+          "weightsConfidence": "published",
+          "estimatedKeys": [
+            "mhDps",
+            "rangedDps",
+            "sta",
+            "skill"
+          ],
+          "talentBuild": "16/4/31",
+          "simPreset": "WoWSims SV Melee",
+          "gearquestWeights": {
+            "label": "Survival",
+            "weights": {
+              "int": 0.15,
+              "spi": 0.02,
+              "mana": 0.01,
+              "mp5": 0.05,
+              "hp5": 0.02,
+              "health": 0.01,
+              "resist": 0.02,
+              "sta": 0.1,
+              "armor": 0.005,
+              "defense": 0.02,
+              "dodge": 0.05,
+              "str": 0.7,
+              "ap": 0.45,
+              "agi": 1,
+              "rap": 0.42,
+              "crit": 0.8,
+              "hit": 2.2,
+              "haste": 0.65
+            },
+            "note": "Escala relativa do addon (stat principal = 1). Hit/crit/haste por ponto exibido no item.",
+            "dpsWeight": 10,
+            "dpsWeightRanged": 6
+          },
+          "sources": [
+            {
+              "url": "https://wowforeverbislist.com/preraid/hunter/survival-melee/",
+              "title": "wowforeverbislist.com — hunter/survival-melee",
+              "note": "EP numérico (base AP=1 ou SP/HP=1). Preset: WoWSims SV Melee. Atualizado 2026-11-17."
+            },
+            {
+              "url": "https://www.curseforge.com/wow/addons/gearquest-forever",
+              "title": "GearQuest Forever v1.1.9 — _generated/ScoringWeights.generated.lua",
+              "note": "Tabela de pesos interna do addon (gearquestWeights)."
+            },
+            {
+              "url": "https://wow.gg/guides/wow-forever-survival-hunter",
+              "title": "wow.gg Forever Survival",
+              "note": "Melee weapon damage > Hit > Crit > Agi > AP"
+            }
+          ],
+          "variantOf": "survival"
+        },
+        {
+          "id": "survival-weave",
+          "name": "Survival (Melee Weave)",
+          "role": "ranged",
+          "weights": {
+            "crit": 34.12,
+            "hit": 28.75,
+            "agi": 5.5,
+            "exppct": 36.25,
+            "haste": 31.25,
+            "mhDps": 10,
+            "rangedDps": 14,
+            "sta": 0.1
+          },
+          "priority": [
+            "crit",
+            "hit",
+            "agi",
+            "exppct",
+            "haste"
+          ],
+          "caps": {
+            "exppct": {
+              "cap": 6.5,
+              "afterCap": 0.0
+            },
+            "hit": {
+              "cap": 8.0,
+              "afterCap": 0.0,
+              "fromTalents": 3.0
+            }
+          },
+          "weightsConfidence": "published",
+          "estimatedKeys": [
+            "mhDps",
+            "rangedDps",
+            "sta"
+          ],
+          "talentBuild": "0/20/31",
+          "simPreset": "WoWSims SV Weave",
+          "gearquestWeights": {
+            "label": "Survival",
+            "weights": {
+              "int": 0.15,
+              "spi": 0.02,
+              "mana": 0.01,
+              "mp5": 0.05,
+              "hp5": 0.02,
+              "health": 0.01,
+              "resist": 0.02,
+              "sta": 0.1,
+              "armor": 0.005,
+              "defense": 0.02,
+              "dodge": 0.05,
+              "str": 0.7,
+              "ap": 0.45,
+              "agi": 1,
+              "rap": 0.42,
+              "crit": 0.8,
+              "hit": 2.2,
+              "haste": 0.65
+            },
+            "note": "Escala relativa do addon (stat principal = 1). Hit/crit/haste por ponto exibido no item.",
+            "dpsWeight": 10,
+            "dpsWeightRanged": 6
+          },
+          "sources": [
+            {
+              "url": "https://wowforeverbislist.com/preraid/hunter/sv-weave/",
+              "title": "wowforeverbislist.com — hunter/sv-weave",
+              "note": "EP numérico (base AP=1 ou SP/HP=1). Preset: WoWSims SV Weave. Atualizado 2026-11-17."
+            },
+            {
+              "url": "https://www.curseforge.com/wow/addons/gearquest-forever",
+              "title": "GearQuest Forever v1.1.9 — _generated/ScoringWeights.generated.lua",
+              "note": "Tabela de pesos interna do addon (gearquestWeights)."
+            }
+          ],
+          "variantOf": "survival"
+        }
+      ]
+    },
+    {
+      "id": "rogue",
+      "name": "Rogue",
+      "color": "#FFF468",
+      "armor": {
+        "base": "leather"
+      },
+      "weapons": [
+        "dagger",
+        "fist",
+        "1h-mace",
+        "1h-sword",
+        "1h-axe (NOVO no Forever)",
+        "bow",
+        "crossbow",
+        "gun",
+        "thrown"
+      ],
+      "dualWield": 10,
+      "shield": false,
+      "rangedSlot": "ranged-weapon (bow/crossbow/gun/thrown)",
+      "specs": [
+        {
+          "id": "assassination",
+          "name": "Assassination",
+          "role": "melee",
+          "weights": {
+            "hit": 28.0,
+            "exppct": 27.7,
+            "agi": 2.06,
+            "crit": 28.28,
+            "haste": 19.3,
+            "str": 1.1,
+            "ap": 1.0,
+            "spellPen": 0.65,
+            "mhDps": 14,
+            "ohDps": 10,
+            "sta": 0.1,
+            "rangedDps": 0.5,
+            "skill": 8.4
+          },
+          "priority": [
+            "hit",
+            "exppct",
+            "agi",
+            "crit",
+            "haste",
+            "str",
+            "ap",
+            "spellPen"
+          ],
+          "caps": {
+            "hit": {
+              "cap": 8.0,
+              "afterCap": 6.97,
+              "secondCap": 27.0,
+              "afterSecondCap": 0.0,
+              "fromTalents": 3.0
+            },
+            "exppct": {
+              "cap": 6.5,
+              "afterCap": 0.0
+            }
+          },
+          "weightsConfidence": "published",
+          "estimatedKeys": [
+            "mhDps",
+            "ohDps",
+            "sta",
+            "rangedDps",
+            "skill"
+          ],
+          "talentBuild": "31/19/1",
+          "simPreset": "Assassination",
+          "gearquestWeights": {
+            "label": "Assassination",
+            "weights": {
+              "str": 0.35,
+              "agi": 1,
+              "ap": 0.4,
+              "rap": 0.02,
+              "crit": 0.9,
+              "hit": 1.85,
+              "haste": 0.6,
+              "sta": 0.1,
+              "armor": 0.005,
+              "defense": 0.02,
+              "dodge": 0.1,
+              "parry": 0.03,
+              "hp5": 0.02,
+              "health": 0.01,
+              "resist": 0.02
+            },
+            "note": "Escala relativa do addon (stat principal = 1). Hit/crit/haste por ponto exibido no item.",
+            "dpsWeight": 15
+          },
+          "sources": [
+            {
+              "url": "https://wowforeverbislist.com/preraid/rogue/assassination/",
+              "title": "wowforeverbislist.com — rogue/assassination",
+              "note": "EP numérico (base AP=1 ou SP/HP=1). Preset: Assassination. Atualizado 2026-11-17."
+            },
+            {
+              "url": "https://www.curseforge.com/wow/addons/gearquest-forever",
+              "title": "GearQuest Forever v1.1.9 — _generated/ScoringWeights.generated.lua",
+              "note": "Tabela de pesos interna do addon (gearquestWeights)."
+            }
+          ]
+        },
+        {
+          "id": "combat",
+          "name": "Combat",
+          "role": "melee",
+          "weights": {
+            "exppct": 25.5,
+            "hit": 24.2,
+            "agi": 1.96,
+            "haste": 17.2,
+            "crit": 23.8,
+            "str": 1.1,
+            "ap": 1.0,
+            "arpen": 0.41,
+            "mhDps": 17,
+            "ohDps": 8,
+            "sta": 0.1,
+            "rangedDps": 0.5,
+            "skill": 7.3
+          },
+          "priority": [
+            "exppct",
+            "hit",
+            "agi",
+            "haste",
+            "crit",
+            "str",
+            "ap",
+            "arpen"
+          ],
+          "caps": {
+            "exppct": {
+              "cap": 6.5,
+              "afterCap": 0.0
+            },
+            "hit": {
+              "cap": 8.0,
+              "afterCap": 6.02,
+              "secondCap": 27.0,
+              "afterSecondCap": 0.0,
+              "fromTalents": 3.0
+            }
+          },
+          "weightsConfidence": "published",
+          "estimatedKeys": [
+            "mhDps",
+            "ohDps",
+            "sta",
+            "rangedDps",
+            "skill"
+          ],
+          "talentBuild": "16/35/0",
+          "simPreset": "Combat Sinister",
+          "gearquestWeights": {
+            "label": "Combat",
+            "weights": {
+              "str": 0.35,
+              "agi": 1,
+              "ap": 0.35,
+              "rap": 0.02,
+              "crit": 0.85,
+              "hit": 2,
+              "haste": 0.65,
+              "sta": 0.1,
+              "armor": 0.005,
+              "defense": 0.02,
+              "dodge": 0.1,
+              "parry": 0.03,
+              "hp5": 0.02,
+              "health": 0.01,
+              "resist": 0.02
+            },
+            "note": "Escala relativa do addon (stat principal = 1). Hit/crit/haste por ponto exibido no item.",
+            "dpsWeight": 15
+          },
+          "sources": [
+            {
+              "url": "https://wowforeverbislist.com/preraid/rogue/combat/",
+              "title": "wowforeverbislist.com — rogue/combat",
+              "note": "EP numérico (base AP=1 ou SP/HP=1). Preset: Combat Sinister. Atualizado 2026-11-17."
+            },
+            {
+              "url": "https://www.curseforge.com/wow/addons/gearquest-forever",
+              "title": "GearQuest Forever v1.1.9 — _generated/ScoringWeights.generated.lua",
+              "note": "Tabela de pesos interna do addon (gearquestWeights)."
+            }
+          ]
+        },
+        {
+          "id": "combat-daggers",
+          "name": "Combat (Daggers)",
+          "role": "melee",
+          "weights": {
+            "hit": 23.5,
+            "exppct": 22.1,
+            "agi": 1.95,
+            "haste": 17.0,
+            "crit": 23.52,
+            "str": 1.1,
+            "ap": 1.0,
+            "arpen": 0.43,
+            "mhDps": 15,
+            "ohDps": 7,
+            "sta": 0.1,
+            "rangedDps": 0.5,
+            "skill": 7.0
+          },
+          "priority": [
+            "hit",
+            "exppct",
+            "agi",
+            "haste",
+            "crit",
+            "str",
+            "ap",
+            "arpen"
+          ],
+          "caps": {
+            "hit": {
+              "cap": 8.0,
+              "afterCap": 5.85,
+              "secondCap": 27.0,
+              "afterSecondCap": 0.0,
+              "fromTalents": 3.0
+            },
+            "exppct": {
+              "cap": 6.5,
+              "afterCap": 0.0
+            }
+          },
+          "weightsConfidence": "published",
+          "estimatedKeys": [
+            "mhDps",
+            "ohDps",
+            "sta",
+            "rangedDps",
+            "skill"
+          ],
+          "talentBuild": "13/33/5",
+          "simPreset": "Combat Daggers",
+          "gearquestWeights": {
+            "label": "Combat",
+            "weights": {
+              "str": 0.35,
+              "agi": 1,
+              "ap": 0.35,
+              "rap": 0.02,
+              "crit": 0.85,
+              "hit": 2,
+              "haste": 0.65,
+              "sta": 0.1,
+              "armor": 0.005,
+              "defense": 0.02,
+              "dodge": 0.1,
+              "parry": 0.03,
+              "hp5": 0.02,
+              "health": 0.01,
+              "resist": 0.02
+            },
+            "note": "Escala relativa do addon (stat principal = 1). Hit/crit/haste por ponto exibido no item.",
+            "dpsWeight": 15
+          },
+          "sources": [
+            {
+              "url": "https://wowforeverbislist.com/preraid/rogue/combat-daggers/",
+              "title": "wowforeverbislist.com — rogue/combat-daggers",
+              "note": "EP numérico (base AP=1 ou SP/HP=1). Preset: Combat Daggers. Atualizado 2026-11-17."
+            },
+            {
+              "url": "https://www.curseforge.com/wow/addons/gearquest-forever",
+              "title": "GearQuest Forever v1.1.9 — _generated/ScoringWeights.generated.lua",
+              "note": "Tabela de pesos interna do addon (gearquestWeights)."
+            }
+          ],
+          "variantOf": "combat"
+        },
+        {
+          "id": "subtlety",
+          "name": "Subtlety",
+          "role": "melee",
+          "weights": {
+            "exppct": 24.2,
+            "hit": 21.2,
+            "agi": 1.93,
+            "crit": 22.82,
+            "haste": 14.3,
+            "str": 1.1,
+            "ap": 1.0,
+            "arpen": 0.33,
+            "mhDps": 14,
+            "ohDps": 7,
+            "sta": 0.1,
+            "rangedDps": 0.5,
+            "skill": 6.4
+          },
+          "priority": [
+            "exppct",
+            "hit",
+            "agi",
+            "crit",
+            "haste",
+            "str",
+            "ap",
+            "arpen"
+          ],
+          "caps": {
+            "exppct": {
+              "cap": 6.5,
+              "afterCap": 0.0
+            },
+            "hit": {
+              "cap": 8.0,
+              "afterCap": 5.28,
+              "secondCap": 27.0,
+              "afterSecondCap": 0.0,
+              "fromTalents": 3.0
+            }
+          },
+          "weightsConfidence": "published",
+          "estimatedKeys": [
+            "mhDps",
+            "ohDps",
+            "sta",
+            "rangedDps",
+            "skill"
+          ],
+          "talentBuild": "12/8/31",
+          "simPreset": "Subtlety",
+          "gearquestWeights": {
+            "label": "Subtlety",
+            "weights": {
+              "str": 0.35,
+              "agi": 1,
+              "ap": 0.35,
+              "rap": 0.02,
+              "crit": 1,
+              "hit": 1.85,
+              "haste": 0.6,
+              "sta": 0.1,
+              "armor": 0.005,
+              "defense": 0.02,
+              "dodge": 0.1,
+              "parry": 0.03,
+              "hp5": 0.02,
+              "health": 0.01,
+              "resist": 0.02
+            },
+            "note": "Escala relativa do addon (stat principal = 1). Hit/crit/haste por ponto exibido no item.",
+            "dpsWeight": 15
+          },
+          "sources": [
+            {
+              "url": "https://wowforeverbislist.com/preraid/rogue/subtlety/",
+              "title": "wowforeverbislist.com — rogue/subtlety",
+              "note": "EP numérico (base AP=1 ou SP/HP=1). Preset: Subtlety. Atualizado 2026-11-17."
+            },
+            {
+              "url": "https://www.curseforge.com/wow/addons/gearquest-forever",
+              "title": "GearQuest Forever v1.1.9 — _generated/ScoringWeights.generated.lua",
+              "note": "Tabela de pesos interna do addon (gearquestWeights)."
+            },
+            {
+              "url": "https://wow.gg/guides/wow-forever-subtlety-rogue",
+              "title": "wow.gg Forever Subtlety",
+              "note": "Weapon Damage > Expertise > Hit > Weapon Skill > Agi"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "priest",
+      "name": "Priest",
+      "color": "#FFFFFF",
+      "armor": {
+        "base": "cloth"
+      },
+      "weapons": [
+        "dagger",
+        "1h-mace",
+        "staff",
+        "wand"
+      ],
+      "dualWield": null,
+      "shield": false,
+      "rangedSlot": "wand",
+      "specs": [
+        {
+          "id": "discipline",
+          "name": "Discipline",
+          "role": "healer",
+          "weights": {
+            "healing": 1.0,
+            "crit": 9.8,
+            "mp5": 0.4,
+            "int": 0.2,
+            "spi": 0.15,
+            "haste": 1.5,
+            "sta": 0.1
+          },
+          "priority": [
+            "healing",
+            "crit",
+            "mp5",
+            "int",
+            "spi",
+            "haste",
+            "sta"
+          ],
+          "caps": {},
+          "weightsConfidence": "published",
+          "estimatedKeys": [],
+          "talentBuild": "32/19/0",
+          "simPreset": "Disc Single-Target",
+          "gearquestWeights": {
+            "label": "Discipline",
+            "weights": {
+              "crit": 0.35,
+              "haste": 0.4,
+              "defense": 0.02,
+              "dodge": 0.05,
+              "armor": 0.004,
+              "health": 0.01,
+              "hp5": 0.05,
+              "resist": 0.03,
+              "healing": 1,
+              "spellPower": 0.3,
+              "int": 0.58,
+              "mp5": 2.35,
+              "spi": 0.55,
+              "mana": 0.02,
+              "sta": 0.08
+            },
+            "note": "Escala relativa do addon (stat principal = 1). Hit/crit/haste por ponto exibido no item.",
+            "dpsWeightRanged": 7
+          },
+          "sources": [
+            {
+              "url": "https://wowforeverbislist.com/preraid/priest/discipline/",
+              "title": "wowforeverbislist.com — priest/discipline",
+              "note": "EP numérico (base AP=1 ou SP/HP=1). Preset: Disc Single-Target. Atualizado 2026-11-17."
+            },
+            {
+              "url": "https://www.curseforge.com/wow/addons/gearquest-forever",
+              "title": "GearQuest Forever v1.1.9 — _generated/ScoringWeights.generated.lua",
+              "note": "Tabela de pesos interna do addon (gearquestWeights)."
+            },
+            {
+              "url": "https://www.icy-veins.com/wow-forever/discipline-priest-healer-pve-stat-priority",
+              "title": "Icy Veins Forever Disc",
+              "note": "Preliminar"
+            }
+          ]
+        },
+        {
+          "id": "holy",
+          "name": "Holy",
+          "role": "healer",
+          "weights": {
+            "healing": 1.0,
+            "mp5": 0.6,
+            "haste": 5.0,
+            "int": 0.35,
+            "spi": 0.3,
+            "crit": 4.2,
+            "sta": 0.1
+          },
+          "priority": [
+            "healing",
+            "mp5",
+            "haste",
+            "int",
+            "spi",
+            "crit",
+            "sta"
+          ],
+          "caps": {},
+          "weightsConfidence": "published",
+          "estimatedKeys": [],
+          "talentBuild": "16/35/0",
+          "simPreset": "Holy Single-Target",
+          "gearquestWeights": {
+            "label": "Holy",
+            "weights": {
+              "crit": 0.4,
+              "haste": 0.4,
+              "defense": 0.02,
+              "dodge": 0.05,
+              "armor": 0.004,
+              "health": 0.01,
+              "hp5": 0.05,
+              "resist": 0.03,
+              "healing": 1,
+              "spellPower": 0.3,
+              "int": 0.55,
+              "mp5": 2.2,
+              "spi": 0.65,
+              "mana": 0.02,
+              "sta": 0.08
+            },
+            "note": "Escala relativa do addon (stat principal = 1). Hit/crit/haste por ponto exibido no item.",
+            "dpsWeightRanged": 7
+          },
+          "sources": [
+            {
+              "url": "https://wowforeverbislist.com/preraid/priest/holy/",
+              "title": "wowforeverbislist.com — priest/holy",
+              "note": "EP numérico (base AP=1 ou SP/HP=1). Preset: Holy Single-Target. Atualizado 2026-11-17."
+            },
+            {
+              "url": "https://www.curseforge.com/wow/addons/gearquest-forever",
+              "title": "GearQuest Forever v1.1.9 — _generated/ScoringWeights.generated.lua",
+              "note": "Tabela de pesos interna do addon (gearquestWeights)."
+            },
+            {
+              "url": "https://www.icy-veins.com/wow-forever/holy-priest-healer-pve-stat-priority",
+              "title": "Icy Veins Forever Holy Priest",
+              "note": "Preliminar"
+            }
+          ]
+        },
+        {
+          "id": "shadow",
+          "name": "Shadow",
+          "role": "caster",
+          "weights": {
+            "hit": 11.4,
+            "spellPower": 1.0,
+            "spShadow": 1.0,
+            "crit": 11.76,
+            "haste": 7.3,
+            "mp5": 0.3,
+            "spellPen": 0.3,
+            "int": 0.24,
+            "sta": 0.1
+          },
+          "priority": [
+            "hit",
+            "spellPower",
+            "spShadow",
+            "crit",
+            "haste",
+            "mp5",
+            "spellPen",
+            "int"
+          ],
+          "caps": {
+            "hit": {
+              "cap": 17.0,
+              "afterCap": 0.0,
+              "fromTalents": 5.0
+            }
+          },
+          "weightsConfidence": "published",
+          "estimatedKeys": [
+            "sta"
+          ],
+          "talentBuild": "15/3/33",
+          "simPreset": "Shadow",
+          "gearquestWeights": {
+            "label": "Shadow",
+            "weights": {
+              "crit": 0.7,
+              "hit": 1.25,
+              "haste": 0.6,
+              "defense": 0.02,
+              "dodge": 0.05,
+              "armor": 0.004,
+              "health": 0.01,
+              "hp5": 0.02,
+              "resist": 0.03,
+              "spellPower": 1,
+              "int": 0.4,
+              "mp5": 0.3,
+              "spi": 0.2,
+              "mana": 0.02,
+              "sta": 0.1,
+              "spShadow": 0.95,
+              "spHoly": 0.03
+            },
+            "note": "Escala relativa do addon (stat principal = 1). Hit/crit/haste por ponto exibido no item.",
+            "dpsWeightRanged": 7
+          },
+          "sources": [
+            {
+              "url": "https://wowforeverbislist.com/preraid/priest/shadow/",
+              "title": "wowforeverbislist.com — priest/shadow",
+              "note": "EP numérico (base AP=1 ou SP/HP=1). Preset: Shadow. Atualizado 2026-11-17."
+            },
+            {
+              "url": "https://www.curseforge.com/wow/addons/gearquest-forever",
+              "title": "GearQuest Forever v1.1.9 — _generated/ScoringWeights.generated.lua",
+              "note": "Tabela de pesos interna do addon (gearquestWeights)."
+            },
+            {
+              "url": "https://www.icy-veins.com/wow-forever/shadow-priest-ranged-dps-pve-stat-priority",
+              "title": "Icy Veins Forever Shadow",
+              "note": "17% hit (talentos + gear)"
+            },
+            {
+              "url": "https://wow.gg/guides/wow-forever-shadow-priest",
+              "title": "wow.gg Forever Shadow",
+              "note": "Hit > SP > Crit > Spell Pen > Spi"
+            }
+          ]
+        },
+        {
+          "id": "smite",
+          "name": "Smite (Holy DPS)",
+          "role": "caster",
+          "weights": {
+            "mp5": 1.46,
+            "spellPower": 1.0,
+            "spHoly": 0.81,
+            "int": 0.58,
+            "spi": 0.57,
+            "haste": 4.3,
+            "hit": 3.7,
+            "crit": 4.48,
+            "sta": 0.1
+          },
+          "priority": [
+            "mp5",
+            "spellPower",
+            "spHoly",
+            "int",
+            "spi",
+            "haste",
+            "hit",
+            "crit"
+          ],
+          "caps": {
+            "hit": {
+              "cap": 17.0,
+              "afterCap": 0.0,
+              "fromTalents": 18.0
+            }
+          },
+          "weightsConfidence": "published",
+          "estimatedKeys": [
+            "sta"
+          ],
+          "talentBuild": "31/17/3",
+          "simPreset": "Smite",
+          "gearquestWeights": null,
+          "sources": [
+            {
+              "url": "https://wowforeverbislist.com/preraid/priest/smite/",
+              "title": "wowforeverbislist.com — priest/smite",
+              "note": "EP numérico (base AP=1 ou SP/HP=1). Preset: Smite. Atualizado 2026-11-17."
+            }
+          ],
+          "variantOf": "holy"
+        }
+      ]
+    },
+    {
+      "id": "shaman",
+      "name": "Shaman",
+      "color": "#0070DD",
+      "armor": {
+        "base": "leather",
+        "upgradeAt": 40,
+        "upgradeTo": "mail"
+      },
+      "weapons": [
+        "1h-axe",
+        "2h-axe (baseline no Forever)",
+        "dagger",
+        "fist",
+        "1h-mace",
+        "2h-mace (baseline no Forever)",
+        "staff"
+      ],
+      "dualWield": "incerto (talento Enhancement segundo Gfinity/wowtbc.gg; wow.gg diz que não)",
+      "shield": true,
+      "rangedSlot": "relic:totem",
+      "specs": [
+        {
+          "id": "elemental",
+          "name": "Elemental",
+          "role": "caster",
+          "weights": {
+            "spellPen": 1.81,
+            "haste": 12.3,
+            "hit": 11.8,
+            "spellPower": 1.0,
+            "spNature": 0.69,
+            "crit": 8.54,
+            "spFire": 0.31,
+            "int": 0.19,
+            "mp5": 0.3,
+            "sta": 0.1
+          },
+          "priority": [
+            "spellPen",
+            "haste",
+            "hit",
+            "spellPower",
+            "spNature",
+            "crit",
+            "spFire",
+            "int"
+          ],
+          "caps": {
+            "hit": {
+              "cap": 17.0,
+              "afterCap": 0.0,
+              "fromTalents": 5.0
+            }
+          },
+          "weightsConfidence": "published",
+          "estimatedKeys": [
+            "mp5",
+            "sta"
+          ],
+          "talentBuild": "32/11/8",
+          "simPreset": "Default",
+          "gearquestWeights": {
+            "label": "Elemental",
+            "weights": {
+              "crit": 0.75,
+              "hit": 1.25,
+              "haste": 0.6,
+              "spellPower": 1,
+              "int": 0.45,
+              "spi": 0.1,
+              "mana": 0.02,
+              "mp5": 0.35,
+              "hp5": 0.02,
+              "health": 0.01,
+              "sta": 0.1,
+              "armor": 0.005,
+              "defense": 0.02,
+              "dodge": 0.05,
+              "parry": 0.02,
+              "resist": 0.02,
+              "spFire": 0.08,
+              "spFrost": 0.05,
+              "spNature": 0.8
+            },
+            "note": "Escala relativa do addon (stat principal = 1). Hit/crit/haste por ponto exibido no item."
+          },
+          "sources": [
+            {
+              "url": "https://wowforeverbislist.com/preraid/shaman/elemental/",
+              "title": "wowforeverbislist.com — shaman/elemental",
+              "note": "EP numérico (base AP=1 ou SP/HP=1). Preset: Default. Atualizado 2026-11-17."
+            },
+            {
+              "url": "https://www.curseforge.com/wow/addons/gearquest-forever",
+              "title": "GearQuest Forever v1.1.9 — _generated/ScoringWeights.generated.lua",
+              "note": "Tabela de pesos interna do addon (gearquestWeights)."
+            },
+            {
+              "url": "https://wow.gg/guides/wow-forever-elemental-shaman",
+              "title": "wow.gg Forever Elemental",
+              "note": "SP > Hit > Crit > Int > MP5; 17% hit"
+            }
+          ]
+        },
+        {
+          "id": "enhancement",
+          "name": "Enhancement",
+          "role": "melee",
+          "weights": {
+            "hit": 52.0,
+            "exppct": 35.0,
+            "haste": 28.1,
+            "spellPen": 2.52,
+            "crit": 33.88,
+            "str": 2.2,
+            "int": 1.99,
+            "agi": 1.32,
+            "mhDps": 18,
+            "ap": 1.0,
+            "sta": 0.1,
+            "skill": 15.6
+          },
+          "priority": [
+            "hit",
+            "exppct",
+            "haste",
+            "spellPen",
+            "crit",
+            "str",
+            "int",
+            "agi"
+          ],
+          "caps": {
+            "hit": {
+              "cap": 8.0,
+              "afterCap": 0.0,
+              "fromTalents": 3.0
+            },
+            "exppct": {
+              "cap": 6.5,
+              "afterCap": 0.0
+            }
+          },
+          "weightsConfidence": "published",
+          "estimatedKeys": [
+            "mhDps",
+            "ap",
+            "sta",
+            "skill"
+          ],
+          "talentBuild": "17/31/3",
+          "simPreset": "Pre-BiS",
+          "gearquestWeights": {
+            "label": "Enhancement",
+            "weights": {
+              "str": 1.1,
+              "agi": 1,
+              "ap": 0.55,
+              "crit": 0.85,
+              "hit": 1.4,
+              "haste": 0.55,
+              "spellPower": 0.2,
+              "healing": 0.05,
+              "int": 0.7,
+              "mp5": 0.05,
+              "hp5": 0.02,
+              "health": 0.01,
+              "sta": 0.15,
+              "armor": 0.005,
+              "defense": 0.02,
+              "dodge": 0.05,
+              "parry": 0.02,
+              "resist": 0.02
+            },
+            "note": "Escala relativa do addon (stat principal = 1). Hit/crit/haste por ponto exibido no item.",
+            "dpsWeight": 18
+          },
+          "sources": [
+            {
+              "url": "https://wowforeverbislist.com/preraid/shaman/enhancement/",
+              "title": "wowforeverbislist.com — shaman/enhancement",
+              "note": "EP numérico (base AP=1 ou SP/HP=1). Preset: Pre-BiS. Atualizado 2026-11-17."
+            },
+            {
+              "url": "https://www.curseforge.com/wow/addons/gearquest-forever",
+              "title": "GearQuest Forever v1.1.9 — _generated/ScoringWeights.generated.lua",
+              "note": "Tabela de pesos interna do addon (gearquestWeights)."
+            },
+            {
+              "url": "https://www.icy-veins.com/wow-forever/enhancement-shaman-melee-dps-pve-stat-priority",
+              "title": "Icy Veins Forever Enhancement",
+              "note": "Weapon DPS > Hit > Expertise > Str > Int > SP (Windfury prioridade pós-hotfix 12/11)"
+            },
+            {
+              "url": "https://wow.gg/guides/wow-forever-enhancement-shaman",
+              "title": "wow.gg Forever Enhancement",
+              "note": "Weapon DPS > Hit > Expertise > Crit > Str > Int"
+            }
+          ]
+        },
+        {
+          "id": "enhancement-tank",
+          "name": "Enhancement Tank",
+          "role": "tank",
+          "weights": {
+            "sta": 1.0,
+            "defense": 15.0,
+            "dodge": 10.28,
+            "parry": 10.3,
+            "block": 5.2,
+            "blockValue": 0.53,
+            "agi": 0.69,
+            "str": 0.5,
+            "exppct": 10.0,
+            "hit": 5.0,
+            "armor": 0.08,
+            "int": 0.1,
+            "spellPower": 0.2,
+            "mhDps": 4
+          },
+          "priority": [
+            "defense",
+            "sta",
+            "dodge",
+            "parry",
+            "block",
+            "exppct",
+            "hit",
+            "agi",
+            "str",
+            "blockValue"
+          ],
+          "caps": {
+            "defense": {
+              "cap": 440.0,
+              "afterCap": 1.47
+            },
+            "hit": {
+              "cap": 8.0,
+              "afterCap": 0.0
+            },
+            "exppct": {
+              "cap": 6.5,
+              "afterCap": 0.0
+            }
+          },
+          "weightsConfidence": "derived",
+          "estimatedKeys": [
+            "sta",
+            "defense",
+            "dodge",
+            "parry",
+            "block",
+            "blockValue",
+            "agi",
+            "str",
+            "exppct",
+            "hit",
+            "armor",
+            "int",
+            "spellPower",
+            "mhDps"
+          ],
+          "talentBuild": null,
+          "simPreset": null,
+          "gearquestWeights": {
+            "label": "Enhancement Tank",
+            "weights": {
+              "sta": 1,
+              "str": 0.45,
+              "agi": 0.5,
+              "int": 0.4,
+              "spi": 0.12,
+              "ap": 0.22,
+              "armor": 0.2,
+              "spellPower": 0.45,
+              "healing": 0.04,
+              "mp5": 0.35,
+              "crit": 0.35,
+              "hit": 0.75,
+              "haste": 0.2,
+              "defense": 0.85,
+              "dodge": 0.65,
+              "parry": 0.55,
+              "block": 0.75,
+              "blockValue": 0.5,
+              "resist": 0.04,
+              "mana": 0.02,
+              "health": 0.06,
+              "hp5": 0.1,
+              "spNature": 0.25
+            },
+            "note": "Escala relativa do addon (stat principal = 1). Hit/crit/haste por ponto exibido no item.",
+            "dpsWeight": 4
+          },
+          "sources": [
+            {
+              "url": "https://www.curseforge.com/wow/addons/gearquest-forever",
+              "title": "GearQuest Forever v1.1.9 — _generated/ScoringWeights.generated.lua",
+              "note": "Tabela de pesos interna do addon (gearquestWeights)."
+            },
+            {
+              "url": "https://www.zockify.com/forever/shaman/",
+              "title": "Zockify Forever Shaman",
+              "note": "Builds tank suportadas, mas sem spec tank oficial"
+            },
+            {
+              "url": "https://www.warcrafttavern.com/forever/guides/enhancement-shaman/",
+              "title": "Warcraft Tavern Enhancement",
+              "note": "Pode usar escudo e tankar dungeons mais fáceis"
+            }
+          ],
+          "variantOf": "enhancement"
+        },
+        {
+          "id": "restoration",
+          "name": "Restoration",
+          "role": "healer",
+          "weights": {
+            "healing": 1.0,
+            "mp5": 0.6,
+            "haste": 5.0,
+            "crit": 6.0,
+            "int": 0.4,
+            "spi": 0.35,
+            "sta": 0.1
+          },
+          "priority": [
+            "healing",
+            "mp5",
+            "haste",
+            "crit",
+            "int",
+            "spi",
+            "sta"
+          ],
+          "caps": {},
+          "weightsConfidence": "derived",
+          "estimatedKeys": [],
+          "talentBuild": null,
+          "simPreset": "wowforeverbislist own estimates",
+          "gearquestWeights": {
+            "label": "Restoration",
+            "weights": {
+              "crit": 0.35,
+              "haste": 0.4,
+              "spellPower": 0.3,
+              "healing": 1,
+              "int": 0.55,
+              "spi": 0.35,
+              "mana": 0.02,
+              "mp5": 2.1,
+              "hp5": 0.02,
+              "health": 0.01,
+              "sta": 0.1,
+              "armor": 0.005,
+              "defense": 0.02,
+              "dodge": 0.05,
+              "parry": 0.02,
+              "resist": 0.02
+            },
+            "note": "Escala relativa do addon (stat principal = 1). Hit/crit/haste por ponto exibido no item."
+          },
+          "sources": [
+            {
+              "url": "https://wowforeverbislist.com/preraid/shaman/restoration/",
+              "title": "wowforeverbislist.com — shaman/restoration",
+              "note": "EP numérico (base AP=1 ou SP/HP=1). Preset: wowforeverbislist own estimates. Atualizado 2026-11-17."
+            },
+            {
+              "url": "https://www.curseforge.com/wow/addons/gearquest-forever",
+              "title": "GearQuest Forever v1.1.9 — _generated/ScoringWeights.generated.lua",
+              "note": "Tabela de pesos interna do addon (gearquestWeights)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mage",
+      "name": "Mage",
+      "color": "#3FC7EB",
+      "armor": {
+        "base": "cloth"
+      },
+      "weapons": [
+        "dagger",
+        "1h-sword",
+        "staff",
+        "wand"
+      ],
+      "dualWield": null,
+      "shield": false,
+      "rangedSlot": "wand",
+      "specs": [
+        {
+          "id": "arcane",
+          "name": "Arcane",
+          "role": "caster",
+          "weights": {
+            "spellPen": 2.7,
+            "haste": 24.03,
+            "hit": 15.68,
+            "spellPower": 1.0,
+            "int": 0.89,
+            "spArcane": 0.89,
+            "crit": 10.75,
+            "spFire": 0.11,
+            "sta": 0.1,
+            "mp5": 0.3
+          },
+          "priority": [
+            "spellPen",
+            "haste",
+            "hit",
+            "spellPower",
+            "int",
+            "spArcane",
+            "crit",
+            "spFire"
+          ],
+          "caps": {
+            "hit": {
+              "cap": 17.0,
+              "afterCap": 0.0,
+              "fromTalents": 6.0
+            }
+          },
+          "weightsConfidence": "published",
+          "estimatedKeys": [
+            "sta",
+            "mp5"
+          ],
+          "talentBuild": "35/13/3",
+          "simPreset": "WoWSims Arcane",
+          "gearquestWeights": {
+            "label": "Arcane",
+            "weights": {
+              "agi": 0.008,
+              "crit": 0.7,
+              "hit": 1.25,
+              "haste": 0.55,
+              "defense": 0.02,
+              "dodge": 0.05,
+              "armor": 0.004,
+              "health": 0.01,
+              "hp5": 0.02,
+              "resist": 0.03,
+              "spellPower": 1,
+              "int": 0.5,
+              "mp5": 0.3,
+              "spi": 0.1,
+              "mana": 0.025,
+              "sta": 0.1,
+              "spFire": 0.05,
+              "spFrost": 0.35,
+              "spArcane": 0.5
+            },
+            "note": "Escala relativa do addon (stat principal = 1). Hit/crit/haste por ponto exibido no item.",
+            "dpsWeightRanged": 7
+          },
+          "sources": [
+            {
+              "url": "https://wowforeverbislist.com/preraid/mage/arcane/",
+              "title": "wowforeverbislist.com — mage/arcane",
+              "note": "EP numérico (base AP=1 ou SP/HP=1). Preset: WoWSims Arcane. Atualizado 2026-11-17."
+            },
+            {
+              "url": "https://www.curseforge.com/wow/addons/gearquest-forever",
+              "title": "GearQuest Forever v1.1.9 — _generated/ScoringWeights.generated.lua",
+              "note": "Tabela de pesos interna do addon (gearquestWeights)."
+            }
+          ]
+        },
+        {
+          "id": "fire",
+          "name": "Fire",
+          "role": "caster",
+          "weights": {
+            "spellPen": 2.26,
+            "hit": 17.88,
+            "haste": 10.57,
+            "spellPower": 1.0,
+            "spFire": 0.88,
+            "crit": 11.55,
+            "int": 0.32,
+            "spArcane": 0.12,
+            "sta": 0.1,
+            "mp5": 0.3
+          },
+          "priority": [
+            "spellPen",
+            "hit",
+            "haste",
+            "spellPower",
+            "spFire",
+            "crit",
+            "int",
+            "spArcane"
+          ],
+          "caps": {
+            "hit": {
+              "cap": 17.0,
+              "afterCap": 0.0,
+              "fromTalents": 6.0
+            }
+          },
+          "weightsConfidence": "published",
+          "estimatedKeys": [
+            "sta",
+            "mp5"
+          ],
+          "talentBuild": "16/32/3",
+          "simPreset": "WoWSims Fire",
+          "gearquestWeights": {
+            "label": "Fire",
+            "weights": {
+              "agi": 0.008,
+              "crit": 0.85,
+              "hit": 1.25,
+              "haste": 0.55,
+              "defense": 0.02,
+              "dodge": 0.05,
+              "armor": 0.004,
+              "health": 0.01,
+              "hp5": 0.02,
+              "resist": 0.03,
+              "spellPower": 1,
+              "int": 0.45,
+              "mp5": 0.3,
+              "spi": 0.1,
+              "mana": 0.025,
+              "sta": 0.1,
+              "spFire": 0.92,
+              "spFrost": 0.03
+            },
+            "note": "Escala relativa do addon (stat principal = 1). Hit/crit/haste por ponto exibido no item.",
+            "dpsWeightRanged": 7
+          },
+          "sources": [
+            {
+              "url": "https://wowforeverbislist.com/preraid/mage/fire/",
+              "title": "wowforeverbislist.com — mage/fire",
+              "note": "EP numérico (base AP=1 ou SP/HP=1). Preset: WoWSims Fire. Atualizado 2026-11-17."
+            },
+            {
+              "url": "https://www.curseforge.com/wow/addons/gearquest-forever",
+              "title": "GearQuest Forever v1.1.9 — _generated/ScoringWeights.generated.lua",
+              "note": "Tabela de pesos interna do addon (gearquestWeights)."
+            }
+          ]
+        },
+        {
+          "id": "frost",
+          "name": "Frost",
+          "role": "caster",
+          "weights": {
+            "spellPen": 2.31,
+            "hit": 16.79,
+            "haste": 10.62,
+            "spellPower": 1.0,
+            "spFrost": 1.0,
+            "crit": 9.71,
+            "int": 0.21,
+            "sta": 0.1,
+            "mp5": 0.3
+          },
+          "priority": [
+            "spellPen",
+            "hit",
+            "haste",
+            "spellPower",
+            "spFrost",
+            "crit",
+            "int",
+            "sta"
+          ],
+          "caps": {
+            "hit": {
+              "cap": 17.0,
+              "afterCap": 0.0,
+              "fromTalents": 6.0
+            }
+          },
+          "weightsConfidence": "published",
+          "estimatedKeys": [
+            "mp5"
+          ],
+          "talentBuild": "18/0/33",
+          "simPreset": "WoWSims Frost Med",
+          "gearquestWeights": {
+            "label": "Frost",
+            "weights": {
+              "agi": 0.008,
+              "crit": 0.65,
+              "hit": 1.25,
+              "haste": 0.55,
+              "defense": 0.02,
+              "dodge": 0.05,
+              "armor": 0.004,
+              "health": 0.01,
+              "hp5": 0.02,
+              "resist": 0.03,
+              "spellPower": 1,
+              "int": 0.45,
+              "mp5": 0.3,
+              "spi": 0.1,
+              "mana": 0.025,
+              "sta": 0.1,
+              "spFire": 0.03,
+              "spFrost": 0.92
+            },
+            "note": "Escala relativa do addon (stat principal = 1). Hit/crit/haste por ponto exibido no item.",
+            "dpsWeightRanged": 7
+          },
+          "sources": [
+            {
+              "url": "https://wowforeverbislist.com/preraid/mage/frost/",
+              "title": "wowforeverbislist.com — mage/frost",
+              "note": "EP numérico (base AP=1 ou SP/HP=1). Preset: WoWSims Frost Med. Atualizado 2026-11-17."
+            },
+            {
+              "url": "https://www.curseforge.com/wow/addons/gearquest-forever",
+              "title": "GearQuest Forever v1.1.9 — _generated/ScoringWeights.generated.lua",
+              "note": "Tabela de pesos interna do addon (gearquestWeights)."
+            },
+            {
+              "url": "https://www.icy-veins.com/wow-forever/frost-mage-ranged-dps-pve-stat-priority",
+              "title": "Icy Veins Forever Frost",
+              "note": "Pouco conteúdo de stats"
+            }
+          ]
+        },
+        {
+          "id": "arcane-fire",
+          "name": "Arcane/Fire (hybrid)",
+          "role": "caster",
+          "weights": {
+            "spellPen": 2.49,
+            "hit": 16.44,
+            "haste": 14.42,
+            "spellPower": 1.0,
+            "crit": 11.87,
+            "int": 0.76,
+            "spArcane": 0.59,
+            "spFire": 0.41,
+            "sta": 0.1
+          },
+          "priority": [
+            "spellPen",
+            "hit",
+            "haste",
+            "spellPower",
+            "crit",
+            "int",
+            "spArcane",
+            "spFire"
+          ],
+          "caps": {
+            "hit": {
+              "cap": 17.0,
+              "afterCap": 0.0,
+              "fromTalents": 6.0
+            }
+          },
+          "weightsConfidence": "published",
+          "estimatedKeys": [
+            "sta"
+          ],
+          "talentBuild": "32/16/3",
+          "simPreset": "WoWSims Arcane Fire",
+          "gearquestWeights": null,
+          "sources": [
+            {
+              "url": "https://wowforeverbislist.com/preraid/mage/arcane-fire/",
+              "title": "wowforeverbislist.com — mage/arcane-fire",
+              "note": "EP numérico (base AP=1 ou SP/HP=1). Preset: WoWSims Arcane Fire. Atualizado 2026-11-17."
+            }
+          ],
+          "variantOf": "arcane"
+        },
+        {
+          "id": "frostfire",
+          "name": "Frostfire",
+          "role": "caster",
+          "weights": {
+            "hit": 16.33,
+            "haste": 13.43,
+            "spellPen": 1.11,
+            "spellPower": 1.0,
+            "spFire": 1.0,
+            "crit": 12.65,
+            "spi": 0.3,
+            "int": 0.17,
+            "sta": 0.1
+          },
+          "priority": [
+            "hit",
+            "haste",
+            "spellPen",
+            "spellPower",
+            "spFire",
+            "crit",
+            "spi",
+            "int"
+          ],
+          "caps": {
+            "hit": {
+              "cap": 17.0,
+              "afterCap": 0.0,
+              "fromTalents": 6.0
+            }
+          },
+          "weightsConfidence": "published",
+          "estimatedKeys": [
+            "sta"
+          ],
+          "talentBuild": "0/29/22",
+          "simPreset": "WoWSims FFB",
+          "gearquestWeights": null,
+          "sources": [
+            {
+              "url": "https://wowforeverbislist.com/preraid/mage/frostfire/",
+              "title": "wowforeverbislist.com — mage/frostfire",
+              "note": "EP numérico (base AP=1 ou SP/HP=1). Preset: WoWSims FFB. Atualizado 2026-11-17."
+            }
+          ],
+          "variantOf": "fire"
+        }
+      ]
+    },
+    {
+      "id": "warlock",
+      "name": "Warlock",
+      "color": "#8788EE",
+      "armor": {
+        "base": "cloth"
+      },
+      "weapons": [
+        "dagger",
+        "1h-sword",
+        "staff",
+        "wand"
+      ],
+      "dualWield": null,
+      "shield": false,
+      "rangedSlot": "wand",
+      "specs": [
+        {
+          "id": "affliction",
+          "name": "Affliction",
+          "role": "caster",
+          "weights": {
+            "spellPen": 1.05,
+            "spellPower": 1.0,
+            "spShadow": 1.0,
+            "crit": 9.79,
+            "hit": 6.89,
+            "int": 0.35,
+            "mp5": 0.3,
+            "spi": 0.05,
+            "sta": 0.1
+          },
+          "priority": [
+            "spellPen",
+            "spellPower",
+            "spShadow",
+            "crit",
+            "hit",
+            "int",
+            "mp5",
+            "spi"
+          ],
+          "caps": {
+            "hit": {
+              "cap": 17.0,
+              "afterCap": 0.0,
+              "fromTalents": 5.0
+            }
+          },
+          "weightsConfidence": "published",
+          "estimatedKeys": [
+            "sta"
+          ],
+          "talentBuild": "35/11/5",
+          "simPreset": "WoWSims Aff (Wrack)",
+          "gearquestWeights": {
+            "label": "Affliction",
+            "weights": {
+              "crit": 0.7,
+              "hit": 1.25,
+              "haste": 0.5,
+              "defense": 0.02,
+              "dodge": 0.05,
+              "armor": 0.004,
+              "health": 0.02,
+              "hp5": 0.02,
+              "resist": 0.03,
+              "spellPower": 1,
+              "int": 0.4,
+              "mp5": 0.3,
+              "spi": 0.28,
+              "mana": 0.02,
+              "sta": 0.18,
+              "spShadow": 0.95,
+              "spFire": 0.03
+            },
+            "note": "Escala relativa do addon (stat principal = 1). Hit/crit/haste por ponto exibido no item.",
+            "dpsWeightRanged": 7
+          },
+          "sources": [
+            {
+              "url": "https://wowforeverbislist.com/preraid/warlock/affliction/",
+              "title": "wowforeverbislist.com — warlock/affliction",
+              "note": "EP numérico (base AP=1 ou SP/HP=1). Preset: WoWSims Aff (Wrack). Atualizado 2026-11-17."
+            },
+            {
+              "url": "https://www.curseforge.com/wow/addons/gearquest-forever",
+              "title": "GearQuest Forever v1.1.9 — _generated/ScoringWeights.generated.lua",
+              "note": "Tabela de pesos interna do addon (gearquestWeights)."
+            },
+            {
+              "url": "https://www.icy-veins.com/wow-forever/affliction-warlock-ranged-dps-pve-stat-priority",
+              "title": "Icy Veins Forever Affliction",
+              "note": "Hit > SP > Crit > Haste"
+            }
+          ]
+        },
+        {
+          "id": "demonology",
+          "name": "Demonology (Fire Brand)",
+          "role": "caster",
+          "weights": {
+            "spellPen": 1.44,
+            "hit": 10.93,
+            "spellPower": 1.0,
+            "spFire": 0.74,
+            "crit": 8.11,
+            "haste": 5.27,
+            "mp5": 0.3,
+            "int": 0.29,
+            "sta": 0.1
+          },
+          "priority": [
+            "spellPen",
+            "hit",
+            "spellPower",
+            "spFire",
+            "crit",
+            "haste",
+            "mp5",
+            "int"
+          ],
+          "caps": {
+            "hit": {
+              "cap": 17.0,
+              "afterCap": 0.0,
+              "fromTalents": 1.0
+            }
+          },
+          "weightsConfidence": "published",
+          "estimatedKeys": [
+            "sta"
+          ],
+          "talentBuild": "2/31/18",
+          "simPreset": "WoWSims Demo (Fire Brand)",
+          "gearquestWeights": {
+            "label": "Demonology",
+            "weights": {
+              "crit": 0.65,
+              "hit": 1.25,
+              "haste": 0.5,
+              "defense": 0.02,
+              "dodge": 0.05,
+              "armor": 0.004,
+              "health": 0.02,
+              "hp5": 0.02,
+              "resist": 0.03,
+              "spellPower": 1,
+              "int": 0.4,
+              "mp5": 0.3,
+              "spi": 0.15,
+              "mana": 0.02,
+              "sta": 0.2,
+              "spShadow": 0.7,
+              "spFire": 0.5
+            },
+            "note": "Escala relativa do addon (stat principal = 1). Hit/crit/haste por ponto exibido no item.",
+            "dpsWeightRanged": 7
+          },
+          "sources": [
+            {
+              "url": "https://wowforeverbislist.com/preraid/warlock/demonology/",
+              "title": "wowforeverbislist.com — warlock/demonology",
+              "note": "EP numérico (base AP=1 ou SP/HP=1). Preset: WoWSims Demo (Fire Brand). Atualizado 2026-11-17."
+            },
+            {
+              "url": "https://www.curseforge.com/wow/addons/gearquest-forever",
+              "title": "GearQuest Forever v1.1.9 — _generated/ScoringWeights.generated.lua",
+              "note": "Tabela de pesos interna do addon (gearquestWeights)."
+            },
+            {
+              "url": "https://www.icy-veins.com/wow-forever/demonology-warlock-ranged-dps-pve-stat-priority",
+              "title": "Icy Veins Forever Demonology",
+              "note": "Hit (17%) > SP > Crit > Haste > Int"
+            }
+          ]
+        },
+        {
+          "id": "demonology-shadow",
+          "name": "Demonology (Shadow Brand)",
+          "role": "caster",
+          "weights": {
+            "spellPen": 1.38,
+            "hit": 11.94,
+            "spellPower": 1.0,
+            "haste": 8.78,
+            "crit": 10.55,
+            "spShadow": 0.72,
+            "int": 0.33,
+            "mp5": 0.33,
+            "sta": 0.1
+          },
+          "priority": [
+            "spellPen",
+            "hit",
+            "spellPower",
+            "haste",
+            "crit",
+            "spShadow",
+            "int",
+            "mp5"
+          ],
+          "caps": {
+            "hit": {
+              "cap": 17.0,
+              "afterCap": 0.0,
+              "fromTalents": 1.0
+            }
+          },
+          "weightsConfidence": "published",
+          "estimatedKeys": [
+            "sta"
+          ],
+          "talentBuild": "2/31/18",
+          "simPreset": "WoWSims Demo (Shadow Brand)",
+          "gearquestWeights": {
+            "label": "Demonology",
+            "weights": {
+              "crit": 0.65,
+              "hit": 1.25,
+              "haste": 0.5,
+              "defense": 0.02,
+              "dodge": 0.05,
+              "armor": 0.004,
+              "health": 0.02,
+              "hp5": 0.02,
+              "resist": 0.03,
+              "spellPower": 1,
+              "int": 0.4,
+              "mp5": 0.3,
+              "spi": 0.15,
+              "mana": 0.02,
+              "sta": 0.2,
+              "spShadow": 0.7,
+              "spFire": 0.5
+            },
+            "note": "Escala relativa do addon (stat principal = 1). Hit/crit/haste por ponto exibido no item.",
+            "dpsWeightRanged": 7
+          },
+          "sources": [
+            {
+              "url": "https://wowforeverbislist.com/preraid/warlock/demonology-shadow/",
+              "title": "wowforeverbislist.com — warlock/demonology-shadow",
+              "note": "EP numérico (base AP=1 ou SP/HP=1). Preset: WoWSims Demo (Shadow Brand). Atualizado 2026-11-17."
+            },
+            {
+              "url": "https://www.curseforge.com/wow/addons/gearquest-forever",
+              "title": "GearQuest Forever v1.1.9 — _generated/ScoringWeights.generated.lua",
+              "note": "Tabela de pesos interna do addon (gearquestWeights)."
+            }
+          ],
+          "variantOf": "demonology"
+        },
+        {
+          "id": "destruction",
+          "name": "Destruction",
+          "role": "caster",
+          "weights": {
+            "spellPen": 1.49,
+            "hit": 12.72,
+            "spellPower": 1.0,
+            "haste": 8.96,
+            "crit": 9.63,
+            "spFire": 0.64,
+            "mp5": 0.36,
+            "spShadow": 0.36,
+            "sta": 0.1
+          },
+          "priority": [
+            "spellPen",
+            "hit",
+            "spellPower",
+            "haste",
+            "crit",
+            "spFire",
+            "mp5",
+            "spShadow"
+          ],
+          "caps": {
+            "hit": {
+              "cap": 17.0,
+              "afterCap": 0.0,
+              "fromTalents": 5.0
+            }
+          },
+          "weightsConfidence": "published",
+          "estimatedKeys": [
+            "sta"
+          ],
+          "talentBuild": "18/0/33",
+          "simPreset": "WoWSims Destro",
+          "gearquestWeights": {
+            "label": "Destruction",
+            "weights": {
+              "crit": 0.95,
+              "hit": 1.25,
+              "haste": 0.5,
+              "defense": 0.02,
+              "dodge": 0.05,
+              "armor": 0.004,
+              "health": 0.02,
+              "hp5": 0.02,
+              "resist": 0.03,
+              "spellPower": 1,
+              "int": 0.4,
+              "mp5": 0.3,
+              "spi": 0.15,
+              "mana": 0.02,
+              "sta": 0.18,
+              "spShadow": 0.2,
+              "spFire": 0.95
+            },
+            "note": "Escala relativa do addon (stat principal = 1). Hit/crit/haste por ponto exibido no item.",
+            "dpsWeightRanged": 7
+          },
+          "sources": [
+            {
+              "url": "https://wowforeverbislist.com/preraid/warlock/destruction/",
+              "title": "wowforeverbislist.com — warlock/destruction",
+              "note": "EP numérico (base AP=1 ou SP/HP=1). Preset: WoWSims Destro. Atualizado 2026-11-17."
+            },
+            {
+              "url": "https://www.curseforge.com/wow/addons/gearquest-forever",
+              "title": "GearQuest Forever v1.1.9 — _generated/ScoringWeights.generated.lua",
+              "note": "Tabela de pesos interna do addon (gearquestWeights)."
+            },
+            {
+              "url": "https://www.icy-veins.com/wow-forever/destruction-warlock-ranged-dps-pve-stat-priority",
+              "title": "Icy Veins Forever Destruction",
+              "note": "Pouco conteúdo de stats"
+            }
+          ]
+        },
+        {
+          "id": "sm-ruin",
+          "name": "SM/Ruin",
+          "role": "caster",
+          "weights": {
+            "spellPen": 1.24,
+            "hit": 11.85,
+            "spellPower": 1.0,
+            "haste": 9.82,
+            "spShadow": 0.9,
+            "crit": 12.02,
+            "int": 0.36,
+            "mp5": 0.33,
+            "sta": 0.1
+          },
+          "priority": [
+            "spellPen",
+            "hit",
+            "spellPower",
+            "haste",
+            "spShadow",
+            "crit",
+            "int",
+            "mp5"
+          ],
+          "caps": {
+            "hit": {
+              "cap": 17.0,
+              "afterCap": 0.0,
+              "fromTalents": 5.0
+            }
+          },
+          "weightsConfidence": "published",
+          "estimatedKeys": [
+            "sta"
+          ],
+          "talentBuild": "31/0/20",
+          "simPreset": "WoWSims SM/Ruin",
+          "gearquestWeights": null,
+          "sources": [
+            {
+              "url": "https://wowforeverbislist.com/preraid/warlock/sm-ruin/",
+              "title": "wowforeverbislist.com — warlock/sm-ruin",
+              "note": "EP numérico (base AP=1 ou SP/HP=1). Preset: WoWSims SM/Ruin. Atualizado 2026-11-17."
+            }
+          ],
+          "variantOf": "affliction"
+        }
+      ]
+    },
+    {
+      "id": "druid",
+      "name": "Druid",
+      "color": "#FF7C0A",
+      "armor": {
+        "base": "leather"
+      },
+      "weapons": [
+        "dagger",
+        "fist",
+        "1h-mace",
+        "2h-mace",
+        "staff",
+        "polearm(20) (NOVO no Forever)"
+      ],
+      "dualWield": null,
+      "shield": false,
+      "rangedSlot": "relic:idol",
+      "specs": [
+        {
+          "id": "balance",
+          "name": "Balance",
+          "role": "caster",
+          "weights": {
+            "hit": 14.5,
+            "spellPower": 1.0,
+            "haste": 9.5,
+            "crit": 10.64,
+            "spArcane": 0.68,
+            "spNature": 0.32,
+            "spellPen": 0.3,
+            "int": 0.2,
+            "mp5": 0.3,
+            "sta": 0.1
+          },
+          "priority": [
+            "hit",
+            "spellPower",
+            "haste",
+            "crit",
+            "spArcane",
+            "spNature",
+            "spellPen",
+            "int"
+          ],
+          "caps": {
+            "hit": {
+              "cap": 17.0,
+              "afterCap": 0.0,
+              "fromTalents": 4.0
+            }
+          },
+          "weightsConfidence": "published",
+          "estimatedKeys": [
+            "mp5",
+            "sta"
+          ],
+          "talentBuild": "38/0/13",
+          "simPreset": "Pre-BiS",
+          "gearquestWeights": {
+            "label": "Balance",
+            "weights": {
+              "agi": 0.05,
+              "crit": 0.7,
+              "hit": 1.2,
+              "haste": 0.6,
+              "defense": 0.02,
+              "dodge": 0.05,
+              "armor": 0.004,
+              "health": 0.01,
+              "hp5": 0.05,
+              "resist": 0.03,
+              "spellPower": 1,
+              "int": 0.4,
+              "spi": 0.1,
+              "mp5": 0.3,
+              "mana": 0.02,
+              "sta": 0.1,
+              "spNature": 0.5,
+              "spArcane": 0.45
+            },
+            "note": "Escala relativa do addon (stat principal = 1). Hit/crit/haste por ponto exibido no item."
+          },
+          "sources": [
+            {
+              "url": "https://wowforeverbislist.com/preraid/druid/balance/",
+              "title": "wowforeverbislist.com — druid/balance",
+              "note": "EP numérico (base AP=1 ou SP/HP=1). Preset: Pre-BiS. Atualizado 2026-11-17."
+            },
+            {
+              "url": "https://www.curseforge.com/wow/addons/gearquest-forever",
+              "title": "GearQuest Forever v1.1.9 — _generated/ScoringWeights.generated.lua",
+              "note": "Tabela de pesos interna do addon (gearquestWeights)."
+            },
+            {
+              "url": "https://www.icy-veins.com/wow-forever/balance-druid-ranged-dps-pve-stat-priority",
+              "title": "Icy Veins Forever Balance",
+              "note": "Hit (17%) > Crit > SP > Int; sem breakpoints de haste. Preliminar"
+            }
+          ]
+        },
+        {
+          "id": "feral-cat",
+          "name": "Feral (Cat DPS)",
+          "role": "melee",
+          "weights": {
+            "agi": 2.69,
+            "str": 2.44,
+            "hit": 21.38,
+            "crit": 29.04,
+            "exppct": 20.12,
+            "haste": 16.12,
+            "ap": 1.0,
+            "feralAp": 1.0,
+            "sta": 0.1,
+            "mhDps": 0,
+            "arpen": 0.35,
+            "skill": 6.4
+          },
+          "priority": [
+            "agi",
+            "str",
+            "hit",
+            "crit",
+            "exppct",
+            "haste",
+            "ap",
+            "feralAp"
+          ],
+          "caps": {
+            "hit": {
+              "cap": 8.0,
+              "afterCap": 0.0,
+              "fromTalents": 2.0
+            },
+            "exppct": {
+              "cap": 6.5,
+              "afterCap": 0.0
+            }
+          },
+          "weightsConfidence": "published",
+          "estimatedKeys": [
+            "sta",
+            "mhDps",
+            "arpen",
+            "skill"
+          ],
+          "talentBuild": "8/33/10",
+          "simPreset": "Cat",
+          "gearquestWeights": {
+            "label": "Feral (Cat)",
+            "weights": {
+              "str": 0.7,
+              "agi": 1,
+              "ap": 0.35,
+              "feralAp": 0.35,
+              "crit": 0.85,
+              "hit": 1.3,
+              "haste": 0.6,
+              "defense": 0.02,
+              "dodge": 0.1,
+              "armor": 0.006,
+              "health": 0.01,
+              "hp5": 0.05,
+              "resist": 0.03,
+              "sta": 0.12,
+              "int": 0.03,
+              "spi": 0.01,
+              "mp5": 0.02
+            },
+            "note": "Escala relativa do addon (stat principal = 1). Hit/crit/haste por ponto exibido no item.",
+            "dpsWeight": 4.9
+          },
+          "sources": [
+            {
+              "url": "https://wowforeverbislist.com/preraid/druid/feral-dps/",
+              "title": "wowforeverbislist.com — druid/feral-dps",
+              "note": "EP numérico (base AP=1 ou SP/HP=1). Preset: Cat. Atualizado 2026-11-17."
+            },
+            {
+              "url": "https://www.curseforge.com/wow/addons/gearquest-forever",
+              "title": "GearQuest Forever v1.1.9 — _generated/ScoringWeights.generated.lua",
+              "note": "Tabela de pesos interna do addon (gearquestWeights)."
+            },
+            {
+              "url": "https://www.icy-veins.com/wow-forever/feral-druid-melee-dps-and-tank-pve-stat-priority",
+              "title": "Icy Veins Forever Feral",
+              "note": "Página única DPS+tank"
+            }
+          ]
+        },
+        {
+          "id": "feral-bear",
+          "name": "Feral (Bear Tank)",
+          "role": "tank",
+          "weights": {
+            "defense": 15.0,
+            "exppct": 17.71,
+            "sta": 1.0,
+            "hit": 6.86,
+            "str": 0.48,
+            "agi": 0.43,
+            "crit": 5.07,
+            "haste": 3.57,
+            "armor": 0.1,
+            "dodge": 10.0,
+            "ap": 0.2,
+            "feralAp": 0.2,
+            "mhDps": 0
+          },
+          "priority": [
+            "defense",
+            "exppct",
+            "sta",
+            "hit",
+            "str",
+            "agi",
+            "crit",
+            "haste"
+          ],
+          "caps": {
+            "defense": {
+              "cap": 440.0,
+              "afterCap": 0.87
+            },
+            "exppct": {
+              "cap": 6.5,
+              "afterCap": 0.0
+            },
+            "hit": {
+              "cap": 8.0,
+              "afterCap": 0.0,
+              "fromTalents": 4.0
+            }
+          },
+          "weightsConfidence": "published",
+          "estimatedKeys": [
+            "armor",
+            "dodge",
+            "ap",
+            "feralAp",
+            "mhDps"
+          ],
+          "talentBuild": "9/32/10",
+          "simPreset": "Bear",
+          "gearquestWeights": {
+            "label": "Guardian (Bear)",
+            "weights": {
+              "str": 0.35,
+              "agi": 0.55,
+              "ap": 0.18,
+              "feralAp": 0.18,
+              "crit": 0.25,
+              "hit": 0.4,
+              "haste": 0.1,
+              "defense": 0.85,
+              "dodge": 0.7,
+              "armor": 0.1,
+              "health": 0.05,
+              "hp5": 0.05,
+              "resist": 0.03,
+              "sta": 1,
+              "int": 0.05,
+              "spi": 0.02,
+              "mp5": 0.05,
+              "mana": 0.01
+            },
+            "note": "Escala relativa do addon (stat principal = 1). Hit/crit/haste por ponto exibido no item.",
+            "dpsWeight": 4.9
+          },
+          "sources": [
+            {
+              "url": "https://wowforeverbislist.com/preraid/druid/feral-tank/",
+              "title": "wowforeverbislist.com — druid/feral-tank",
+              "note": "EP numérico (base AP=1 ou SP/HP=1). Preset: Bear. Atualizado 2026-11-17."
+            },
+            {
+              "url": "https://www.curseforge.com/wow/addons/gearquest-forever",
+              "title": "GearQuest Forever v1.1.9 — _generated/ScoringWeights.generated.lua",
+              "note": "Tabela de pesos interna do addon (gearquestWeights)."
+            },
+            {
+              "url": "https://www.icy-veins.com/wow-forever/feral-druid-melee-dps-and-tank-pve-stat-priority",
+              "title": "Icy Veins Forever Feral",
+              "note": "Página única DPS+tank"
+            }
+          ]
+        },
+        {
+          "id": "restoration",
+          "name": "Restoration",
+          "role": "healer",
+          "weights": {
+            "healing": 1.0,
+            "mp5": 0.6,
+            "spi": 0.45,
+            "int": 0.35,
+            "haste": 3.5,
+            "crit": 3.0,
+            "sta": 0.1
+          },
+          "priority": [
+            "healing",
+            "mp5",
+            "spi",
+            "int",
+            "haste",
+            "crit",
+            "sta"
+          ],
+          "caps": {},
+          "weightsConfidence": "derived",
+          "estimatedKeys": [],
+          "talentBuild": null,
+          "simPreset": "wowforeverbislist own estimates",
+          "gearquestWeights": {
+            "label": "Restoration",
+            "weights": {
+              "agi": 0.05,
+              "crit": 0.35,
+              "haste": 0.4,
+              "defense": 0.02,
+              "dodge": 0.05,
+              "armor": 0.004,
+              "health": 0.01,
+              "hp5": 0.05,
+              "resist": 0.03,
+              "healing": 1,
+              "spellPower": 0.3,
+              "int": 0.55,
+              "mp5": 2.2,
+              "spi": 0.4,
+              "mana": 0.02,
+              "sta": 0.08
+            },
+            "note": "Escala relativa do addon (stat principal = 1). Hit/crit/haste por ponto exibido no item."
+          },
+          "sources": [
+            {
+              "url": "https://wowforeverbislist.com/preraid/druid/restoration/",
+              "title": "wowforeverbislist.com — druid/restoration",
+              "note": "EP numérico (base AP=1 ou SP/HP=1). Preset: wowforeverbislist own estimates. Atualizado 2026-11-17."
+            },
+            {
+              "url": "https://www.curseforge.com/wow/addons/gearquest-forever",
+              "title": "GearQuest Forever v1.1.9 — _generated/ScoringWeights.generated.lua",
+              "note": "Tabela de pesos interna do addon (gearquestWeights)."
+            },
+            {
+              "url": "https://wow.gg/guides/wow-forever-restoration-druid",
+              "title": "wow.gg Forever Resto Druid",
+              "note": "Healing > Int > Spi > MP5 > Crit"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
