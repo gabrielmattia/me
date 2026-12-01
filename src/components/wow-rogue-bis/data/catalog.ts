@@ -8,6 +8,8 @@ import type {
 	ItemSource,
 	RawItem,
 } from "./types";
+import rawUnconfirmed from "./unconfirmed.json";
+import { loadWhereSlot } from "./where";
 
 export const ITEM_INDEX = rawIndex as unknown as ItemIndex;
 
@@ -16,6 +18,26 @@ const LOADERS = import.meta.glob<{ default: Array<RawItem> }>([
 	"./items/*.json",
 	"!./items/index.json",
 ]);
+
+/** Wowhead Forever "Unconfirmed" ids (unconfirmed.json, build_unconfirmed.py). */
+const UNCONFIRMED: ReadonlySet<number> = new Set(
+	(rawUnconfirmed as { ids: Array<number> }).ids,
+);
+
+/**
+ * Item marked "Unconfirmed in Forever" on Wowhead: present in the game data but
+ * not confirmed in game (may be unavailable or have different stats).
+ */
+export function isUnconfirmed(id: number): boolean {
+	return UNCONFIRMED.has(id);
+}
+
+export const UNCONFIRMED_TEXT =
+	"Ainda não confirmado no WoW Forever segundo o Wowhead — pode não estar disponível ou ter atributos diferentes.";
+
+export function wowheadItemUrl(id: number): string {
+	return `https://www.wowhead.com/forever/item=${id}`;
+}
 
 export function sourceUrl(
 	s: Pick<ItemSource, "ref" | "refUrl">,
@@ -114,8 +136,10 @@ export function loadSlot(slot: ItemSlot): Promise<Array<Item>> {
 		cache.set(slot, []);
 		return Promise.resolve([]);
 	}
-	const promise = loader()
-		.then((m) => {
+	// where/<slot>.json ("Onde pegar" detalhado) comes with the items file; it never rejects
+	const file = ITEM_INDEX.files[slot] ?? "";
+	const promise = Promise.all([loader(), loadWhereSlot(slot, file)])
+		.then(([m]) => {
 			const list = Array.isArray(m.default)
 				? m.default.filter(isEquippable).map(normalizeItem)
 				: [];

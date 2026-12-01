@@ -14,6 +14,7 @@ import type { Filters, RankedItem, ScoreContext } from "./scoring";
 import {
 	acceptedItemSlots,
 	eligibility,
+	filterIssues,
 	rawScore,
 	visibleSources,
 } from "./scoring";
@@ -167,7 +168,8 @@ export function unusableReason(
 /**
  * Marks the set items in every ranked list. A set item hidden by the filters
  * (source type, faction, zone…) is still scored and inserted in its ranked
- * position with `outOfFilter`, so its calculated score stays visible. User
+ * position with `outOfFilter` (and `filterIssues` when the unverified/iLvl
+ * filters are the reason), so its calculated score stays visible. User
  * sets also keep items the class can't use at the current level (`unusable`):
  * the user chose them, so they're shown with a warning instead of dropped.
  */
@@ -204,6 +206,7 @@ export function markSetRanked(
 			}
 			const raw = rawScore(item, s.key, ctx, others[s.key]).total;
 			const visible = visibleSources(item, f);
+			const issues = filterIssues(item, f);
 			const r: RankedItem = {
 				item,
 				raw,
@@ -212,6 +215,7 @@ export function markSetRanked(
 				bis: true,
 				outOfFilter: !unusable,
 				unusable,
+				filterIssues: issues.length ? issues : undefined,
 			};
 			const at = list.findIndex((x) => x.raw < raw);
 			if (at < 0) list.push(r);

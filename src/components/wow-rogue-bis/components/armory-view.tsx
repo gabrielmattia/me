@@ -48,7 +48,7 @@ import { cn } from "@/components/wow-rogue-bis/lib/utils";
 import { ConfidenceWeightsBadge } from "./class-picker";
 import type { WeaponKind } from "./hero-silhouette";
 import { HeroSilhouette } from "./hero-silhouette";
-import { BisBadge, ItemIcon } from "./item-bits";
+import { BisBadge, ItemIcon, UnconfirmedBadge } from "./item-bits";
 import { ItemTooltip } from "./item-tooltip";
 import { SetBar } from "./set-bar";
 import { SlotCard } from "./slot-card";
@@ -166,6 +166,13 @@ function SlotEntry({
 							className="absolute -top-1.5 -left-1.5 bg-black/90"
 						/>
 					)}
+					{pick && item && (
+						<UnconfirmedBadge
+							id={item.id}
+							icon
+							className="absolute -top-1.5 -right-1.5"
+						/>
+					)}
 				</span>
 				<span
 					className={cn(
@@ -220,7 +227,17 @@ function SlotEntry({
 									<span className="truncate">aviso no WoWSims</span>
 								</span>
 							)}
-							{pick.outOfFilter && (
+							{pick.filterIssues?.map((t) => (
+								<span
+									key={t}
+									className="flex items-center gap-1 truncate text-[10px] text-amber-300 lg:inline-flex"
+									title={`Item do set mantido no slot, mas escondido pelo filtro: ${t}`}
+								>
+									<TriangleAlert className="size-3 shrink-0" aria-hidden />
+									<span className="truncate">{t}</span>
+								</span>
+							))}
+							{pick.outOfFilter && !pick.filterIssues && (
 								<span className="block truncate text-[10px] text-muted-foreground">
 									fora dos filtros atuais
 								</span>

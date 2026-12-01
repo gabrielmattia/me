@@ -231,3 +231,122 @@ python3 validate.py                       # relatório + checagem de coerência 
 ```
 
 `build_multiclass.py` funciona com o cache parcial: os itens sem tooltip no cache ficam de fora.
+
+## Itens Unconfirmed (Wowhead Forever)
+
+`src/components/wow-rogue-bis/data/unconfirmed.json` — ids do catálogo que o Wowhead Forever marca como
+*Unconfirmed in Forever* (`envChange.status == "unconfirmed"`): existem nos dados, mas não foram confirmados no
+jogo (podem não estar disponíveis ou ter atributos diferentes). Fora da lista = confirmado ou não coberto.
+
+```json
+{ "source": "...", "collectedAt": "2026-12-01", "note": "...", "ids": [202256, 205218, ...] }
+```
+
+- Entrada: `data/wowhead_unconfirmed.json` (crawl via navegador das listviews `/forever/items/armor|weapons/*`).
+- `python3 build_unconfirmed.py` — offline e determinístico: interseção com `data/items/*.json`, ids ordenados.
+  Rodar de novo após `build_multiclass.py` ou um novo crawl. Não altera `data/items/*.json`.
+- Front: `isUnconfirmed(id)` em `data/catalog.ts` (selo "Não confirmado" + filtro `hideUnconfirmed`).
+
+## Onde pegar detalhado (`data/where/`, schema v1)
+
+Gerado por `build_where.py` a partir do **QuestieDB, flavor Forever** (github.com/Questie/QuestieDB,
+GPL-3.0) + nomes de zona do **Questie** (github.com/Questie/Questie, `Localization/lookups/lookupZones.lua`,
+GPL-3.0). Só **fatos** são extraídos (ids, nomes, níveis, coordenadas, relações); nenhum código Lua é copiado
+nem executado (`questie_lua.py` lê o subconjunto de tabelas/constantes). Commit e data das duas fontes ficam em
+`where/index.json → source`. Tabela curada de instâncias: `data/instances.json` (alas + ordem dos bosses).
+O catálogo `data/items/*.json` é só lido. Nenhum request ao Wowhead.
+
+Camadas do QuestieDB aplicadas (ordem Static documentada em `docs/forever.md` do QuestieDB):
+raw `data/Forever/*DB.lua` → `corrections/Forever/legacy/classic*Fixes.lua` → `generated/foreverBase*.lua`
+(delta-base: entidades novas do Forever, inclusive itens id > 200000) → `traces/forever*Traces.lua` (+
+`foreverQuestRelationTraces.lua`) → `forever*Fixes.lua`. Correções Dynamic/de facção (`LoadDynamic`,
+`LoadFactionFixes`) dependem do personagem e **não** são aplicadas.
+
+### Arquivos
+
+```
+where/index.json      versões das fontes, templates de URL, files/counts por slot, totals, zones (AreaID -> nome)
+where/<slot>.json     { "<itemId>": Where }  mesmo nome do items/<slot>.json (carregar lazy junto)
+where/quests.json     { "<questId>": Quest }       ~0.8 MB (~155 KB gzip)
+where/npcs.json       { npcs: {id: Npc}, objects: {id: Obj}, items: {id: {name}} }  ~0.43 MB (~100 KB gzip)
+where/instances.json  { "<key>": Instance }         ~13 KB
+```
+
+Total ~1.8 MB (~360 KB gzip). Slot files 0.5–54 KB. `quests.json`/`npcs.json` são compartilhados: carregar
+sob demanda quando o painel "Onde pegar" abrir (`import.meta.glob`, como em `items/`). Cadeias guardam só ids.
+Mesma convenção de campo ausente: ausente = null / lista vazia / false. Item sem entrada no `<slot>.json` =
+o Questie não tem relação para ele (usar só `item.sources` do catálogo).
+
+### Where (por item)
+
+| campo | tipo | descrição |
+|---|---|---|
+| `quests` | number[] | quests que dão o item (ids em quests.json). Pode trazer as versões Alliance e Horde |
+| `questsVia` | `"name"`? | o Questie não liga item→quest; ligado pelo **nome** da quest do catálogo (`source.detail`) |
+| `drops` | `{npc, chance?, chanceSource?}[]` | NPCs que dropam (até 8, prioridade: `droppedBy` do catálogo, bosses curados, rank, chance). `chanceSource` = `wowhead` (dropChance do tooltip, só p/ o `droppedBy`) ou `questie` (tabela de drop do QuestieDB) |
+| `dropsVia` | `"name"`? | ligado pelo nome do boss/NPC do catálogo (`source.detail`) |
+| `dropCount`, `dropZones` | number?, `{zone, npcs}[]`? | drop largo (> 8 NPCs): total e até 6 zonas com mais NPCs |
+| `objects`, `objectCount` | number[]?, number? | objetos/baús que contêm o item (ids em npcs.json → objects) |
+| `vendors`, `vendorCount` | number[]?, number? | vendedores (até 8, com coordenada primeiro). `vendorsVia: "name"` quando ligado pelo nome |
+| `containers` | number[]? | itens que contêm este (bolsas/caixas; nome em npcs.json → items) |
+| `recipe` | `{item, quests?, drops?, vendors?, objects?, ...}`? | só p/ fonte `craft`: o item de receita ("Pattern: X", "Plans: X"...) e de onde ele vem (mesmos campos de Where) |
+
+Sem preço de vendedor: o QuestieDB não tem preço (custo em reputação continua em `source.repReq` do catálogo).
+
+### Quest
+
+| campo | tipo | descrição |
+|---|---|---|
+| `name` | string | |
+| `level`, `minLevel`, `maxLevel` | number? | nível da quest, nível mínimo para pegar, máximo (raro) |
+| `faction` | `Alliance`/`Horde`? | de `requiredRaces`; ausente = as duas |
+| `races`, `classes` | string[]? | restrição de raça (quando não é a facção inteira) / classe (`warrior`...`druid`, ids do catálogo) |
+| `zone` / `category` | number? / string? | AreaID da quest (nome em index.zones) ou categoria (`Warrior`, `Epic`, `Leatherworking`...) |
+| `start` | `{npcs?, objects?, items?}` | quem dá a quest (NPC, objeto ou item que inicia) |
+| `end` | `{npcs?, objects?}` | onde entrega |
+| `objectives` | string? | texto do objetivo (inglês) |
+| `pre` | number[]? | pré-requisito: **qualquer um** destes concluído (`preQuestSingle`) |
+| `preAll` | number[]? | pré-requisito: **todos** concluídos (`preQuestGroup`). Um prereq de `preAll` também é satisfeito por uma quest do `exclusive` dele, exceto os ids em `preAllStrict` |
+| `exclusive` | number[]? | quests mutuamente exclusivas (fazer uma bloqueia a outra) |
+| `next`, `breadcrumbFor` | number? | próxima da cadeia / quest para a qual esta é só "breadcrumb" (opcional) |
+| `chain` | number[]? | **passo a passo**: todas as quests a fazer antes, em ordem válida (pós-ordem topológica de `pre`+`preAll`; em `pre` escolhe a alternativa da facção da quest, ou Alliance se neutra). Só nas quests ligadas a itens |
+| `chainHorde` | number[]? | só quando a quest é neutra e o caminho Horde difere de `chain` |
+| `repeatable`, `skill`, `rep`, `sourceItem` | | repetível; `{id, value}` profissão; `{factionId, value}` reputação mínima; item entregue ao aceitar |
+| `foreverNew` | true? | quest que não existe no DB Era (veio do delta-base/traces do Forever) |
+| `stub` | true? | quest só referenciada (alternativa/exclusiva/next): tem só nome, nível, facção, zona |
+
+Link: `index.urls.quest` = `https://www.wowhead.com/forever/quest={id}` (idem npc/object/item).
+
+### Npc / Object
+
+`{name, sub?, lvl?: number | [min,max], rank?: elite|rareelite|boss|rare, react?: "A"|"H"|"AH", zone?, pts?: [x,y][], inst?, wing?, order?, bossRole?: rare|summon, vendor?}`.
+`react` = amigável para a facção (ausente = hostil). `pts` = até 3 coordenadas representativas (0–100, mapa
+da `zone`; amostra espalhada dos spawns). NPC dentro de instância não tem `pts` (o Questie guarda -1,-1): use
+`inst` → `instances[inst].entrances`. `wing` = índice em `instances[inst].wings`, `order` = posição na ordem
+de kill da ala (1-based). Objects: `{name, zone?, pts?, inst?}`.
+
+### Instance
+
+`{name, type: dungeon|raid, size?, areaId, zone (zona da entrada), entrances: {zone,x,y}[], minLevel?,
+minLevelSource?, mobLevels?: [min,max], wings?: Wing[], rare?: number[], ordered?, dropNpcs?, foreverNew?}`
+
+- `entrances` vêm do `support/Forever/Zones/dungeons.lua` do QuestieDB (Stratholme: [portão principal, entrada de
+  serviço]; Blackrock: [Searing Gorge, Burning Steppes]). `minLevel` = `levels.INSTANCE_MIN_LEVEL` (fontes Forever).
+  `mobLevels` = níveis dos NPCs hostis lá dentro (QuestieDB; percentil 5%..máx).
+- `Wing = {name|null, entrances?, orderNote?, bosses: (npcId | {npc:null,name})[], rare?, summon?}`. `bosses`
+  em ordem de kill (curadoria `data/instances.json`). Alas: Scarlet Monastery, Maraudon, Blackrock Spire
+  (LBRS/UBRS), Dire Maul (East/West/North, com entrada por ala), Stratholme (Live/Undead), Naxxramas.
+- Instâncias novas do Forever (`foreverNew`): sem ordem conhecida (`ordered: false`); `dropNpcs` = NPCs (boss
+  ou trash) que dropam itens do catálogo lá dentro.
+
+### Regenerar / validar
+
+```bash
+cd tools/wow-collector
+python3 build_where.py --fetch       # 1x (rede): clone raso + sparse de QuestieDB e Questie em out/cache
+python3 -I build_where.py            # offline, determinístico (~15 s) -> data/where/*.json + out/where_report.json
+python3 -I validate_where.py         # ids resolvidos, cadeias sem ciclo/ordem válida, coords, cobertura (exit 1 se erro)
+```
+
+`out/where_report.json` traz divergências catálogo × Questie (nome de quest/boss), bosses curados não achados
+e estatísticas das camadas. Ao atualizar o QuestieDB (`rm -rf out/cache/questiedb` + `--fetch`), rodar build e validação.

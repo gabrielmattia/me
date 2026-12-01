@@ -1,4 +1,15 @@
-import { CheckCircle2, CircleAlert, Crosshair } from "lucide-react";
+import {
+	CheckCircle2,
+	CircleAlert,
+	CircleHelp,
+	Crosshair,
+	ExternalLink,
+} from "lucide-react";
+import {
+	isUnconfirmed,
+	UNCONFIRMED_TEXT,
+	wowheadItemUrl,
+} from "@/components/wow-rogue-bis/data/catalog";
 import {
 	FALLBACK_ICON,
 	ICON_URL,
@@ -195,5 +206,86 @@ export function BisBadge({
 		>
 			{short ? (mark?.short ?? "BiS") : (mark?.long ?? "BiS (WoWSims)")}
 		</span>
+	);
+}
+
+/**
+ * "Não confirmado" mark (Wowhead "Unconfirmed in Forever"). Renders nothing for
+ * confirmed/uncovered items. `icon` = tiny mark for the armory slot; default =
+ * short pill. Both are safe inside buttons (native title tooltip, no link);
+ * the link lives in UnconfirmedNotice (detail dialog / lookup).
+ */
+export function UnconfirmedBadge({
+	id,
+	icon,
+	className,
+}: {
+	id: number;
+	icon?: boolean;
+	className?: string;
+}) {
+	if (!isUnconfirmed(id)) return null;
+	if (icon)
+		return (
+			<span
+				className={cn(
+					"inline-flex size-3.5 shrink-0 items-center justify-center rounded-full bg-black text-orange-300",
+					className,
+				)}
+				title={`Não confirmado — ${UNCONFIRMED_TEXT}`}
+				role="img"
+				aria-label="Não confirmado no WoW Forever"
+			>
+				<CircleHelp className="size-3.5" aria-hidden />
+			</span>
+		);
+	return (
+		<span
+			className={cn(
+				"inline-flex shrink-0 items-center gap-0.5 rounded border border-orange-400/50 bg-orange-400/10 px-1 py-px text-[9px] leading-none font-semibold tracking-wide whitespace-nowrap text-orange-300 uppercase",
+				className,
+			)}
+			title={UNCONFIRMED_TEXT}
+		>
+			<CircleHelp className="size-2.5" aria-hidden />
+			Não confirmado
+		</span>
+	);
+}
+
+/** Full "não confirmado" warning with the Wowhead link (outside buttons only). */
+export function UnconfirmedNotice({
+	id,
+	className,
+}: {
+	id: number;
+	className?: string;
+}) {
+	if (!isUnconfirmed(id)) return null;
+	return (
+		<div
+			className={cn(
+				"flex items-start gap-2 rounded-md border border-orange-400/40 bg-orange-400/10 px-2.5 py-2 text-xs text-orange-200",
+				className,
+			)}
+			role="note"
+		>
+			<CircleHelp
+				className="mt-px size-4 shrink-0 text-orange-300"
+				aria-hidden
+			/>
+			<p className="min-w-0">
+				<span className="font-semibold text-orange-300">Não confirmado.</span>{" "}
+				{UNCONFIRMED_TEXT}{" "}
+				<a
+					href={wowheadItemUrl(id)}
+					target="_blank"
+					rel="noreferrer"
+					className="inline-flex items-center gap-0.5 whitespace-nowrap text-orange-300 underline underline-offset-2 hover:text-orange-200"
+				>
+					Ver no Wowhead <ExternalLink className="size-3" aria-hidden />
+				</a>
+			</p>
+		</div>
 	);
 }

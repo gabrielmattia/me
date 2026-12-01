@@ -45,11 +45,12 @@ import {
 	userSource,
 	withRanked,
 } from "./presets";
-import type { Filters, ScorePart } from "./scoring";
+import type { Filters, HiddenCount, ScorePart } from "./scoring";
 import {
 	acceptedItemSlots,
 	buildScoreContext,
 	classItemSlots,
+	countHidden,
 	DEFAULT_FILTERS,
 	rawScore,
 } from "./scoring";
@@ -73,6 +74,8 @@ interface AppState {
 	filters: Filters;
 	setFilters: (f: Filters | ((f: Filters) => Filters)) => void;
 	resetFilters: () => void;
+	/** items removed by the unverified switch / iLvl range (other filters applied) */
+	hidden: HiddenCount;
 	/** spec weights + user overrides (before leveling multipliers) */
 	weights: Record<string, number>;
 	weightOverrides: Record<string, number>;
@@ -244,6 +247,11 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
 	const rawRec = useMemo(
 		() => recommend(itemsBySlot, dFilters, ctx),
 		[itemsBySlot, dFilters, ctx],
+	);
+
+	const hidden = useMemo(
+		() => countHidden(itemsBySlot, dFilters, cls),
+		[itemsBySlot, dFilters, cls],
 	);
 
 	// legacy toggle: read only, decides the default selection (migration)
@@ -516,6 +524,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
 		filters,
 		setFilters,
 		resetFilters,
+		hidden,
 		weights,
 		weightOverrides,
 		setWeight,

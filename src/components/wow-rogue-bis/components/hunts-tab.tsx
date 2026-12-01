@@ -4,7 +4,7 @@ import { Button } from "@/components/wow-rogue-bis/components/ui/button";
 import { SLOT_LABEL } from "@/components/wow-rogue-bis/data/meta";
 import type { Item } from "@/components/wow-rogue-bis/data/types";
 import { useApp } from "@/components/wow-rogue-bis/lib/app-state";
-import { ItemIcon, ItemName, SourceBadge } from "./item-bits";
+import { ItemIcon, ItemName, SourceBadge, UnconfirmedBadge } from "./item-bits";
 import { ItemTooltip } from "./item-tooltip";
 
 function groupKey(item: Item) {
@@ -82,6 +82,7 @@ export function HuntsTab() {
 													/>
 													<div className="flex items-center gap-1.5 text-[11px] text-muted-foreground">
 														<span>{SLOT_LABEL[it.slot] ?? it.slot}</span>
+														<UnconfirmedBadge id={it.id} />
 														{it.sources[0] && (
 															<SourceBadge source={it.sources[0]} compact />
 														)}

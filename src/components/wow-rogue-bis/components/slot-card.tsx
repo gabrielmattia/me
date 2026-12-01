@@ -12,6 +12,7 @@ import {
 	ScoreBar,
 	SourceBadge,
 	StatusMarks,
+	UnconfirmedBadge,
 } from "./item-bits";
 import { ItemTooltip } from "./item-tooltip";
 
@@ -110,6 +111,7 @@ export function SlotCard({
 												hunt={hunts.includes(r.item.id)}
 											/>
 											{r.bis && <BisBadge mark={mark} />}
+											<UnconfirmedBadge id={r.item.id} />
 										</div>
 										<div className="mt-0.5 flex items-center gap-1.5 text-[11px] text-muted-foreground">
 											{src && <SourceBadge source={src} compact />}
@@ -120,9 +122,25 @@ export function SlotCard({
 										<div className="mt-1 flex items-center gap-2">
 											<span className="shrink-0 text-[10px] text-muted-foreground">
 												{r.bis ? `#${pos} · ` : ""}Nv {r.item.reqLevel}
+												{r.item.ilvl != null ? ` · iLvl ${r.item.ilvl}` : ""}
 												{r.lowerArmor ? " · arm. inferior" : ""}
-												{r.outOfFilter ? " · fora dos filtros" : ""}
+												{r.outOfFilter && !r.filterIssues
+													? " · fora dos filtros"
+													: ""}
 											</span>
+											{r.filterIssues?.map((t) => (
+												<span
+													key={t}
+													className="flex min-w-0 items-center gap-0.5 text-[10px] text-amber-300"
+													title={`Item do set escondido pelo filtro: ${t}`}
+												>
+													<TriangleAlert
+														className="size-3 shrink-0"
+														aria-hidden
+													/>
+													<span className="truncate">{t}</span>
+												</span>
+											))}
 											{r.unusable && (
 												<span
 													className="flex shrink-0 items-center gap-0.5 text-[10px] text-amber-300"

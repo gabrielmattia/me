@@ -1,3 +1,4 @@
+import { isUnconfirmed } from "@/components/wow-rogue-bis/data/catalog";
 import {
 	ARMOR_TIER,
 	dualWieldLevel,
@@ -8,7 +9,7 @@ import {
 	weaponRules,
 } from "@/components/wow-rogue-bis/data/classes";
 import type { DisplaySlot } from "@/components/wow-rogue-bis/data/meta";
-import { DUNGEONS } from "@/components/wow-rogue-bis/data/meta";
+import { DISPLAY_SLOTS, DUNGEONS } from "@/components/wow-rogue-bis/data/meta";
 import type {
 	ClassDef,
 	Faction,
@@ -33,7 +34,13 @@ export interface Filters {
 	style: PlayStyle;
 	focusZone: string | null;
 	sourceTypes: Array<string>;
+	/** hide sources without a verified origin (see isUnverifiedSource) */
 	hideUnverified: boolean;
+	/** hide items Wowhead marks "Unconfirmed in Forever" (isUnconfirmed) */
+	hideUnconfirmed: boolean;
+	/** item level range (null = no limit); inverted values are swapped (ilvlRange) */
+	ilvlMin: number | null;
+	ilvlMax: number | null;
 	/** Rogue: only daggers in the main hand (Backstab/Ambush) */
 	daggerMainHand: boolean;
 	/** allow armor below the class' preferred type (e.g. mail for a level 45 Warrior) */
@@ -64,6 +71,9 @@ export const DEFAULT_FILTERS: Filters = {
 	focusZone: null,
 	sourceTypes: ALL_SOURCE_TYPES.filter((t) => t !== "pvp" && t !== "raid"),
 	hideUnverified: false,
+	hideUnconfirmed: false,
+	ilvlMin: null,
+	ilvlMax: null,
 	daggerMainHand: false,
 	allowLowerArmor: false,
 	levelingWeights: true,
@@ -370,6 +380,49 @@ export function itemZones(item: Item): Array<string> {
 
 const SOURCE_KEYS = new Set(ALL_SOURCE_TYPES);
 
+/** Item level bounds of the iLvl filter. */
+export const ILVL_LIMITS = { min: 1, max: 100 } as const;
+
+/**
+ * Unverified origin: low confidence, or no known origin (type "unknown" or a
+ * type the UI doesn't know). Used by the "hide unverified" switch.
+ */
+export function isUnverifiedSource(s: ItemSource) {
+	return (
+		s.confidence === "low" || !SOURCE_KEYS.has(s.type) || s.type === "unknown"
+	);
+}
+
+/** Effective iLvl range [min, max] (null = open end); swaps inverted bounds. */
+export function ilvlRange(f: Filters): [number | null, number | null] {
+	const lo = f.ilvlMin ?? null;
+	const hi = f.ilvlMax ?? null;
+	if (lo != null && hi != null && lo > hi) return [hi, lo];
+	return [lo, hi];
+}
+
+/** Why the item is outside the iLvl range (null = inside or no range). */
+export function ilvlIssue(item: Item, f: Filters): string | null {
+	const [lo, hi] = ilvlRange(f);
+	if (lo == null && hi == null) return null;
+	const il = item.ilvl;
+	if (il == null) return "iLvl desconhecido";
+	if (lo != null && il < lo) return `iLvl ${il} abaixo de ${lo}`;
+	if (hi != null && il > hi) return `iLvl ${il} acima de ${hi}`;
+	return null;
+}
+
+/** Labels of the active filters that hide this item (set items get them as badges). */
+export function filterIssues(item: Item, f: Filters): Array<string> {
+	const out: Array<string> = [];
+	if (f.hideUnverified && !item.sources.some((s) => !isUnverifiedSource(s)))
+		out.push("origem não verificada");
+	if (f.hideUnconfirmed && isUnconfirmed(item.id)) out.push("não confirmado");
+	const il = ilvlIssue(item, f);
+	if (il) out.push(`fora do range de iLvl (${il})`);
+	return out;
+}
+
 /** Returns the subset of an item's sources that pass the filters (empty = item hidden). */
 export function visibleSources(item: Item, f: Filters): Array<ItemSource> {
 	let srcs = item.sources;
@@ -378,7 +431,7 @@ export function visibleSources(item: Item, f: Filters): Array<ItemSource> {
 	srcs = srcs.filter((s) =>
 		f.sourceTypes.includes(SOURCE_KEYS.has(s.type) ? s.type : "unknown"),
 	);
-	if (f.hideUnverified) srcs = srcs.filter((s) => s.confidence !== "low");
+	if (f.hideUnverified) srcs = srcs.filter((s) => !isUnverifiedSource(s));
 	switch (f.style) {
 		case "noDungeons":
 			srcs = srcs.filter((s) => !isDungeonSource(s));
@@ -414,6 +467,8 @@ export interface RankedItem {
 	outOfFilter?: boolean;
 	/** user-set item the class can't use at the current level (why) */
 	unusable?: string;
+	/** set item hidden by the unverified/iLvl filters: why (shown as warnings) */
+	filterIssues?: Array<string>;
 }
 
 export function rankSlot(
@@ -428,6 +483,8 @@ export function rankSlot(
 	for (const s of acceptedItemSlots(slot, ctx.cls, f.level)) {
 		for (const item of bySlot.get(s) ?? []) {
 			if (item.reqLevel > f.level) continue;
+			if (ilvlIssue(item, f)) continue;
+			if (f.hideUnconfirmed && isUnconfirmed(item.id)) continue;
 			if (
 				slot === "mainHand" &&
 				f.daggerMainHand &&
@@ -458,5 +515,57 @@ export function rankSlot(
 	const max = out[0]?.raw ?? 0;
 	for (const r of out)
 		r.score = max > 0 ? Math.max(0, Math.round((r.raw / max) * 100)) : 0;
+	return out;
+}
+
+export interface HiddenCount {
+	/** hidden because no source has a verified origin */
+	unverified: number;
+	/** hidden because the item level is outside the range */
+	ilvl: number;
+	/** hidden because Wowhead marks it "Unconfirmed in Forever" */
+	unconfirmed: number;
+	/** distinct items hidden by either filter */
+	total: number;
+}
+
+/**
+ * Items the class could see in some slot with the other filters that the
+ * "hide unverified"/"hide unconfirmed" switches and the iLvl range remove (distinct items).
+ */
+export function countHidden(
+	bySlot: Map<ItemSlot, Array<Item>>,
+	f: Filters,
+	cls: ClassDef,
+): HiddenCount {
+	const out: HiddenCount = { unverified: 0, ilvl: 0, unconfirmed: 0, total: 0 };
+	const [lo, hi] = ilvlRange(f);
+	if (!f.hideUnverified && !f.hideUnconfirmed && lo == null && hi == null)
+		return out;
+	const open: Filters = {
+		...f,
+		hideUnverified: false,
+		hideUnconfirmed: false,
+		ilvlMin: null,
+		ilvlMax: null,
+	};
+	const itemSlots = new Set<ItemSlot>();
+	for (const d of DISPLAY_SLOTS)
+		for (const s of acceptedItemSlots(d.key, cls, f.level)) itemSlots.add(s);
+	for (const s of itemSlots) {
+		for (const item of bySlot.get(s) ?? []) {
+			if (item.reqLevel > f.level) continue;
+			const el = eligibility(item, cls, f.level);
+			if (!el || (el === "lowerArmor" && !f.allowLowerArmor)) continue;
+			if (!visibleSources(item, open).length) continue;
+			const unv = f.hideUnverified && !visibleSources(item, f).length;
+			const il = !!ilvlIssue(item, f);
+			const unc = f.hideUnconfirmed && isUnconfirmed(item.id);
+			if (unv) out.unverified++;
+			if (il) out.ilvl++;
+			if (unc) out.unconfirmed++;
+			if (unv || il || unc) out.total++;
+		}
+	}
 	return out;
 }

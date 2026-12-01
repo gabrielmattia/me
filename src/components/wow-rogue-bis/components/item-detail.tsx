@@ -19,7 +19,6 @@ import { Separator } from "@/components/wow-rogue-bis/components/ui/separator";
 import {
 	bisGuideLabel,
 	bisPageUrl,
-	sourceUrl,
 } from "@/components/wow-rogue-bis/data/catalog";
 import { CLASS_BY_ID } from "@/components/wow-rogue-bis/data/classes";
 import {
@@ -36,12 +35,12 @@ import {
 } from "@/components/wow-rogue-bis/lib/presets";
 import { eligibility } from "@/components/wow-rogue-bis/lib/scoring";
 import {
-	ConfidenceBadge,
-	describeSource,
 	ItemIcon,
 	ItemName,
-	SourceBadge,
+	UnconfirmedBadge,
+	UnconfirmedNotice,
 } from "./item-bits";
+import { WhereSection } from "./where-section";
 
 function fmtStat(k: string, v: number) {
 	const sign = v < 0 ? "" : "+";
@@ -149,6 +148,7 @@ function ItemDetailContent() {
 											<ItemName item={item} />
 										</h2>
 									</DialogTitle>
+									<UnconfirmedBadge id={item.id} className="mt-1" />
 									<DialogDescription className="mt-0.5 text-xs">
 										{SLOT_LABEL[item.slot] ?? item.slot}
 										{item.subclass ? ` · ${item.subclass}` : ""} · iLvl{" "}
@@ -159,6 +159,8 @@ function ItemDetailContent() {
 								</div>
 							</div>
 						</DialogHeader>
+
+						<UnconfirmedNotice id={item.id} />
 
 						{(item.classes.length > 0 ||
 							!usable ||
@@ -240,7 +242,7 @@ function ItemDetailContent() {
 										{fmtStat(k, v ?? 0)} {STAT_LABEL[k] ?? k}
 									</div>
 								))}
-							{item.effects.map((e) => (
+							{[...new Set(item.effects)].map((e) => (
 								<div key={e} className="text-xs text-emerald-400/80">
 									{e}{" "}
 									<span className="text-muted-foreground">(não pontuado)</span>
@@ -282,45 +284,7 @@ function ItemDetailContent() {
 
 						<div className="space-y-2">
 							<h3 className="font-display text-sm text-gold">Onde pegar</h3>
-							{item.sources.length === 0 && (
-								<p className="text-sm text-muted-foreground">
-									Sem origem registrada.
-								</p>
-							)}
-							{item.sources.map((s, i) => (
-								<div
-									// biome-ignore lint/suspicious/noArrayIndexKey: lista estática do item, sem id próprio
-									key={i}
-									className="rounded-md border border-border/60 bg-black/20 p-2 text-sm"
-								>
-									<div className="flex flex-wrap items-center gap-2">
-										<SourceBadge source={s} />
-										<ConfidenceBadge level={s.confidence} />
-									</div>
-									<div className="mt-1">{describeSource(s)}</div>
-									{s.howTo && (
-										<p className="mt-1 text-xs text-muted-foreground">
-											{s.howTo}
-										</p>
-									)}
-									{s.repReq && (
-										<p className="mt-1 text-xs text-violet-300">
-											Reputação: {s.repReq}
-										</p>
-									)}
-									{sourceUrl(s) && (
-										<a
-											href={sourceUrl(s) ?? undefined}
-											target="_blank"
-											rel="noreferrer"
-											className="mt-1 inline-flex items-center gap-1 text-xs text-muted-foreground underline-offset-2 hover:underline"
-										>
-											Fonte: {GUIDES[s.ref]?.name ?? s.ref}{" "}
-											<ExternalLink className="size-3" />
-										</a>
-									)}
-								</div>
-							))}
+							<WhereSection item={item} />
 							{item.droppedBy && (
 								<p className="text-xs text-muted-foreground">
 									Wowhead: dropa de{" "}

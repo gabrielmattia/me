@@ -6,11 +6,20 @@ import {
 	HoverCardTrigger,
 } from "@/components/wow-rogue-bis/components/ui/hover-card";
 import {
+	isUnconfirmed,
+	UNCONFIRMED_TEXT,
+} from "@/components/wow-rogue-bis/data/catalog";
+import {
 	QUALITY_COLOR,
 	SOURCE_META,
 	SOURCE_TYPES,
 } from "@/components/wow-rogue-bis/data/meta";
 import type { Item, ItemSource } from "@/components/wow-rogue-bis/data/types";
+import {
+	getWhere,
+	usePeekWhereDetails,
+	whereSummary,
+} from "@/components/wow-rogue-bis/data/where";
 import { useApp } from "@/components/wow-rogue-bis/lib/app-state";
 import { cn } from "@/components/wow-rogue-bis/lib/utils";
 
@@ -176,6 +185,13 @@ export function ItemTooltipCard({
 	const dropMatched = srcs.some(
 		(s) => item.droppedBy && s.detail === item.droppedBy,
 	);
+	// "Onde pegar" detalhado: full line once the dialog loaded the shared files,
+	// otherwise a hint from where/<slot>.json only (no heavy load from a hover)
+	const where = getWhere(item);
+	const whereDetails = usePeekWhereDetails();
+	const whereLine = where
+		? whereSummary(where, whereDetails, filters.faction)
+		: null;
 
 	return (
 		<div className="wow-tooltip text-[12px] leading-[1.35]">
@@ -183,6 +199,11 @@ export function ItemTooltipCard({
 				<div className="text-[14px] font-semibold" style={{ color: qColor }}>
 					{item.name}
 				</div>
+				{isUnconfirmed(item.id) && (
+					<div className="text-[11px] font-semibold text-orange-300">
+						Não confirmado no WoW Forever (Wowhead)
+					</div>
+				)}
 				{item.bind === "BoP" && <div>Binds when picked up</div>}
 				{item.bind === "BoE" && <div>Binds when equipped</div>}
 				{item.unique && <div>Unique</div>}
@@ -236,7 +257,7 @@ export function ItemTooltipCard({
 						{equips.map((l) => (
 							<div key={l}>{l}</div>
 						))}
-						{item.effects.map((e) => (
+						{[...new Set(item.effects)].map((e) => (
 							<div key={e}>{e}</div>
 						))}
 					</div>
@@ -278,6 +299,7 @@ export function ItemTooltipCard({
 					{srcs.length > 4 && (
 						<div className="text-zinc-500">+{srcs.length - 4} outras</div>
 					)}
+					{whereLine && <div className="text-[#ffd100]/90">» {whereLine}</div>}
 					{item.droppedBy && !dropMatched && (
 						<div className="text-zinc-300">
 							<span className="text-zinc-500">Drop: </span>
@@ -304,6 +326,9 @@ export function ItemTooltipCard({
 							{score}
 						</span>
 					</div>
+				)}
+				{isUnconfirmed(item.id) && (
+					<div className="text-orange-300/90">{UNCONFIRMED_TEXT}</div>
 				)}
 				{item.notes.length > 0 && (
 					<div className="space-y-0.5 text-amber-300/90">

@@ -12,7 +12,10 @@ import {
 	LevelControl,
 } from "@/components/wow-rogue-bis/components/filters-panel";
 import { HuntsTab } from "@/components/wow-rogue-bis/components/hunts-tab";
-import { ItemIcon } from "@/components/wow-rogue-bis/components/item-bits";
+import {
+	ItemIcon,
+	UnconfirmedBadge,
+} from "@/components/wow-rogue-bis/components/item-bits";
 import { ItemDetailDialog } from "@/components/wow-rogue-bis/components/item-detail";
 import { LookupTab } from "@/components/wow-rogue-bis/components/lookup-tab";
 import { SlotCard } from "@/components/wow-rogue-bis/components/slot-card";
@@ -212,7 +215,7 @@ function App() {
 					{view === "armory" ? (
 						<ArmoryView loadout={loadout} />
 					) : (
-						<div className="grid gap-4 lg:grid-cols-[17rem_1fr]">
+						<div className="grid grid-cols-1 gap-4 lg:grid-cols-[17rem_1fr]">
 							<aside className="wow-frame hidden h-fit rounded-lg p-4 lg:sticky lg:top-4 lg:block">
 								<FiltersPanel topN={topN} setTopN={setTopN} />
 							</aside>
@@ -235,11 +238,18 @@ function App() {
 															onClick={() =>
 																best ? openItem(best.item) : undefined
 															}
-															className="rounded-md focus-visible:ring-2 focus-visible:ring-ring"
+															className="relative rounded-md focus-visible:ring-2 focus-visible:ring-ring"
 															aria-label={`${s.label}: ${best?.item.name ?? "vazio"}`}
 														>
 															{best ? (
-																<ItemIcon item={best.item} size={38} />
+																<>
+																	<ItemIcon item={best.item} size={38} />
+																	<UnconfirmedBadge
+																		id={best.item.id}
+																		icon
+																		className="absolute -top-1 -right-1"
+																	/>
+																</>
 															) : (
 																<span className="block size-[38px] rounded-md border border-dashed border-border bg-black/30" />
 															)}
@@ -253,7 +263,7 @@ function App() {
 										})}
 									</div>
 								</div>
-								<div className="grid gap-3 sm:grid-cols-2 2xl:grid-cols-3">
+								<div className="grid grid-cols-1 gap-3 sm:grid-cols-2 2xl:grid-cols-3">
 									{ranked.map((s) => (
 										<SlotCard
 											key={s.key}

@@ -28,6 +28,7 @@ import {
 	ItemName,
 	SourceBadge,
 	StatusMarks,
+	UnconfirmedBadge,
 } from "./item-bits";
 import { ItemTooltip } from "./item-tooltip";
 
@@ -45,7 +46,7 @@ export function LookupTab() {
 	const [q, setQ] = useState("");
 	const [slot, setSlot] = useState<"all" | DisplaySlot>("all");
 
-	// Lookup ignores level/source filters: score is relative to the best item of
+	// Lookup ignores level/source/iLvl/unconfirmed filters (unconfirmed items get a badge): score is relative to the best item of
 	// the slot at level 60 for the selected class/spec.
 	const scored = useMemo(() => {
 		const open = {
@@ -54,6 +55,9 @@ export function LookupTab() {
 			style: "all" as const,
 			sourceTypes: ALL_SOURCE_TYPES,
 			hideUnverified: false,
+			hideUnconfirmed: false,
+			ilvlMin: null,
+			ilvlMax: null,
 			faction: "both" as const,
 			daggerMainHand: false,
 		};
@@ -142,6 +146,7 @@ export function LookupTab() {
 											obtained={obtained.includes(item.id)}
 											hunt={hunts.includes(item.id)}
 										/>
+										<UnconfirmedBadge id={item.id} />
 									</div>
 									<div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] text-muted-foreground">
 										<span>{SLOT_LABEL[item.slot] ?? slotLabel}</span>
