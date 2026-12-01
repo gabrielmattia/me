@@ -412,6 +412,8 @@ export interface RankedItem {
 	bis?: boolean;
 	/** BiS item hidden by the current filters, shown only because of the preset */
 	outOfFilter?: boolean;
+	/** user-set item the class can't use at the current level (why) */
+	unusable?: string;
 }
 
 export function rankSlot(

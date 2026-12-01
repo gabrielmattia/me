@@ -178,9 +178,12 @@ export function ScoreBar({ score }: { score: number }) {
 export function BisBadge({
 	className,
 	short,
+	mark,
 }: {
 	className?: string;
 	short?: boolean;
+	/** texts of the shown set (defaults to the BiS WoWSims wording) */
+	mark?: { short: string; long: string; title: string } | null;
 }) {
 	return (
 		<span
@@ -188,9 +191,9 @@ export function BisBadge({
 				"inline-flex shrink-0 items-center rounded border border-gold/50 bg-gold/15 px-1 py-px text-[9px] leading-none font-bold tracking-wide text-gold uppercase",
 				className,
 			)}
-			title="Item do set BiS do WoWSims Forever (Phase 1)"
+			title={mark?.title ?? "Item do set BiS do WoWSims Forever (Phase 1)"}
 		>
-			{short ? "BiS" : "BiS (WoWSims)"}
+			{short ? (mark?.short ?? "BiS") : (mark?.long ?? "BiS (WoWSims)")}
 		</span>
 	);
 }

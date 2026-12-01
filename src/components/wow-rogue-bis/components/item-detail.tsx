@@ -1,4 +1,11 @@
-import { CheckCircle2, Crosshair, ExternalLink, RotateCw } from "lucide-react";
+import {
+	CheckCircle2,
+	Crosshair,
+	ExternalLink,
+	Layers,
+	RotateCw,
+} from "lucide-react";
+import { useState } from "react";
 import { ErrorBoundary } from "@/components/wow-rogue-bis/components/error-boundary";
 import { Button } from "@/components/wow-rogue-bis/components/ui/button";
 import {
@@ -21,8 +28,12 @@ import {
 	SLOT_LABEL,
 	STAT_LABEL,
 } from "@/components/wow-rogue-bis/data/meta";
-import type { BisEntry } from "@/components/wow-rogue-bis/data/types";
+import type { BisEntry, Item } from "@/components/wow-rogue-bis/data/types";
 import { useApp } from "@/components/wow-rogue-bis/lib/app-state";
+import {
+	candidatePositions,
+	unusableReason,
+} from "@/components/wow-rogue-bis/lib/presets";
 import { eligibility } from "@/components/wow-rogue-bis/lib/scoring";
 import {
 	ConfidenceBadge,
@@ -359,6 +370,8 @@ function ItemDetailContent() {
 							)}
 						</div>
 
+						<EquipInSet key={item.id} item={item} />
+
 						<div className="flex flex-wrap gap-2 pt-1">
 							<Button
 								variant={isObt ? "default" : "secondary"}
@@ -385,5 +398,69 @@ function ItemDetailContent() {
 				)}
 			</DialogContent>
 		</Dialog>
+	);
+}
+
+/** "Equipar no set" actions while a user set is shown (one per valid position). */
+function EquipInSet({ item }: { item: Item }) {
+	const { active, cls, filters, equipInSet, loadout } = useApp();
+	const [notices, setNotices] = useState<Array<string>>([]);
+	if (active.kind !== "user") return null;
+	const positions = candidatePositions(item, cls);
+	if (!positions.length)
+		return (
+			<p className="text-xs text-muted-foreground">
+				Este item não vai em nenhum slot de {cls.name}.
+			</p>
+		);
+	const first = positions[0];
+	const warn = first
+		? unusableReason(item, first.slot, cls, filters.level)
+		: null;
+	const inPos = new Set(
+		loadout.filter((e) => e.pick?.item.id === item.id).map((e) => e.id),
+	);
+
+	return (
+		<div className="space-y-1.5 rounded-md border border-gold-dim/30 bg-black/25 p-2.5">
+			<p className="flex items-center gap-1.5 text-xs font-semibold text-gold">
+				<Layers className="size-3.5" aria-hidden /> Equipar no set{" "}
+				{active.label}
+			</p>
+			{warn && (
+				<p className="text-xs text-amber-300">
+					⚠ {warn}. Você pode equipar assim mesmo: o slot fica marcado com o
+					aviso.
+				</p>
+			)}
+			<div className="flex flex-wrap gap-1.5">
+				{positions.map((p) => (
+					<Button
+						key={p.id}
+						size="sm"
+						variant={inPos.has(p.id) ? "default" : "outline"}
+						disabled={inPos.has(p.id)}
+						onClick={() =>
+							setNotices([
+								`${item.name} agora está em ${p.label}.`,
+								...equipInSet(p.id, item),
+							])
+						}
+					>
+						{inPos.has(p.id) ? `Em ${p.label}` : `Equipar em ${p.label}`}
+					</Button>
+				))}
+			</div>
+			{notices.length > 0 && (
+				<ul
+					aria-live="polite"
+					className="space-y-0.5 text-[11px] text-emerald-300"
+				>
+					{notices.map((n) => (
+						<li key={n}>{n}</li>
+					))}
+				</ul>
+			)}
+		</div>
 	);
 }

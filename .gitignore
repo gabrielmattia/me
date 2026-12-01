@@ -11,3 +11,9 @@ count.txt
 .output
 .vinxi
 todos.json
+
+# wow-rogue-bis collector: cache/saidas de scraping (~80MB)
+tools/wow-collector/out/
+tools/wow-collector/data/wfbis_html/
+__pycache__/
+tools/wow-collector/data/wowgg_html/

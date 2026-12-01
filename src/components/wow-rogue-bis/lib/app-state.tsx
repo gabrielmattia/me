@@ -23,15 +23,26 @@ import type {
 	ClassId,
 	Item,
 	ItemSlot,
+	PositionId,
 	SpecDef,
 } from "@/components/wow-rogue-bis/data/types";
 import type { LoadoutEntry, Recommendation } from "./loadout";
 import { groupBySlot, recommend } from "./loadout";
-import type { BisMode } from "./presets";
+import type { BisMode, SetSource, UserSet } from "./presets";
 import {
-	buildPresetLoadout,
-	findPreset,
-	markPresetRanked,
+	applyEquip,
+	buildSetLoadout,
+	CALC_ID,
+	copyName,
+	DEFAULT_PRESET_ID,
+	markSetRanked,
+	newSetId,
+	nextSetName,
+	presetSetId,
+	presetSource,
+	presetsFor,
+	userSetId,
+	userSource,
 	withRanked,
 } from "./presets";
 import type { Filters, ScorePart } from "./scoring";
@@ -67,18 +78,31 @@ interface AppState {
 	weightOverrides: Record<string, number>;
 	setWeight: (key: string, value: number) => void;
 	resetWeights: () => void;
-	/** calculated recommendation (ranked lists carry the BiS preset marks) */
+	/** calculated recommendation (ranked lists carry the marks of the shown set) */
 	rec: Recommendation;
-	/** curated preset for this class/spec (any level) */
-	preset: BisPreset | null;
-	/** preset applies at the current level */
-	presetActive: boolean;
-	bisMode: BisMode;
-	setBisMode: (m: BisMode) => void;
-	/** set shown in the Armory: preset (with fallbacks) or calculated */
+	/** built-in presets of this class/spec (any level) */
+	builtins: Array<{ preset: BisPreset; available: boolean }>;
+	/** user sets of this class */
+	userSets: Array<UserSet>;
+	/** set shown (resolved; falls back to calc when the selection is unavailable) */
+	active: ActiveSet;
+	selectSet: (id: string) => void;
+	/** creates a user set (empty or copy of the shown loadout) and selects it */
+	createSet: (from: "empty" | "current", name?: string) => void;
+	/** copies any set (built-in, user or calc) into a new user set and selects it */
+	duplicateSet: (id: string) => void;
+	renameSet: (id: string, name: string) => void;
+	deleteSet: (id: string) => void;
+	/** edits the active user set; returns notices about side effects */
+	equipInSet: (pos: PositionId, item: Item | null) => Array<string>;
+	setEnchant: (pos: PositionId, text: string) => void;
+	setSetNotes: (text: string) => void;
+	/** marks shown on set items (badge text/title) */
+	mark: { short: string; long: string; title: string } | null;
+	/** set shown in the Armory: set items (+ fallbacks/empties) or calculated */
 	loadout: Array<LoadoutEntry>;
-	/** true when `loadout` is the preset set */
-	showingPreset: boolean;
+	/** true when `loadout` is a named set (built-in or user) */
+	showingSet: boolean;
 	explain: (item: Item) => {
 		slot: DisplaySlot;
 		total: number;
@@ -91,6 +115,11 @@ interface AppState {
 	selected: Item | null;
 	openItem: (item: Item | null) => void;
 }
+
+export type ActiveSet =
+	| { kind: "calc"; id: string; label: string }
+	| { kind: "builtin"; id: string; label: string; preset: BisPreset }
+	| { kind: "user"; id: string; label: string; set: UserSet };
 
 const Ctx = createContext<AppState | null>(null);
 
@@ -217,24 +246,67 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
 		[itemsBySlot, dFilters, ctx],
 	);
 
-	const [bisModeState, setBisModeState] = useLocalStorage<{ mode: BisMode }>(
-		"wrb:bismode:v1",
-		{ mode: "preset" },
+	// legacy toggle: read only, decides the default selection (migration)
+	const [bisModeState] = useLocalStorage<{ mode: BisMode }>("wrb:bismode:v1", {
+		mode: "preset",
+	});
+	const [userSets, setUserSets] = useLocalStorage<Array<UserSet>>(
+		`wrb:sets:v1:${cls.id}`,
+		[],
 	);
-	const bisMode = bisModeState.mode;
-	const setBisMode = useCallback(
-		(mode: BisMode) => setBisModeState({ mode }),
-		[setBisModeState],
+	const [activeSel, setActiveSel] = useLocalStorage<{ id: string | null }>(
+		`wrb:activeset:v1:${cls.id}`,
+		{ id: null },
 	);
-	const preset = useMemo(() => findPreset(cls.id, spec.id), [cls.id, spec.id]);
-	const presetActive = !!preset && dFilters.level >= preset.minLevel;
+
+	const builtins = useMemo(
+		() =>
+			presetsFor(cls.id, spec.id).map((preset) => ({
+				preset,
+				available: dFilters.level >= preset.minLevel,
+			})),
+		[cls.id, spec.id, dFilters.level],
+	);
+
+	const active = useMemo<ActiveSet>(() => {
+		const calc: ActiveSet = { kind: "calc", id: CALC_ID, label: "Calculado" };
+		const want =
+			activeSel.id ??
+			(bisModeState.mode === "calc" ? CALC_ID : `preset:${DEFAULT_PRESET_ID}`);
+		if (want === CALC_ID) return calc;
+		const avail = builtins.filter((b) => b.available);
+		if (want.startsWith("preset:")) {
+			const b =
+				avail.find((x) => presetSetId(x.preset) === want) ??
+				// legacy "preset" mode: any built-in of the class/spec
+				(activeSel.id == null ? avail[0] : undefined);
+			return b
+				? {
+						kind: "builtin",
+						id: presetSetId(b.preset),
+						label: b.preset.label,
+						preset: b.preset,
+					}
+				: calc;
+		}
+		const u = userSets.find((x) => userSetId(x) === want);
+		return u ? { kind: "user", id: want, label: u.name, set: u } : calc;
+	}, [activeSel.id, bisModeState.mode, builtins, userSets]);
+
+	// the calc view still marks the default built-in (as the old toggle did)
+	const markSrc = useMemo<SetSource | null>(() => {
+		if (active.kind === "builtin") return presetSource(active.preset);
+		if (active.kind === "user") return userSource(active.set);
+		const b = builtins.find((x) => x.available);
+		return b ? presetSource(b.preset) : null;
+	}, [active, builtins]);
 
 	const view = useMemo(() => {
-		if (!preset || !presetActive)
-			return { rec: rawRec, calc: rawRec.loadout, presetLoadout: null };
-		const ranked = markPresetRanked(
+		if (!markSrc)
+			return { rec: rawRec, calc: rawRec.loadout, setLoadout: null };
+		const ranked = markSetRanked(
 			rawRec.ranked,
-			preset,
+			markSrc,
 			itemsById,
 			dFilters,
 			rawRec.ctx,
@@ -244,13 +316,184 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
 		return {
 			rec: { ...rawRec, ranked, loadout: calc },
 			calc,
-			presetLoadout: buildPresetLoadout(calc, preset),
+			setLoadout:
+				active.kind === "calc" ? null : buildSetLoadout(calc, markSrc),
 		};
-	}, [rawRec, preset, presetActive, itemsById, dFilters]);
+	}, [rawRec, markSrc, active.kind, itemsById, dFilters]);
 	const rec = view.rec;
-	const presetLoadout = bisMode === "preset" ? view.presetLoadout : null;
-	const showingPreset = !!presetLoadout;
-	const loadout = presetLoadout ?? view.calc;
+	const showingSet = !!view.setLoadout;
+	const loadout = view.setLoadout ?? view.calc;
+
+	const mark = useMemo(() => {
+		if (!markSrc) return null;
+		if (markSrc.kind === "user")
+			return {
+				short: "Set",
+				long: `Set: ${markSrc.label}`,
+				title: `Item do seu set "${markSrc.label}"`,
+			};
+		const p = builtins.find(
+			(b) => presetSetId(b.preset) === markSrc.id,
+		)?.preset;
+		const src = p
+			? `${p.source.name}${p.source.phase ? ` · ${p.source.phase}` : ""}`
+			: "";
+		const isBis = markSrc.label.startsWith("BiS");
+		return {
+			short: isBis ? "BiS" : "Set",
+			long: isBis ? "BiS (WoWSims)" : markSrc.label,
+			title: `Item do set ${markSrc.label} (${src})`,
+		};
+	}, [markSrc, builtins]);
+
+	/* ----- set CRUD ----- */
+
+	const selectSet = useCallback(
+		(id: string) => setActiveSel({ id }),
+		[setActiveSel],
+	);
+
+	const addSet = useCallback(
+		(s: Omit<UserSet, "id" | "createdAt" | "updatedAt" | "classId">) => {
+			const now = Date.now();
+			const set: UserSet = {
+				...s,
+				id: newSetId(),
+				classId: cls.id,
+				createdAt: now,
+				updatedAt: now,
+			};
+			setUserSets((xs) => [...xs, set]);
+			setActiveSel({ id: userSetId(set) });
+		},
+		[cls.id, setUserSets, setActiveSel],
+	);
+
+	const createSet = useCallback(
+		(from: "empty" | "current", name?: string) => {
+			const slots: UserSet["slots"] = {};
+			const enchants: NonNullable<UserSet["enchants"]> = {};
+			if (from === "current")
+				for (const e of loadout) {
+					const pos = e.id as PositionId;
+					slots[pos] = e.pick?.item.id ?? null;
+					if (e.pick && e.preset?.enchant) enchants[pos] = e.preset.enchant;
+				}
+			addSet({
+				name: name?.trim() || nextSetName(userSets),
+				specIds: [spec.id],
+				slots,
+				enchants,
+				basedOn: from === "current" ? active.id : undefined,
+			});
+		},
+		[addSet, loadout, userSets, spec.id, active.id],
+	);
+
+	const duplicateSet = useCallback(
+		(id: string) => {
+			if (id === CALC_ID) {
+				const slots: UserSet["slots"] = {};
+				for (const e of view.calc)
+					slots[e.id as PositionId] = e.pick?.item.id ?? null;
+				addSet({
+					name: copyName(userSets, "Calculado"),
+					specIds: [spec.id],
+					slots,
+					basedOn: id,
+				});
+				return;
+			}
+			const b = builtins.find((x) => presetSetId(x.preset) === id)?.preset;
+			if (b) {
+				const p = b.source;
+				addSet({
+					name: copyName(userSets, b.label),
+					specIds: [spec.id],
+					slots: { ...b.slots },
+					enchants: { ...b.enchants },
+					notes: [
+						`Cópia de ${b.label} (${p.name}${p.phase ? ` · ${p.phase}` : ""}).`,
+						b.summary,
+					]
+						.filter(Boolean)
+						.join(" "),
+					basedOn: id,
+				});
+				return;
+			}
+			const u = userSets.find((x) => userSetId(x) === id);
+			if (u)
+				addSet({
+					name: copyName(userSets, u.name),
+					specIds: u.specIds,
+					slots: { ...u.slots },
+					enchants: { ...u.enchants },
+					notes: u.notes,
+					basedOn: id,
+				});
+		},
+		[addSet, builtins, userSets, view.calc, spec.id],
+	);
+
+	const patchSet = useCallback(
+		(id: string, fn: (s: UserSet) => UserSet) =>
+			setUserSets((xs) =>
+				xs.map((s) =>
+					userSetId(s) === id ? { ...fn(s), updatedAt: Date.now() } : s,
+				),
+			),
+		[setUserSets],
+	);
+
+	const renameSet = useCallback(
+		(id: string, name: string) => {
+			const n = name.trim();
+			if (n) patchSet(id, (s) => ({ ...s, name: n }));
+		},
+		[patchSet],
+	);
+
+	const deleteSet = useCallback(
+		(id: string) => {
+			setUserSets((xs) => xs.filter((s) => userSetId(s) !== id));
+			if (activeSel.id === id) setActiveSel({ id: CALC_ID });
+		},
+		[setUserSets, activeSel.id, setActiveSel],
+	);
+
+	const activeUserSet = active.kind === "user" ? active.set : null;
+
+	const equipInSet = useCallback(
+		(pos: PositionId, item: Item | null) => {
+			if (!activeUserSet) return [];
+			const r = applyEquip(activeUserSet.slots, pos, item, itemsById);
+			patchSet(userSetId(activeUserSet), (s) => ({ ...s, slots: r.slots }));
+			return r.notices;
+		},
+		[activeUserSet, itemsById, patchSet],
+	);
+
+	const setEnchant = useCallback(
+		(pos: PositionId, text: string) => {
+			if (!activeUserSet) return;
+			patchSet(userSetId(activeUserSet), (s) => {
+				const enchants = { ...s.enchants };
+				if (text) enchants[pos] = text;
+				else delete enchants[pos];
+				return { ...s, enchants };
+			});
+		},
+		[activeUserSet, patchSet],
+	);
+
+	const setSetNotes = useCallback(
+		(text: string) => {
+			if (activeUserSet)
+				patchSet(userSetId(activeUserSet), (s) => ({ ...s, notes: text }));
+		},
+		[activeUserSet, patchSet],
+	);
 
 	const explain = useCallback(
 		(item: Item) => {
@@ -278,12 +521,20 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
 		setWeight,
 		resetWeights,
 		rec,
-		preset,
-		presetActive,
-		bisMode,
-		setBisMode,
+		builtins,
+		userSets,
+		active,
+		selectSet,
+		createSet,
+		duplicateSet,
+		renameSet,
+		deleteSet,
+		equipInSet,
+		setEnchant,
+		setSetNotes,
+		mark,
 		loadout,
-		showingPreset,
+		showingSet,
 		explain,
 		obtained,
 		hunts,

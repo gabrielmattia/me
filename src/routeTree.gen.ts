@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as WowRogueBisRouteImport } from './routes/wow-rogue-bis'
+import { Route as WowItensRouteImport } from './routes/wow-itens'
 import { Route as PuntaCanaRouteImport } from './routes/punta-cana'
 import { Route as PdfEditorRouteImport } from './routes/pdf-editor'
 import { Route as MegaSenaRouteImport } from './routes/mega-sena'
@@ -21,7 +22,12 @@ const WowRogueBisRoute = WowRogueBisRouteImport.update({
   id: '/wow-rogue-bis',
   path: '/wow-rogue-bis',
   getParentRoute: () => rootRouteImport,
-} as any).lazy(() => import('./routes/wow-rogue-bis.lazy').then((d) => d.Route))
+} as any)
+const WowItensRoute = WowItensRouteImport.update({
+  id: '/wow-itens',
+  path: '/wow-itens',
+  getParentRoute: () => rootRouteImport,
+} as any).lazy(() => import('./routes/wow-itens.lazy').then((d) => d.Route))
 const PuntaCanaRoute = PuntaCanaRouteImport.update({
   id: '/punta-cana',
   path: '/punta-cana',
@@ -59,6 +65,7 @@ export interface FileRoutesByFullPath {
   '/mega-sena': typeof MegaSenaRoute
   '/pdf-editor': typeof PdfEditorRoute
   '/punta-cana': typeof PuntaCanaRoute
+  '/wow-itens': typeof WowItensRoute
   '/wow-rogue-bis': typeof WowRogueBisRoute
   '/poe-pobbin-trade/privacy': typeof PoePobbinTradePrivacyRoute
 }
@@ -68,6 +75,7 @@ export interface FileRoutesByTo {
   '/mega-sena': typeof MegaSenaRoute
   '/pdf-editor': typeof PdfEditorRoute
   '/punta-cana': typeof PuntaCanaRoute
+  '/wow-itens': typeof WowItensRoute
   '/wow-rogue-bis': typeof WowRogueBisRoute
   '/poe-pobbin-trade/privacy': typeof PoePobbinTradePrivacyRoute
 }
@@ -78,6 +86,7 @@ export interface FileRoutesById {
   '/mega-sena': typeof MegaSenaRoute
   '/pdf-editor': typeof PdfEditorRoute
   '/punta-cana': typeof PuntaCanaRoute
+  '/wow-itens': typeof WowItensRoute
   '/wow-rogue-bis': typeof WowRogueBisRoute
   '/poe-pobbin-trade/privacy': typeof PoePobbinTradePrivacyRoute
 }
@@ -89,6 +98,7 @@ export interface FileRouteTypes {
     | '/mega-sena'
     | '/pdf-editor'
     | '/punta-cana'
+    | '/wow-itens'
     | '/wow-rogue-bis'
     | '/poe-pobbin-trade/privacy'
   fileRoutesByTo: FileRoutesByTo
@@ -98,6 +108,7 @@ export interface FileRouteTypes {
     | '/mega-sena'
     | '/pdf-editor'
     | '/punta-cana'
+    | '/wow-itens'
     | '/wow-rogue-bis'
     | '/poe-pobbin-trade/privacy'
   id:
@@ -107,6 +118,7 @@ export interface FileRouteTypes {
     | '/mega-sena'
     | '/pdf-editor'
     | '/punta-cana'
+    | '/wow-itens'
     | '/wow-rogue-bis'
     | '/poe-pobbin-trade/privacy'
   fileRoutesById: FileRoutesById
@@ -117,6 +129,7 @@ export interface RootRouteChildren {
   MegaSenaRoute: typeof MegaSenaRoute
   PdfEditorRoute: typeof PdfEditorRoute
   PuntaCanaRoute: typeof PuntaCanaRoute
+  WowItensRoute: typeof WowItensRoute
   WowRogueBisRoute: typeof WowRogueBisRoute
   PoePobbinTradePrivacyRoute: typeof PoePobbinTradePrivacyRoute
 }
@@ -128,6 +141,13 @@ declare module '@tanstack/react-router' {
       path: '/wow-rogue-bis'
       fullPath: '/wow-rogue-bis'
       preLoaderRoute: typeof WowRogueBisRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/wow-itens': {
+      id: '/wow-itens'
+      path: '/wow-itens'
+      fullPath: '/wow-itens'
+      preLoaderRoute: typeof WowItensRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/punta-cana': {
@@ -181,6 +201,7 @@ const rootRouteChildren: RootRouteChildren = {
   MegaSenaRoute: MegaSenaRoute,
   PdfEditorRoute: PdfEditorRoute,
   PuntaCanaRoute: PuntaCanaRoute,
+  WowItensRoute: WowItensRoute,
   WowRogueBisRoute: WowRogueBisRoute,
   PoePobbinTradePrivacyRoute: PoePobbinTradePrivacyRoute,
 }

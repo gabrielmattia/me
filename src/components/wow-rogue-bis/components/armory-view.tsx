@@ -1,14 +1,16 @@
 import {
-	Calculator,
 	CheckCircle2,
 	ChevronRight,
 	Crosshair,
-	ExternalLink,
+	Eraser,
+	Lightbulb,
 	Lock,
-	Sparkles,
 	TriangleAlert,
+	Wand2,
 } from "lucide-react";
-import { useState } from "react";
+import { useId, useState } from "react";
+import { Button } from "@/components/wow-rogue-bis/components/ui/button";
+import { Input } from "@/components/wow-rogue-bis/components/ui/input";
 import {
 	Sheet,
 	SheetContent,
@@ -16,10 +18,6 @@ import {
 	SheetHeader,
 	SheetTitle,
 } from "@/components/wow-rogue-bis/components/ui/sheet";
-import {
-	ToggleGroup,
-	ToggleGroupItem,
-} from "@/components/wow-rogue-bis/components/ui/toggle-group";
 import {
 	ARMOR_LABEL,
 	dualWieldLevel,
@@ -37,18 +35,22 @@ import {
 import type {
 	ClassDef,
 	ItemSource,
+	PositionId,
 	Role,
 	SpecDef,
 } from "@/components/wow-rogue-bis/data/types";
 import { useApp } from "@/components/wow-rogue-bis/lib/app-state";
 import type { LoadoutEntry } from "@/components/wow-rogue-bis/lib/loadout";
 import { sumLoadout } from "@/components/wow-rogue-bis/lib/loadout";
+import { unusableReason } from "@/components/wow-rogue-bis/lib/presets";
+import type { RankedItem } from "@/components/wow-rogue-bis/lib/scoring";
 import { cn } from "@/components/wow-rogue-bis/lib/utils";
 import { ConfidenceWeightsBadge } from "./class-picker";
 import type { WeaponKind } from "./hero-silhouette";
 import { HeroSilhouette } from "./hero-silhouette";
 import { BisBadge, ItemIcon } from "./item-bits";
 import { ItemTooltip } from "./item-tooltip";
+import { SetBar } from "./set-bar";
 import { SlotCard } from "./slot-card";
 
 type EntryVariant = "left" | "right" | "center";
@@ -81,22 +83,23 @@ function SlotEntry({
 	weapon?: boolean;
 	onOpen: () => void;
 }) {
-	const { obtained, hunts } = useApp();
+	const { obtained, hunts, mark } = useApp();
 	const pick = entry.pick;
+	const pr = entry.preset;
+	const suggestion = pr?.kind === "empty" ? pr.suggestion : null;
 	const item = pick?.item ?? null;
 	const isObt = item ? obtained.includes(item.id) : false;
 	const isHunt = item ? hunts.includes(item.id) : false;
 	const src = shortSource(pick?.sources[0]);
 	const qColor = item ? (QUALITY_COLOR[item.quality] ?? "#fff") : undefined;
 	const blocked = !!entry.blockedBy2H;
-	const pr = entry.preset;
 	const isBis = pr?.kind === "bis" || (!pr && !!pick?.bis);
 
 	return (
 		<ItemTooltip
-			item={item}
-			score={pick?.score}
-			sources={pick?.sources}
+			item={item ?? suggestion?.item ?? null}
+			score={pick?.score ?? suggestion?.score}
+			sources={pick?.sources ?? suggestion?.sources}
 			side={
 				weapon || variant === "center"
 					? "top"
@@ -114,7 +117,7 @@ function SlotEntry({
 						? `${entry.label}: ${item.name}`
 						: blocked
 							? `${entry.label}: bloqueado pela arma de duas mãos`
-							: `${entry.label}: vazio`
+							: `${entry.label}: vazio${suggestion ? `, sugestão ${suggestion.item.name}` : ""}`
 				}
 				className={cn(
 					"group flex w-full min-w-0 items-center gap-3 rounded-md p-1.5 text-left transition-colors hover:bg-white/[0.05] focus-visible:bg-white/[0.05] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-gold/50",
@@ -132,6 +135,14 @@ function SlotEntry({
 					) : blocked ? (
 						<span className="flex size-11 items-center justify-center rounded-[5px] border border-gold-dim/30 bg-black/60 text-gold-dim/70">
 							<Lock className="size-4" />
+						</span>
+					) : suggestion ? (
+						<span className="relative block size-11 overflow-hidden rounded-[5px] border border-dashed border-gold-dim/50">
+							<ItemIcon
+								item={suggestion.item}
+								size={44}
+								className="opacity-35 grayscale"
+							/>
 						</span>
 					) : (
 						<span className="block size-11 rounded-[5px] border border-dashed border-gold-dim/40 bg-black/40" />
@@ -151,6 +162,7 @@ function SlotEntry({
 					{isBis && (
 						<BisBadge
 							short
+							mark={mark}
 							className="absolute -top-1.5 -left-1.5 bg-black/90"
 						/>
 					)}
@@ -179,6 +191,24 @@ function SlotEntry({
 									title={pr.note ?? pr.reason}
 								>
 									calculado · {pr.reason}
+								</span>
+							)}
+							{pr?.enchant && (
+								<span
+									className="flex items-center gap-1 truncate text-[10px] text-emerald-300/90 lg:inline-flex"
+									title={`Encantamento: ${pr.enchant} (informativo, não pontuado)`}
+								>
+									<Wand2 className="size-3 shrink-0" aria-hidden />
+									<span className="truncate">{pr.enchant}</span>
+								</span>
+							)}
+							{pick.unusable && (
+								<span
+									className="flex items-center gap-1 truncate text-[10px] text-amber-300 lg:inline-flex"
+									title={pick.unusable}
+								>
+									<TriangleAlert className="size-3 shrink-0" aria-hidden />
+									<span className="truncate">{pick.unusable}</span>
 								</span>
 							)}
 							{pr?.warning && pr.kind === "bis" && (
@@ -213,8 +243,15 @@ function SlotEntry({
 							<span className="block text-[11px] text-muted-foreground/70">
 								{blocked
 									? "Bloqueado: arma de duas mãos"
-									: "Nenhum item com esses filtros"}
+									: pr?.kind === "empty"
+										? `Vazio no set${pr.reason && pr.reason !== "vazio no set" ? ` (${pr.reason})` : ""}`
+										: "Nenhum item com esses filtros"}
 							</span>
+							{suggestion && (
+								<span className="block truncate text-[10px] text-sky-300/90">
+									sugestão: {suggestion.item.name} · {suggestion.score}
+								</span>
+							)}
 						</>
 					)}
 				</span>
@@ -242,75 +279,110 @@ function weaponKindFor(
 	return spec.role === "tank" ? "swordShield" : "greatsword";
 }
 
-function PresetBar() {
-	const { preset, presetActive, bisMode, setBisMode, showingPreset } = useApp();
-	if (!preset) return null;
-	if (!presetActive)
-		return (
-			<p className="rounded-md border border-white/[0.06] bg-black/25 px-3 py-2 text-[11px] text-muted-foreground">
-				Set BiS do {preset.source.name} ({preset.source.phase}) disponível a
-				partir do nível {preset.minLevel}. Abaixo disso o set é calculado pelos
-				seus pesos.
-			</p>
-		);
+/** Slot sheet body while a user set is shown: equip, clear, enchant. */
+function UserSlotEditor({ entry }: { entry: LoadoutEntry }) {
+	const { active, equipInSet, setEnchant, cls, filters } = useApp();
+	const [notices, setNotices] = useState<Array<string>>([]);
+	const enchantId = useId();
+	if (active.kind !== "user") return null;
+	const pos = entry.id as PositionId;
+	const pick = entry.pick;
+	const suggestion =
+		entry.preset?.kind === "empty" ? entry.preset.suggestion : null;
+	const enchant = active.set.enchants?.[pos] ?? "";
+
+	const equip = (r: RankedItem) => {
+		const warn = unusableReason(r.item, entry.slot, cls, filters.level);
+		const n = equipInSet(pos, r.item);
+		setNotices([
+			`${r.item.name} agora está em ${entry.label}.`,
+			...(warn ? [`Atenção: ${warn}.`] : []),
+			...n,
+		]);
+	};
+
 	return (
-		<div className="armory-card flex flex-col gap-2 rounded-xl px-3 py-2.5 sm:flex-row sm:items-center sm:justify-between">
-			<div className="min-w-0 text-[12px] leading-snug">
-				<p className="font-semibold text-foreground">
-					{showingPreset ? (
-						<>
-							<Sparkles
-								className="mr-1 inline size-3.5 text-gold"
-								aria-hidden
-							/>
-							Mostrando o {preset.label}
-						</>
-					) : (
-						<>
-							<Calculator
-								className="mr-1 inline size-3.5 text-sky-300"
-								aria-hidden
-							/>
-							Mostrando o set calculado pelos seus pesos
-						</>
-					)}
-				</p>
-				<p className="text-muted-foreground">
-					Fonte:{" "}
-					<a
-						href={preset.source.url}
-						target="_blank"
-						rel="noreferrer"
-						className="inline-flex items-center gap-0.5 text-gold underline-offset-2 hover:underline"
+		<div className="space-y-3">
+			<div className="space-y-2 rounded-md border border-white/[0.06] bg-black/25 p-2.5">
+				<div className="flex flex-wrap items-center gap-1.5">
+					<Button
+						size="sm"
+						variant="outline"
+						disabled={!pick}
+						onClick={() => {
+							equipInSet(pos, null);
+							setNotices([`${entry.label} limpo no set.`]);
+						}}
 					>
-						{preset.source.name}
-						<ExternalLink className="size-3" aria-hidden />
-					</a>{" "}
-					· {preset.source.phase} · {preset.source.note}
-				</p>
+						<Eraser /> Limpar slot
+					</Button>
+					{!pick && suggestion && (
+						<Button
+							size="sm"
+							variant="secondary"
+							onClick={() => equip(suggestion)}
+						>
+							<Lightbulb /> Usar sugestão
+						</Button>
+					)}
+				</div>
+				<div className="space-y-1">
+					<label
+						htmlFor={enchantId}
+						className="text-[11px] text-muted-foreground"
+					>
+						Encantamento (texto livre, não entra no score)
+					</label>
+					<Input
+						id={enchantId}
+						defaultValue={enchant}
+						maxLength={60}
+						placeholder="ex.: Crusader, +8 Agility"
+						className="h-8"
+						onBlur={(e) => {
+							const v = e.target.value.trim();
+							if (v !== enchant) setEnchant(pos, v);
+						}}
+						onKeyDown={(e) => {
+							if (e.key === "Enter") e.currentTarget.blur();
+						}}
+					/>
+				</div>
+				{notices.length > 0 && (
+					<ul
+						aria-live="polite"
+						className="space-y-0.5 text-[11px] text-emerald-300"
+					>
+						{notices.map((n) => (
+							<li
+								key={n}
+								className={
+									n.startsWith("Atenção") ? "text-amber-300" : undefined
+								}
+							>
+								{n}
+							</li>
+						))}
+					</ul>
+				)}
 			</div>
-			<ToggleGroup
-				type="single"
-				variant="outline"
-				size="sm"
-				value={bisMode}
-				onValueChange={(v) => v && setBisMode(v as "preset" | "calc")}
-				aria-label="Origem do set"
-				className="shrink-0 self-start sm:self-center"
-			>
-				<ToggleGroupItem value="preset" aria-label="BiS WoWSims">
-					<Sparkles /> BiS WoWSims
-				</ToggleGroupItem>
-				<ToggleGroupItem value="calc" aria-label="Calculado">
-					<Calculator /> Calculado
-				</ToggleGroupItem>
-			</ToggleGroup>
+			<SlotCard
+				bare
+				slot={entry.slot}
+				label={entry.label}
+				ranked={entry.ranked}
+				topN={10}
+				highlightId={pick?.item.id ?? suggestion?.item.id}
+				tooltipSide="left"
+				onEquip={equip}
+				equippedId={pick?.item.id ?? null}
+			/>
 		</div>
 	);
 }
 
 export function ArmoryView({ loadout }: { loadout: Array<LoadoutEntry> }) {
-	const { cls, spec } = useApp();
+	const { cls, spec, active } = useApp();
 	const [openId, setOpenId] = useState<string | null>(null);
 	const open = loadout.find((e) => e.id === openId) ?? null;
 	const left = loadout.filter((e) => e.side === "left");
@@ -320,7 +392,7 @@ export function ArmoryView({ loadout }: { loadout: Array<LoadoutEntry> }) {
 
 	return (
 		<div className="space-y-4">
-			<PresetBar />
+			<SetBar />
 			<section className="armory-stage relative overflow-hidden rounded-xl p-3 sm:p-4 lg:p-6">
 				<div className="grid gap-x-4 gap-y-1 lg:grid-cols-[minmax(0,1fr)_minmax(200px,260px)_minmax(0,1fr)]">
 					<div className="order-2 flex min-w-0 flex-col gap-1 lg:order-1 lg:justify-around">
@@ -383,30 +455,48 @@ export function ArmoryView({ loadout }: { loadout: Array<LoadoutEntry> }) {
 								<SheetDescription>
 									{open.preset?.kind === "bis" && (
 										<span className="mb-1 block text-gold">
-											Slot do set BiS WoWSims.
+											Slot do set {active.label}.
+											{open.preset.enchant
+												? ` Encantamento: ${open.preset.enchant}.`
+												: ""}
 											{open.preset.note ? ` ${open.preset.note}` : ""}
+										</span>
+									)}
+									{open.preset?.kind === "empty" && (
+										<span className="mb-1 block text-sky-300">
+											Slot vazio no set {active.label}
+											{open.preset.suggestion
+												? `: sugestão do calculado é ${open.preset.suggestion.item.name}.`
+												: "."}
 										</span>
 									)}
 									{open.preset?.kind === "fallback" && (
 										<span className="mb-1 block text-sky-300">
 											Preset sem item utilizável ({open.preset.reason}): usando
 											o melhor calculado.
+											{open.preset.enchant
+												? ` Encantamento do preset: ${open.preset.enchant}.`
+												: ""}
 										</span>
 									)}
 									{open.blockedBy2H
-										? "A main hand recomendada é de duas mãos (vale mais que main hand + off hand). Opções caso use uma arma de uma mão:"
+										? "A main hand do set é de duas mãos. Opções caso use uma arma de uma mão:"
 										: "Alternativas ranqueadas pelos seus pesos. Clique para ver detalhes e origem."}
 								</SheetDescription>
 							</SheetHeader>
-							<SlotCard
-								bare
-								slot={open.slot}
-								label={open.label}
-								ranked={open.ranked}
-								topN={10}
-								highlightId={open.pick?.item.id}
-								tooltipSide="left"
-							/>
+							{active.kind === "user" ? (
+								<UserSlotEditor key={open.id} entry={open} />
+							) : (
+								<SlotCard
+									bare
+									slot={open.slot}
+									label={open.label}
+									ranked={open.ranked}
+									topN={10}
+									highlightId={open.pick?.item.id}
+									tooltipSide="left"
+								/>
+							)}
 						</>
 					)}
 				</SheetContent>

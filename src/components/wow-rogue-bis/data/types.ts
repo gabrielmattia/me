@@ -385,6 +385,10 @@ export interface BisPreset {
 	notes?: Partial<Record<PositionId, string>>;
 	/** positions flagged with a warning icon in the source */
 	warnings?: Array<PositionId>;
+	/** enchant per position as written in the source (informative, not scored) */
+	enchants?: Partial<Record<PositionId, string>>;
+	/** set-level note (e.g. reference simulation) */
+	summary?: string;
 }
 
 export interface BisPresetsFile {

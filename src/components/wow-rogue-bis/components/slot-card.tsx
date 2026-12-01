@@ -1,4 +1,4 @@
-import { ChevronDown } from "lucide-react";
+import { Check, ChevronDown, Plus, TriangleAlert } from "lucide-react";
 import { useState } from "react";
 import type { DisplaySlot } from "@/components/wow-rogue-bis/data/meta";
 import { useApp } from "@/components/wow-rogue-bis/lib/app-state";
@@ -22,6 +22,8 @@ export function SlotCard({
 	bare,
 	highlightId,
 	tooltipSide = "right",
+	onEquip,
+	equippedId,
 }: {
 	slot: DisplaySlot;
 	label: string;
@@ -33,8 +35,12 @@ export function SlotCard({
 	highlightId?: number;
 	/** side where the hover tooltip opens */
 	tooltipSide?: "left" | "right";
+	/** user set active: "Usar neste set" action per row */
+	onEquip?: (r: RankedItem) => void;
+	/** item currently in the set position (shown as equipped) */
+	equippedId?: number | null;
 }) {
-	const { openItem, obtained, hunts } = useApp();
+	const { openItem, obtained, hunts, mark } = useApp();
 	const [expanded, setExpanded] = useState(false);
 	const top = ranked.slice(0, expanded ? 25 : topN);
 	// BiS preset items stay visible even when ranked below the cut
@@ -66,7 +72,14 @@ export function SlotCard({
 					const hl =
 						highlightId != null ? r.item.id === highlightId : idx === 0;
 					return (
-						<li key={r.item.id}>
+						<li
+							key={r.item.id}
+							className={cn(
+								"flex items-center gap-1",
+								idx === top.length &&
+									"mt-2 border-t border-dashed border-white/10 pt-2",
+							)}
+						>
 							<ItemTooltip
 								item={r.item}
 								score={r.score}
@@ -77,9 +90,7 @@ export function SlotCard({
 									type="button"
 									onClick={() => openItem(r.item)}
 									className={cn(
-										"flex w-full items-center gap-2.5 rounded-md p-1.5 text-left transition-colors hover:bg-white/5 focus-visible:bg-white/5",
-										idx === top.length &&
-											"mt-2 border-t border-dashed border-white/10 pt-2",
+										"flex w-full min-w-0 items-center gap-2.5 rounded-md p-1.5 text-left transition-colors hover:bg-white/5 focus-visible:bg-white/5",
 										hl && "bg-white/[0.04] ring-1 ring-gold/30",
 										isObt && "ring-1 ring-emerald-500/40",
 									)}
@@ -98,7 +109,7 @@ export function SlotCard({
 												obtained={isObt}
 												hunt={hunts.includes(r.item.id)}
 											/>
-											{r.bis && <BisBadge />}
+											{r.bis && <BisBadge mark={mark} />}
 										</div>
 										<div className="mt-0.5 flex items-center gap-1.5 text-[11px] text-muted-foreground">
 											{src && <SourceBadge source={src} compact />}
@@ -112,6 +123,15 @@ export function SlotCard({
 												{r.lowerArmor ? " · arm. inferior" : ""}
 												{r.outOfFilter ? " · fora dos filtros" : ""}
 											</span>
+											{r.unusable && (
+												<span
+													className="flex shrink-0 items-center gap-0.5 text-[10px] text-amber-300"
+													title={r.unusable}
+												>
+													<TriangleAlert className="size-3" aria-hidden />
+													{r.unusable}
+												</span>
+											)}
 
 											<div className="flex-1">
 												<ScoreBar score={r.score} />
@@ -120,6 +140,25 @@ export function SlotCard({
 									</div>
 								</button>
 							</ItemTooltip>
+							{onEquip &&
+								(equippedId === r.item.id ? (
+									<span
+										className="flex h-7 shrink-0 items-center gap-1 rounded-md px-2 text-[11px] text-emerald-300"
+										title="Item atual deste slot no set"
+									>
+										<Check className="size-3.5" aria-hidden /> No set
+									</span>
+								) : (
+									<button
+										type="button"
+										onClick={() => onEquip(r)}
+										aria-label={`Usar ${r.item.name} neste set`}
+										title="Usar neste set"
+										className="flex h-7 shrink-0 items-center gap-1 rounded-md border border-gold-dim/40 px-2 text-[11px] text-gold transition-colors hover:bg-gold/10 focus-visible:ring-1 focus-visible:ring-gold/50 focus-visible:outline-none"
+									>
+										<Plus className="size-3.5" aria-hidden /> Usar
+									</button>
+								))}
 						</li>
 					);
 				})}

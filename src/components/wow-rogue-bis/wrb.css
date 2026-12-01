@@ -1,6 +1,6 @@
 /*
  * Shadow Ledger (wow-rogue-bis) — tema escopado.
- * Carregado só pela rota /wow-rogue-bis (link no head da rota).
+ * Carregado só pela rota /wow-itens (link no head da rota).
  * Escopo: `html:has(.wrb-theme)` cobre o body (portals do radix renderizam
  * no body, fora do wrapper) e funciona já no SSR, sem flash.
  * `html:has(.wrb-theme) .dark` (especificidade 0,2,1) vence o `.dark` global

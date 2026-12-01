@@ -71,7 +71,8 @@ function App() {
 		openItem,
 		rec,
 		loadout,
-		showingPreset,
+		showingSet,
+		active,
 		cls,
 		spec,
 		loading,
@@ -120,7 +121,7 @@ function App() {
 							{ilvl.avg != null ? ilvl.avg.toFixed(1) : "—"}
 						</span>
 						<span className="pb-1 text-[11px] text-muted-foreground sm:pt-1 sm:pb-0">
-							iLvl médio do set{showingPreset ? " BiS WoWSims" : ""} ·{" "}
+							iLvl médio do set{showingSet ? ` ${active.label}` : ""} ·{" "}
 							{ilvl.filled}/{ilvl.total} slots
 						</span>
 					</div>
@@ -185,8 +186,10 @@ function App() {
 					<div className="flex items-center justify-between gap-2">
 						<p className="text-[11px] text-muted-foreground">
 							{view === "armory"
-								? showingPreset
-									? "Set BiS do WoWSims Forever. Clique num slot para ver alternativas calculadas."
+								? showingSet
+									? active.kind === "user"
+										? `Set ${active.label}. Clique num slot para trocar, limpar ou anotar o encantamento.`
+										: `Set ${active.label}. Clique num slot para ver alternativas calculadas.`
 									: "Melhor item por slot com os filtros atuais. Clique num slot para ver alternativas."
 								: "Top itens por slot."}
 						</p>

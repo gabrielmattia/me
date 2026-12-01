@@ -22,9 +22,14 @@ export interface LoadoutEntry {
 	pick: RankedItem | null;
 	/** off hand locked by a two-handed main hand */
 	blockedBy2H?: boolean;
-	/** set only in the BiS preset view */
+	/** set only when a named set (built-in or user) is shown */
 	preset?: {
-		kind: "bis" | "fallback";
+		/** bis: item of the set · fallback: built-in gap filled by the calculated pick · empty: user set slot left empty */
+		kind: "bis" | "fallback" | "empty";
+		/** enchant written in the set (informative, not scored) */
+		enchant?: string;
+		/** empty user slot: best calculated item, shown as a suggestion only */
+		suggestion?: RankedItem | null;
 		note?: string;
 		/** flagged with a warning icon in the source */
 		warning?: boolean;
@@ -34,7 +39,7 @@ export interface LoadoutEntry {
 	};
 }
 
-interface Position {
+export interface Position {
 	id: string;
 	slot: DisplaySlot;
 	label: string;
@@ -43,7 +48,7 @@ interface Position {
 	excludeFrom?: Array<string>;
 }
 
-const POSITIONS: Array<Position> = [
+export const POSITIONS: Array<Position> = [
 	{ id: "head", slot: "head", label: "Cabeça", side: "left" },
 	{ id: "neck", slot: "neck", label: "Pescoço", side: "left" },
 	{ id: "shoulder", slot: "shoulder", label: "Ombros", side: "left" },
