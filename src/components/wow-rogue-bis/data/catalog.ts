@@ -159,6 +159,38 @@ export function loadSlot(slot: ItemSlot): Promise<Array<Item>> {
 	return promise;
 }
 
+/** Item by id among the slot files already loaded (never triggers a load). */
+export function findLoadedItem(id: number): Item | null {
+	for (const list of cache.values()) {
+		const hit = list.find((x) => x.id === id);
+		if (hit) return hit;
+	}
+	return null;
+}
+
+/**
+ * Item by id anywhere in the catalog: loaded slots first, then the other slot
+ * files one by one (`prefer` first). Only called on user action.
+ */
+export async function findItem(
+	id: number,
+	prefer?: ItemSlot,
+): Promise<Item | null> {
+	const hit = findLoadedItem(id);
+	if (hit) return hit;
+	const order = [
+		...(prefer ? [prefer] : []),
+		...ITEM_INDEX.slotOrder.filter((s) => s !== prefer),
+	];
+	for (const slot of order) {
+		if (cache.has(slot)) continue;
+		const list = await loadSlot(slot);
+		const found = list.find((x) => x.id === id);
+		if (found) return found;
+	}
+	return null;
+}
+
 export interface CatalogState {
 	/** items of the requested slots that are already loaded */
 	items: Array<Item>;

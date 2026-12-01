@@ -7,6 +7,8 @@ Errors (exit 1):
   - quest chains (chain, chainHorde) are acyclic, contain only known quests, never contain the quest itself
     and are in a valid order (each step's required prereqs appear before it)
   - every prereq (pre / preAll) of a full (non-stub) quest is present in quests.json
+  - usedIn: each quest exists as a full (non-stub) quest whose chain is resolved; rewardItems exist in the
+    catalogue or in npcs.json items; rewardVia only "sibling" / "name"
   - the pre/preAll graph over quests.json has no cycle
   - slot files only contain ids that exist in the matching items/<slot>.json
   - coordinates are within 0..100, zones referenced have a name in index.zones
@@ -90,6 +92,10 @@ def main():
                 for z in w.get("dropZones", []):
                     check_zone(z["zone"], ctx)
             chk(w, f"{fn}:{iid}")
+            for q in w.get("usedIn", []):
+                need(q in quests and not quests[q].get("stub"), f"{fn}:{iid}: usedIn quest {q} missing or stub")
+            if "usedIn" in w:
+                need(w["usedIn"] == sorted(set(w["usedIn"])) and w["usedIn"], f"{fn}:{iid}: usedIn not sorted/unique")
             if w.get("recipe"):
                 need(w["recipe"]["item"] in items_ref, f"{fn}:{iid}: recipe item missing")
                 chk(w["recipe"], f"{fn}:{iid}:recipe")
@@ -101,6 +107,10 @@ def main():
         check_zone(q.get("zone"), ctx)
         if q.get("stub"):
             continue
+        for i in q.get("rewardItems", []):
+            need(i in catalog or i in items_ref, f"{ctx}: reward item {i} missing")
+        need(q.get("rewardVia") in (None, "sibling", "name"), f"{ctx}: rewardVia {q.get('rewardVia')}")
+        need(not q.get("rewardVia") or q.get("rewardItems"), f"{ctx}: rewardVia without rewardItems")
         st = q.get("start") or {}
         for n in st.get("npcs", []) + (q.get("end") or {}).get("npcs", []):
             need(n in npcs, f"{ctx}: npc {n} missing")
@@ -225,6 +235,10 @@ def main():
             tot["craft"] += 1
             if w.get("recipe"):
                 ok["craft"] += 1
+        if w.get("usedIn"):
+            ok["usedIn"] += 1
+            if any(quests[q].get("rewardItems") for q in w["usedIn"]):
+                ok["usedIn_reward"] += 1
         tot["all"] += 1
         if w:
             ok["all"] += 1
@@ -241,6 +255,11 @@ def main():
         "worlddrop_items_with_npcs": f"{ok['worlddrop']}/{tot['worlddrop']} {pct(ok['worlddrop'], tot['worlddrop'])}",
         "vendor_items_with_vendor": f"{ok['vendor_any']}/{tot['vendor']} {pct(ok['vendor_any'], tot['vendor'])}",
         "vendor_items_with_coords": f"{ok['vendor']}/{tot['vendor']} {pct(ok['vendor'], tot['vendor'])}",
+        "items_with_usedIn": ok["usedIn"],
+        "items_with_usedIn_and_reward": ok["usedIn_reward"],
+        "quests_with_rewardItems": sum(1 for q in quests.values() if q.get("rewardItems")),
+        "quests_reward_via_sibling": sum(1 for q in quests.values() if q.get("rewardVia") == "sibling"),
+        "quests_reward_via_name": sum(1 for q in quests.values() if q.get("rewardVia") == "name"),
         "craft_items_with_recipe_item": f"{ok['craft']}/{tot['craft']} {pct(ok['craft'], tot['craft'])}",
     }
     sizes = {fn: os.path.getsize(os.path.join(wdir, fn)) for fn in sorted(os.listdir(wdir)) if fn.endswith(".json")}

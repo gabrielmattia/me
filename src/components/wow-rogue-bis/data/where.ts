@@ -39,6 +39,8 @@ export interface WhereBase {
 
 export interface Where extends WhereBase {
 	recipe?: WhereBase & { item: number };
+	/** quests that ask for this item as an objective (not a way to obtain it) */
+	usedIn?: Array<number>;
 }
 
 export interface QuestRef {
@@ -72,6 +74,13 @@ export interface Quest {
 	skill?: { id: number; value: number };
 	rep?: { factionId: number; value: number };
 	sourceItem?: number;
+	/** items the quest gives (inferred from the catalog) */
+	rewardItems?: Array<number>;
+	/**
+	 * absent: direct (QuestieDB itemKeys.questRewards); "sibling": copied from a
+	 * quest with the same name and objectives; "name": catalog quest-name match
+	 */
+	rewardVia?: "sibling" | "name";
 	foreverNew?: true;
 	stub?: true;
 }

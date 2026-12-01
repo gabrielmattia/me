@@ -12,7 +12,7 @@ Usage:
 Outputs (out_dir, default ../../src/components/wow-rogue-bis/data/where):
   index.json      versions, url templates, files, counts, zone names (AreaID -> name), sort categories
   <slot>.json     {itemId: Where} for the items of data/items/<slot>.json that Questie knows
-  quests.json     {questId: Quest} every quest referenced (rewards, chains, prereqs)
+  quests.json     {questId: Quest} every quest referenced (rewards, usedIn, chains, prereqs; rewardItems)
   npcs.json       {"npcs": {...}, "objects": {...}, "items": {...}} only the referenced entities
   instances.json  {key: Instance} curated + entrances (QuestieDB dungeons.lua) + resolved boss ids
 Report (not shipped): out/where_report.json (coverage, catalog divergences, unresolved names).
@@ -118,6 +118,19 @@ def pick_points(pts, k=MAX_PTS):
 
 def seq_ids(v):
     return [x for x in (v or []) if isinstance(x, int)]
+
+
+def objective_items(obj):
+    """questKeys.objectives = {creature, object, item, reputation, killCredit, spell}: item ids of group 3."""
+    grp = obj[2] if isinstance(obj, list) and len(obj) > 2 else obj.get(3) if isinstance(obj, dict) else None
+    if isinstance(grp, dict):
+        grp = [grp[k] for k in sorted(grp)]
+    out = []
+    for e in grp or []:
+        iid = e[0] if isinstance(e, list) and e else e.get(1) if isinstance(e, dict) else None
+        if isinstance(iid, int) and iid not in out:
+            out.append(iid)
+    return out
 
 
 def group(v, i):
@@ -266,6 +279,7 @@ class Builder:
         self.sort_names = {v: k.replace("_", " ").title() for k, v in db.sort_keys.items() if isinstance(v, int)}
         self.npcs_used, self.objs_used, self.items_used, self.quests_used = set(), set(), set(), set()
         self.chain_roots = set()
+        self.used_in_roots = set()
         self.zones_used = set()
         p = os.path.join(QDB, "support", "Forever", "DropTables", "classicItemDrops.lua")
         src = open(p, encoding="utf-8").read()
@@ -283,6 +297,19 @@ class Builder:
         for qid, q in db.quests.items():
             if q.get("name"):
                 self.quest_by_name[norm(q["name"])].append(qid)
+        # item -> quests whose item objective asks for it (questKeys.objectives[3], Forever fixes applied)
+        self.used_in = defaultdict(set)
+        for qid, q in db.quests.items():
+            for iid in objective_items(q.get("objectives")):
+                if iid in db.items:
+                    self.used_in[iid].add(qid)
+        # quest -> items it rewards (itemKeys.questRewards, reverse relation)
+        self.rewards_of = defaultdict(set)
+        for iid, it in db.items.items():
+            for qid in seq_ids(it.get("questRewards")):
+                self.rewards_of[qid].add(iid)
+        self.catalog_by_id = {c["id"]: c for arr in self.by_slot.values() for c in arr}
+        self.catalog_ids = set(self.catalog_by_id)
 
     # -- per item
     def where(self, cat):
@@ -610,6 +637,50 @@ class Builder:
             o["foreverNew"] = True
         return o
 
+    def quest_rewards(self, qid, o):
+        """rewardItems of a quest that uses a catalogue item. 1) QuestieDB itemKeys.questRewards (direct);
+        2) else a quest with the same name and the same objective items that has direct rewards
+        (Forever copies of Classic quests): rewardVia = "sibling".
+        3) else catalogue items whose quest source has detail == quest name, with compatible faction and
+        class (catalogue classes/gqClasses vs quest classes): rewardVia = "name"."""
+        direct = sorted(self.rewards_of.get(qid, ()))
+        if direct:
+            o["rewardItems"] = direct
+            self.items_used.update(i for i in direct if i not in self.catalog_ids)
+            return
+        # 2) sibling: same name + same objective items (Forever copies of Classic quests) with direct rewards
+        objs = sorted(objective_items(self.db.quests[qid].get("objectives")))
+        sib = set()
+        for oq in self.quest_by_name.get(norm(o.get("name")), []):
+            if oq != qid and self.rewards_of.get(oq) and objs \
+                    and sorted(objective_items(self.db.quests[oq].get("objectives"))) == objs:
+                sib |= self.rewards_of[oq]
+        if sib:
+            o["rewardItems"] = sorted(sib)
+            o["rewardVia"] = "sibling"
+            self.items_used.update(i for i in sib if i not in self.catalog_ids)
+            return
+        qn, qf, qc = norm(o.get("name")), o.get("faction"), set(o.get("classes") or [])
+        if not qc:  # Forever copies have no requiredClasses: use the classes of the objective items
+            for iid in objective_items(self.db.quests[qid].get("objectives")):
+                c = self.catalog_by_id.get(iid) or {}
+                qc |= set(c.get("classes") or c.get("gqClasses") or [])
+        found = set()
+        for arr in self.by_slot.values():
+            for cat in arr:
+                cc = set(cat.get("classes") or cat.get("gqClasses") or [])
+                if qc and cc and not (qc & cc):
+                    continue
+                for s in cat.get("sources", []):
+                    if s["type"] == "quest" and norm(s.get("detail")) == qn and qn \
+                            and (qf is None or s.get("faction") in (None, qf)):
+                        found.add(cat["id"])
+        if found:
+            o["rewardItems"] = sorted(found)
+            o["rewardVia"] = "name"
+        else:
+            self.report["usedin_quest_without_reward"].append({"quest": qid, "name": o.get("name")})
+
     def quest_stub(self, qid):
         """Quest only referenced (alternative prereq, exclusive, next, breadcrumb): name + level + faction."""
         full = self.quest_out(qid)
@@ -628,7 +699,12 @@ class Builder:
         for slot, arr in self.by_slot.items():
             data = {}
             for cat in arr:
-                w = self.where(cat)
+                w = self.where(cat) or {}
+                used = sorted(self.used_in.get(cat["id"], ()))
+                if used:
+                    w["usedIn"] = used
+                    self.chain_roots.update(used)
+                    self.used_in_roots.update(used)
                 if w:
                     data[str(cat["id"])] = w
                     where_all[cat["id"]] = (cat, w)
@@ -666,6 +742,9 @@ class Builder:
                 quests[root]["chain"] = ca
             if ch is not None:
                 quests[root]["chainHorde"] = ch
+        for qid in sorted(self.used_in_roots):
+            if qid in quests:
+                self.quest_rewards(qid, quests[qid])
         # entities
         npcs = {str(n): self.npc_out(n) for n in sorted(self.npcs_used | self._boss_ids())}
         objs = {str(o): self.obj_out(o) for o in sorted(self.objs_used)}
@@ -804,6 +883,8 @@ class Builder:
                     tot["craft"] += 1
                     if w.get("recipe"):
                         ok["craft.recipeItem"] += 1
+                if w.get("usedIn"):
+                    ok["usedIn"] += 1
                 if w:
                     ok["any"] += 1
                 tot["all"] += 1
@@ -829,6 +910,13 @@ class Builder:
             "vendor_pct_classic": pct(ok["vendor.withCoords.classic"], tot["vendor.classic"]),
             "vendor_pct_forever": pct(ok["vendor.withCoords.forever"], tot["vendor.forever"]),
             "craft_items": tot["craft"], "craft_with_recipe_item_pct": pct(ok["craft.recipeItem"], tot["craft"]),
+            "items_with_usedIn": ok["usedIn"],
+            "usedin_quests": len(self.used_in_roots),
+            "usedin_quests_with_reward": sum(1 for q in self.used_in_roots if quests.get(q, {}).get("rewardItems")),
+            "usedin_quests_reward_via_sibling": sum(1 for q in self.used_in_roots
+                                                    if quests.get(q, {}).get("rewardVia") == "sibling"),
+            "usedin_quests_reward_via_name": sum(1 for q in self.used_in_roots
+                                                 if quests.get(q, {}).get("rewardVia") == "name"),
             "divergence_quest_names": len(div), "divergence_boss_names": len(rep["divergence_boss"]),
         }
 

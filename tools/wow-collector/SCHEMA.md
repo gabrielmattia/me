@@ -290,6 +290,7 @@ o Questie não tem relação para ele (usar só `item.sources` do catálogo).
 | `vendors`, `vendorCount` | number[]?, number? | vendedores (até 8, com coordenada primeiro). `vendorsVia: "name"` quando ligado pelo nome |
 | `containers` | number[]? | itens que contêm este (bolsas/caixas; nome em npcs.json → items) |
 | `recipe` | `{item, quests?, drops?, vendors?, objects?, ...}`? | só p/ fonte `craft`: o item de receita ("Pattern: X", "Plans: X"...) e de onde ele vem (mesmos campos de Where) |
+| `usedIn` | number[]? | quests cujo objetivo de item pede **este** item (`questKeys.objectives`, grupo de itens, com as correções Forever). Ex.: Shadowcraft Cap → "Saving the Best for Last" (upgrade Set 1 → Set 2). Ids em quests.json (quest completa, com `chain`). Item sem outra relação no Questie pode ter entrada só com `usedIn`. Não aparece dentro de `recipe` |
 
 Sem preço de vendedor: o QuestieDB não tem preço (custo em reputação continua em `source.repReq` do catálogo).
 
@@ -313,6 +314,8 @@ Sem preço de vendedor: o QuestieDB não tem preço (custo em reputação contin
 | `chainHorde` | number[]? | só quando a quest é neutra e o caminho Horde difere de `chain` |
 | `repeatable`, `skill`, `rep`, `sourceItem` | | repetível; `{id, value}` profissão; `{factionId, value}` reputação mínima; item entregue ao aceitar |
 | `foreverNew` | true? | quest que não existe no DB Era (veio do delta-base/traces do Forever) |
+| `rewardItems` | number[]? | só nas quests de algum `usedIn`: itens que a quest dá. 1) `itemKeys.questRewards` do QuestieDB (relação item→quest, direta); 2) se vazio, recompensa direta de uma quest **irmã** (mesmo nome e mesmos itens de objetivo; as cópias Forever 84xxx/97xxx das quests Classic); 3) se vazio, itens do catálogo com fonte `quest` cujo `detail` = nome da quest, facção compatível e classe compatível (classes da quest ou, se ausentes, `classes`/`gqClasses` dos itens do objetivo). Ids no catálogo ou em npcs.json → items |
+| `rewardVia` | `"sibling"`/`"name"`? | ausente = direto do QuestieDB; `sibling` = passo 2; `name` = passo 3 (pelo nome, confiança menor) |
 | `stub` | true? | quest só referenciada (alternativa/exclusiva/next): tem só nome, nível, facção, zona |
 
 Link: `index.urls.quest` = `https://www.wowhead.com/forever/quest={id}` (idem npc/object/item).
