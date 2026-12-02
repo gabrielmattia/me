@@ -8,10 +8,11 @@ import {
 	ChevronDown,
 	Copy,
 	ExternalLink,
+	ListOrdered,
 	Loader2,
 	MapPin,
 } from "lucide-react";
-import { type ReactNode, useRef, useState } from "react";
+import { type ReactNode, useId, useRef, useState } from "react";
 import {
 	findItem,
 	findLoadedItem,
@@ -727,6 +728,8 @@ function UsedInQuest({
 	const open = !otherFaction || expanded;
 	if (!q) return null;
 	const rewards = q.rewardItems ?? [];
+	// a faction quest follows its own path; neutral ones follow the filter
+	const variants = chainVariants(q, q.faction ?? faction);
 	return (
 		<div className="min-w-0 space-y-1 border-t border-white/10 pt-1.5 first-of-type:border-0 first-of-type:pt-0">
 			<div className="flex flex-wrap items-baseline gap-x-1.5 text-sm">
@@ -776,12 +779,15 @@ function UsedInQuest({
 							))}
 						</p>
 					)}
-					{(q.chain?.length ?? 0) > 0 && (
-						<p className="text-[11px] text-muted-foreground">
-							{q.chain?.length}{" "}
-							{(q.chain?.length ?? 0) > 1 ? "quests antes" : "quest antes"} (ver
-							no Wowhead)
-						</p>
+					{variants.length > 0 && (
+						<ChainView
+							variants={variants}
+							q={q}
+							d={d}
+							finalNote="pede este item"
+							defaultOpen={false}
+							wowheadHref={whereUrl(d.index, "quest", id)}
+						/>
 					)}
 					<div>
 						<span className="text-muted-foreground">Recompensa: </span>
@@ -1569,32 +1575,56 @@ function ChainView({
 	variants,
 	q,
 	d,
+	finalNote = "dá o item",
+	defaultOpen,
+	wowheadHref,
 }: {
 	variants: Array<{ label: string | null; steps: Array<number> }>;
 	q: Quest;
 	d: WhereDetails;
+	/** note next to the last step (the quest itself) */
+	finalNote?: string;
+	/** starts expanded (default: only short chains) */
+	defaultOpen?: boolean;
+	/** secondary external link (whole chain on Wowhead) */
+	wowheadHref?: string;
 }) {
 	const [vi, setVi] = useState(0);
 	const v = variants[Math.min(vi, variants.length - 1)];
 	const steps = v?.steps ?? [];
-	const long = steps.length > 4;
-	const [open, setOpen] = useState(!long);
+	const [open, setOpen] = useState(defaultOpen ?? steps.length <= 4);
+	const listId = useId();
 	if (!v) return null;
+	const n = steps.length;
+	const noun = n > 1 ? "quests antes" : "quest antes";
 
 	return (
-		<div className="rounded-md border border-sky-300/20 bg-sky-300/5 p-2">
-			<div className="flex flex-wrap items-center justify-between gap-1.5">
+		<div className="min-w-0 rounded-md border border-sky-300/25 bg-sky-300/5 p-1.5">
+			<div className="flex flex-wrap items-center gap-1.5">
 				<button
 					type="button"
 					onClick={() => setOpen((o) => !o)}
 					aria-expanded={open}
-					className="inline-flex items-center gap-1 text-xs font-semibold text-sky-200"
+					aria-controls={listId}
+					className={cn(
+						"group inline-flex min-w-0 items-center gap-1.5 rounded-md border px-2 py-1 text-xs font-semibold transition-colors",
+						"border-sky-300/40 bg-sky-400/15 text-sky-100 hover:border-sky-200/70 hover:bg-sky-400/25",
+						"focus-visible:ring-2 focus-visible:ring-sky-300/70 focus-visible:outline-none",
+					)}
 				>
-					Passo a passo · {steps.length}{" "}
-					{steps.length > 1 ? "quests antes" : "quest antes"}
+					<ListOrdered className="size-3.5 shrink-0 text-sky-200" aria-hidden />
+					<span className="min-w-0 text-left">
+						{open ? "Ocultar" : "Ver"} {n > 1 ? "as" : "a"} {n} {noun}
+					</span>
+					<span
+						className="shrink-0 whitespace-nowrap rounded-full bg-sky-300/25 px-1.5 text-[10px] tabular-nums text-sky-50"
+						aria-hidden
+					>
+						{n + 1} passos
+					</span>
 					<ChevronDown
 						className={cn(
-							"size-3.5 transition-transform",
+							"size-3.5 shrink-0 transition-transform",
 							open && "rotate-180",
 						)}
 						aria-hidden
@@ -1627,22 +1657,34 @@ function ChainView({
 						))}
 					</div>
 				)}
+				{wowheadHref && (
+					<a
+						href={wowheadHref}
+						target="_blank"
+						rel="noreferrer"
+						className="ml-auto inline-flex items-center gap-0.5 text-[10px] text-muted-foreground hover:text-foreground"
+					>
+						cadeia no Wowhead
+						<ExternalLink className="size-2.5" aria-hidden />
+					</a>
+				)}
 			</div>
 			{variants.length === 1 && v.label && (
 				<p className="mt-0.5 text-[11px] text-muted-foreground">
-					Caminho {v.label} (filtro de facção)
+					Caminho {v.label} (facção)
 				</p>
 			)}
 			{open && (
-				<ol className="mt-1.5 space-y-1.5">
+				<ol id={listId} className="mt-1.5 space-y-1.5 px-0.5">
 					{steps.map((id, i) => (
 						<ChainStep key={id} n={i + 1} id={id} d={d} />
 					))}
 					<li className="flex gap-2 text-xs">
-						<StepNum n={steps.length + 1} final />
+						<StepNum n={n + 1} final />
+						<span className="sr-only">Passo {n + 1}: </span>
 						<span className="min-w-0 pt-px">
 							<span className="font-semibold text-gold">{q.name}</span>
-							<span className="text-muted-foreground"> · dá o item</span>
+							<span className="text-muted-foreground"> · {finalNote}</span>
 						</span>
 					</li>
 				</ol>
@@ -1683,7 +1725,7 @@ function ChainStep({ n, id, d }: { n: number; id: number; d: WhereDetails }) {
 				{q && !q.stub && (
 					<div className="text-[11px]">
 						<span className="text-muted-foreground">Inicia: </span>
-						<Starter q={q} d={d} />
+						<Starter q={q} d={d} withCoords />
 					</div>
 				)}
 				{q && <PrereqNotes q={q} d={d} />}
